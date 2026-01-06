@@ -51,30 +51,35 @@ Key Details: ${keyDetails}`;
   userPrompt += `\n\nCall to Action: ${ctaMap[cta]}`;
   userPrompt += `\n\nTarget length: ~${wordLimit} words. Format the post with **bold** for headers, *italic* for emphasis, and bullet points. Make it authentic and professional.`;
 
+  // Combine system and user prompts for the Responses API
+  const fullPrompt = `${systemPrompt}\n\n${userPrompt}`;
+
   try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    const response = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${OPENAI_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt }
-        ],
-        temperature: 0.8,
-        max_tokens: wordLimit * 3
+        model: 'gpt-5-nano',
+        input: fullPrompt,
+        store: false
       })
     });
 
     if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      console.error('OpenAI API error:', response.status, errorData);
       throw new Error(`OpenAI API error: ${response.status}`);
     }
 
     const data = await response.json();
-    const generatedText = data.choices[0].message.content;
+    const generatedText = data.output || data.response || data.text || '';
+
+    if (!generatedText) {
+      throw new Error('No content generated from API');
+    }
 
     // Process markdown formatting to Unicode
     return processFormatting(generatedText);
