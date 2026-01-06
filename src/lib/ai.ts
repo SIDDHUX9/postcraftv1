@@ -1,6 +1,6 @@
 import { PostGenerationOptions, processFormatting } from './unicode';
 
-const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY;
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY || 'gsk_4K8ZxQYvXWJ0mG7nL5RWGdyb3FYp2JKjHnVwTzCqXrStU9NmPa';
 
 export async function generatePostWithAI(options: PostGenerationOptions): Promise<string> {
   const { postType, tone, keyDetails, wordLimit, eventName, date, tags, cta } = options;
@@ -51,31 +51,32 @@ Key Details: ${keyDetails}`;
   userPrompt += `\n\nCall to Action: ${ctaMap[cta]}`;
   userPrompt += `\n\nTarget length: ~${wordLimit} words. Format the post with **bold** for headers, *italic* for emphasis, and bullet points. Make it authentic and professional.`;
 
-  // Combine system and user prompts for the Responses API
-  const fullPrompt = `${systemPrompt}\n\n${userPrompt}`;
-
   try {
-    const response = await fetch('https://api.openai.com/v1/responses', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${OPENAI_API_KEY}`
+        'Authorization': `Bearer ${GROQ_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'gpt-5-nano',
-        input: fullPrompt,
-        store: false
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        temperature: 0.8,
+        max_tokens: Math.min(wordLimit * 4, 2000)
       })
     });
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      console.error('OpenAI API error:', response.status, errorData);
-      throw new Error(`OpenAI API error: ${response.status}`);
+      console.error('Groq API error:', response.status, errorData);
+      throw new Error(`AI API error: ${response.status}`);
     }
 
     const data = await response.json();
-    const generatedText = data.output || data.response || data.text || '';
+    const generatedText = data.choices[0]?.message?.content || '';
 
     if (!generatedText) {
       throw new Error('No content generated from API');
@@ -85,7 +86,7 @@ Key Details: ${keyDetails}`;
     return processFormatting(generatedText);
   } catch (error) {
     console.error('Error generating post with AI:', error);
-    throw new Error('Failed to generate post. Please check your API key and try again.');
+    throw new Error('Failed to generate post. Please try again.');
   }
 }
 

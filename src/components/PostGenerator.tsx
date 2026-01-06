@@ -269,7 +269,7 @@ export function PostGenerator() {
               </Button>
 
               <p className="text-xs text-muted-foreground text-center">
-                Powered by OpenAI GPT-4 • Formats preserved with Unicode
+                Powered by Groq AI (Llama 3.3 70B) • Formats preserved with Unicode
               </p>
             </div>
           </CardContent>
