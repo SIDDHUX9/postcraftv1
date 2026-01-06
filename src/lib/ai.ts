@@ -1,5 +1,7 @@
 import { PostGenerationOptions, processFormatting } from './unicode';
 
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
+
 export async function generatePostWithAI(options: PostGenerationOptions): Promise<string> {
   const { postType, tone, keyDetails, wordLimit, eventName, date, tags, cta } = options;
 
@@ -48,14 +50,15 @@ ANALYZE the user's details and craft a post that:
   userPrompt += `\n\nCreate a ${wordLimit}-word LinkedIn post that analyzes this information and presents it in an engaging, professional way. Use **bold** for section headers and *italic* for emphasis.`;
 
   try {
-    // Using DeepInfra's free tier with Llama 3.1 70B - NO API KEY NEEDED!
-    const response = await fetch('https://api.deepinfra.com/v1/openai/chat/completions', {
+    // Using Groq (Super fast, free tier)
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'Authorization': `Bearer ${GROQ_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'meta-llama/Meta-Llama-3.1-70B-Instruct',
+        model: 'llama-3.3-70b-versatile',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt }
@@ -68,7 +71,7 @@ ANALYZE the user's details and craft a post that:
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('DeepInfra API error:', response.status, errorText);
+      console.error('Groq API error:', response.status, errorText);
       throw new Error(`API error: ${response.status}`);
     }
 
@@ -83,7 +86,7 @@ ANALYZE the user's details and craft a post that:
     return processFormatting(generatedText);
   } catch (error) {
     console.error('Error generating post with AI:', error);
-    throw new Error('Failed to generate post. The AI service may be temporarily unavailable. Please try again.');
+    throw new Error('Failed to generate post. Please check your internet connection and try again.');
   }
 }
 

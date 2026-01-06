@@ -269,7 +269,7 @@ export function PostGenerator() {
               </Button>
 
               <p className="text-xs text-muted-foreground text-center">
-                Powered by AI (Llama 3.1 70B) • Analyzes & crafts posts • Unicode formatting
+                Powered by Groq AI (Llama 3.3 70B) • Real AI analysis • Unicode formatting
               </p>
             </div>
           </CardContent>
