@@ -1,194 +1,123 @@
-import { PostGenerationOptions, processFormatting, toBold, toItalic } from './unicode';
-
-// Template-based LinkedIn post generation
-// Smart templates that create professional, varied posts without needing API keys
-
-const hooks = {
-  achievement: [
-    "🚀 **Big milestone reached**",
-    "🎯 **Something to celebrate**",
-    "✨ **Proud to share this**",
-    "🏆 **Achievement unlocked**"
-  ],
-  event: [
-    "📅 **Just wrapped up an amazing event**",
-    "🎤 **Key takeaways from today**",
-    "💡 **Insights from the event**",
-    "🎉 **What an incredible experience**"
-  ],
-  project: [
-    "🛠️ **Just shipped something I'm proud of**",
-    "⚡ **New project live**",
-    "💻 **Built something worth sharing**",
-    "🚀 **Excited to announce our latest**"
-  ],
-  learning: [
-    "📚 **Key learnings from the past few weeks**",
-    "🧠 **What I learned recently**",
-    "💭 **Reflections on growth**",
-    "🌱 **Lessons that stuck with me**"
-  ],
-  hackathon: [
-    "⚡ **48 hours of building**",
-    "🔥 **Hackathon recap**",
-    "💻 **What we built this weekend**",
-    "🏃 **From idea to prototype**"
-  ],
-  journey: [
-    "🌟 **Reflecting on the journey**",
-    "💪 **Progress update**",
-    "🚀 **How far we've come**",
-    "🙌 **Looking back and forward**"
-  ]
-};
-
-const toneIntros = {
-  professional: [
-    "I'm excited to share that",
-    "Pleased to announce",
-    "Thrilled to report",
-    "Happy to share"
-  ],
-  calm: [
-    "Quietly proud to share",
-    "Taking a moment to reflect",
-    "Grateful to announce",
-    "Appreciating this milestone"
-  ],
-  storytelling: [
-    "Let me tell you about",
-    "Here's what happened",
-    "The story behind",
-    "It started with"
-  ],
-  builder: [
-    "We built something",
-    "Shipping updates",
-    "Here's what we made",
-    "From concept to reality"
-  ]
-};
-
-const bullets = ['✔️', '•', '➜', '→'];
-const emojis = ['🎯', '✨', '🚀', '💡', '🌟', '⚡', '💪', '🙌', '🔥', '💻'];
-
-function getRandomItem<T>(arr: T[]): T {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-function capitalizeFirst(str: string): string {
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
-
-function generateSmartPost(options: PostGenerationOptions): string {
-  const { postType, tone, keyDetails, wordLimit, eventName, date, tags, cta } = options;
-
-  // Parse key details
-  const details = keyDetails.split('\n').filter(d => d.trim()).map(d => d.trim());
-  const mainPoint = details[0] || keyDetails;
-  const subPoints = details.slice(1, 4);
-
-  // Build post
-  let post = '';
-
-  // Hook
-  post += `${getRandomItem(hooks[postType])}\n\n`;
-
-  // Intro based on tone
-  const intro = getRandomItem(toneIntros[tone]);
-  post += `${intro} ${mainPoint.toLowerCase()}.\n\n`;
-
-  // Event/Date info
-  if (eventName || date) {
-    if (eventName) post += `**Event:** ${eventName}\n`;
-    if (date) post += `**When:** ${date}\n`;
-    post += '\n';
-  }
-
-  // Key highlights
-  if (subPoints.length > 0) {
-    post += `**Key highlights:**\n`;
-    subPoints.forEach(point => {
-      post += `${getRandomItem(bullets)} ${capitalizeFirst(point)}\n`;
-    });
-    post += '\n';
-  }
-
-  // Closing based on tone
-  const closings = {
-    professional: ['Grateful for this opportunity', 'Excited for what\'s next', 'Proud of this progress'],
-    calm: ['Grateful for the journey', 'Appreciating the process', 'Taking it one step at a time'],
-    storytelling: ['And this is just the beginning', 'The journey continues', 'More to come'],
-    builder: ['Excited to keep building', 'More features coming soon', 'Just getting started']
-  };
-
-  post += `${getRandomItem(closings[tone])} ${getRandomItem(emojis)}\n`;
-
-  // CTA
-  const ctaMap = {
-    feedback: 'Always open to feedback 🤝',
-    connect: 'Let\'s connect if this resonates 👋',
-    hiring: 'We\'re hiring! DM me if interested 📩',
-    thoughts: 'What are your thoughts? 💭',
-    none: ''
-  };
-
-  if (cta !== 'none') {
-    post += `${ctaMap[cta]}\n`;
-  }
-
-  // Tags
-  if (tags && tags.trim()) {
-    const tagList = tags.split(',').map(t => t.trim()).filter(t => t);
-    if (tagList.length > 0) {
-      post += `\n${tagList.slice(0, 5).map(tag => tag.startsWith('#') ? tag : `#${tag}`).join(' ')}`;
-    }
-  }
-
-  // Apply Unicode formatting to markdown
-  return processFormatting(post.trim());
-}
-
-function generateVariation(basePost: string, variation: number): string {
-  // Create slight variations
-  let post = basePost;
-
-  if (variation === 1) {
-    // Add emphasis to first key point
-    post = post.replace(/✔️ /, '✔️ *');
-    post = post.replace(/\n/, '*\n');
-  } else if (variation === 2) {
-    // Slightly different emoji
-    const alternateEmojis = ['💫', '🌟', '✨', '⚡', '💪'];
-    const lastEmoji = post.match(/[🎯✨🚀💡🌟⚡💪🙌🔥💻]/g)?.slice(-1)[0];
-    if (lastEmoji) {
-      const newEmoji = getRandomItem(alternateEmojis);
-      post = post.replace(new RegExp(lastEmoji + '$', 'm'), newEmoji);
-    }
-  }
-
-  return post;
-}
+import { PostGenerationOptions, processFormatting } from './unicode';
 
 export async function generatePostWithAI(options: PostGenerationOptions): Promise<string> {
-  // Simulate a slight delay for UX (feels more like AI)
-  await new Promise(resolve => setTimeout(resolve, 800));
+  const { postType, tone, keyDetails, wordLimit, eventName, date, tags, cta } = options;
 
-  return generateSmartPost(options);
+  // Build comprehensive prompt for REAL AI analysis
+  const systemPrompt = `You are an expert LinkedIn post writer who creates engaging, professional content.
+
+REQUIREMENTS:
+- Write in natural, authentic language (avoid corporate jargon and "as an AI" phrases)
+- Target approximately ${wordLimit} words
+- Use markdown formatting:
+  * **text** for bold headers
+  * *text* for italic emphasis
+- Start with a compelling hook (first 1-2 lines grab attention)
+- Include 2-5 professional emojis (not excessive)
+- Use bullet points (✔️, •, ➜) for lists
+- Create LinkedIn-optimized spacing (short paragraphs, breathing room)
+- Sound genuinely human - conversational yet professional
+- Maximum 5 hashtags at the end (only if relevant)
+
+ANALYZE the user's details and craft a post that:
+1. Captures the essence of their message
+2. Adds professional polish without losing authenticity
+3. Uses storytelling when appropriate
+4. Creates engagement without being clickbait`;
+
+  // Build detailed user prompt
+  let userPrompt = `Write a LinkedIn post based on this information:
+
+**Post Category:** ${postType} (${getPostTypeGuidance(postType)})
+**Desired Tone:** ${tone} (${getToneGuidance(tone)})
+**Core Message:** ${keyDetails}`;
+
+  if (eventName) userPrompt += `\n**Event:** ${eventName}`;
+  if (date) userPrompt += `\n**Date/Timeline:** ${date}`;
+  if (tags) userPrompt += `\n**Suggested Hashtags:** ${tags}`;
+
+  const ctaGuidance = {
+    feedback: 'Close with an invitation for feedback (e.g., "Always open to feedback")',
+    connect: 'Invite connection and discussion',
+    hiring: 'Include hiring/recruiting CTA',
+    thoughts: 'Ask for audience thoughts/opinions',
+    none: 'Natural close without specific CTA'
+  };
+
+  userPrompt += `\n**Closing:** ${ctaGuidance[cta]}`;
+  userPrompt += `\n\nCreate a ${wordLimit}-word LinkedIn post that analyzes this information and presents it in an engaging, professional way. Use **bold** for section headers and *italic* for emphasis.`;
+
+  try {
+    // Using DeepInfra's free tier with Llama 3.1 70B - NO API KEY NEEDED!
+    const response = await fetch('https://api.deepinfra.com/v1/openai/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'meta-llama/Meta-Llama-3.1-70B-Instruct',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ],
+        max_tokens: Math.min(wordLimit * 5, 2048),
+        temperature: 0.7,
+        top_p: 0.9,
+      })
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('DeepInfra API error:', response.status, errorText);
+      throw new Error(`API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    const generatedText = data.choices?.[0]?.message?.content || '';
+
+    if (!generatedText) {
+      throw new Error('No content generated from AI');
+    }
+
+    // Process markdown to Unicode formatting
+    return processFormatting(generatedText);
+  } catch (error) {
+    console.error('Error generating post with AI:', error);
+    throw new Error('Failed to generate post. The AI service may be temporarily unavailable. Please try again.');
+  }
+}
+
+function getPostTypeGuidance(type: string): string {
+  const guidance = {
+    achievement: 'celebrate a win, milestone, or accomplishment',
+    event: 'share insights and takeaways from an event or conference',
+    project: 'announce a launch, release, or completed project',
+    learning: 'share lessons learned or knowledge gained',
+    hackathon: 'recap a hackathon or intense building session',
+    journey: 'reflect on personal or professional growth'
+  };
+  return guidance[type as keyof typeof guidance] || 'share professional update';
+}
+
+function getToneGuidance(tone: string): string {
+  const guidance = {
+    professional: 'polished, confident, business-appropriate',
+    calm: 'thoughtful, grounded, measured',
+    storytelling: 'narrative-driven, engaging, with a story arc',
+    builder: 'action-oriented, maker mindset, ship-focused'
+  };
+  return guidance[tone as keyof typeof guidance] || 'professional';
 }
 
 export async function generateMultipleVariants(options: PostGenerationOptions, count: number = 3): Promise<string[]> {
-  const basePost = generateSmartPost(options);
+  // Generate variants with slight variations
+  const promises = [];
 
-  // Generate variations
-  const variants = [
-    basePost,
-    generateVariation(basePost, 1),
-    generateVariation(basePost, 2)
-  ];
+  for (let i = 0; i < count; i++) {
+    promises.push(generatePostWithAI(options));
+    // Add small delay between requests to avoid rate limiting
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
 
-  // Simulate staggered generation for better UX
-  await new Promise(resolve => setTimeout(resolve, 1200));
-
-  return variants.slice(0, count);
+  return Promise.all(promises);
 }
