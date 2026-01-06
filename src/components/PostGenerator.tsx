@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Copy, Check, Sparkles, AlertCircle } from "lucide-react";
+import { Copy, Check, Sparkles, AlertCircle, Clock, Image, TrendingUp, Hash, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,11 +13,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Separator } from "@/components/ui/separator";
 import { type PostGenerationOptions } from "@/lib/unicode";
-import { generateMultipleVariants } from "@/lib/ai";
+import { generateMultipleVariantsWithInsights, type PostWithInsights } from "@/lib/ai";
 
 export function PostGenerator() {
   const [formData, setFormData] = useState<PostGenerationOptions>({
@@ -31,7 +32,7 @@ export function PostGenerator() {
     cta: "feedback",
   });
 
-  const [generatedPosts, setGeneratedPosts] = useState<string[]>([]);
+  const [generatedPosts, setGeneratedPosts] = useState<PostWithInsights[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +44,7 @@ export function PostGenerator() {
     setError(null);
 
     try {
-      const posts = await generateMultipleVariants(formData, 3);
+      const posts = await generateMultipleVariantsWithInsights(formData, 3);
       setGeneratedPosts(posts);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to generate post');
@@ -74,7 +75,7 @@ export function PostGenerator() {
                 Generate Your Post
               </h2>
               <p className="text-muted-foreground text-sm">
-                Fill in the details and AI will create a professional LinkedIn post
+                AI analyzes your content and creates optimized LinkedIn posts
               </p>
             </div>
 
@@ -263,13 +264,13 @@ export function PostGenerator() {
                 ) : (
                   <>
                     <Sparkles className="mr-2 h-5 w-5" />
-                    Generate Post with AI
+                    Generate Best-in-Class Post
                   </>
                 )}
               </Button>
 
               <p className="text-xs text-muted-foreground text-center">
-                Powered by Groq AI (Llama 3.3 70B) • Real AI analysis • Unicode formatting
+                Powered by Groq AI (Llama 3.3 70B) • Optimized for maximum engagement
               </p>
             </div>
           </CardContent>
@@ -287,10 +288,10 @@ export function PostGenerator() {
             <CardContent className="text-center p-12">
               <Sparkles className="h-16 w-16 text-muted-foreground mx-auto mb-4 opacity-50" />
               <h3 className="text-xl font-semibold text-foreground mb-2">
-                Your AI-generated post will appear here
+                Your AI-optimized post will appear here
               </h3>
               <p className="text-muted-foreground text-sm">
-                Fill in the form and click generate to create your LinkedIn post
+                Fill in the form and click generate to create posts optimized for maximum reach
               </p>
             </CardContent>
           </Card>
@@ -304,7 +305,7 @@ export function PostGenerator() {
               ))}
             </TabsList>
             {generatedPosts.map((post, idx) => (
-              <TabsContent key={idx} value={idx.toString()}>
+              <TabsContent key={idx} value={idx.toString()} className="space-y-4">
                 <Card className="bg-card border-border">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
@@ -312,7 +313,7 @@ export function PostGenerator() {
                         AI Generated Post
                       </h3>
                       <Button
-                        onClick={() => handleCopy(post, idx)}
+                        onClick={() => handleCopy(post.content, idx)}
                         variant="outline"
                         size="sm"
                         className="gap-2"
@@ -325,19 +326,87 @@ export function PostGenerator() {
                         ) : (
                           <>
                             <Copy className="h-4 w-4" />
-                            Copy
+                            Copy Post
                           </>
                         )}
                       </Button>
                     </div>
-                    <div className="bg-background border border-border rounded-lg p-6">
+                    <div className="bg-background border border-border rounded-lg p-6 mb-4">
                       <pre className="whitespace-pre-wrap font-sans text-foreground leading-relaxed">
-                        {post}
+                        {post.content}
                       </pre>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-4 text-center">
-                      This post uses Unicode formatting (𝗕𝗼𝗹𝗱, 𝘐𝘵𝘢𝘭𝘪𝘤, s̸t̸r̸i̸k̸e̸) that works perfectly on LinkedIn
+                    <p className="text-xs text-muted-foreground text-center">
+                      Unicode formatting (𝗕𝗼𝗹𝗱, 𝘐𝘵𝘢𝘭𝘪𝘤) works perfectly on LinkedIn
                     </p>
+                  </CardContent>
+                </Card>
+
+                {/* Engagement Insights */}
+                <Card className="bg-card border-border">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-primary" />
+                      Engagement Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {/* Best Posting Times */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <Clock className="h-4 w-4 text-primary" />
+                        <h4 className="font-semibold text-foreground">Best Posting Times</h4>
+                      </div>
+                      <ul className="space-y-1 text-sm text-muted-foreground">
+                        {post.insights.bestPostingTimes.map((time, i) => (
+                          <li key={i}>{time}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Separator />
+
+                    {/* Image Recommendation */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <Image className="h-4 w-4 text-primary" />
+                        <h4 className="font-semibold text-foreground">Image Recommendation</h4>
+                      </div>
+                      <p className="text-sm text-muted-foreground">{post.insights.imageRecommendation}</p>
+                    </div>
+
+                    <Separator />
+
+                    {/* Hashtag Strategy */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <Hash className="h-4 w-4 text-primary" />
+                        <h4 className="font-semibold text-foreground">Hashtag Strategy</h4>
+                      </div>
+                      <p className="text-sm text-muted-foreground">{post.insights.hashtagStrategy}</p>
+                    </div>
+
+                    <Separator />
+
+                    {/* Engagement Tips */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <Lightbulb className="h-4 w-4 text-primary" />
+                        <h4 className="font-semibold text-foreground">Pro Tips for Maximum Reach</h4>
+                      </div>
+                      <ul className="space-y-1 text-sm text-muted-foreground">
+                        {post.insights.engagementTips.map((tip, i) => (
+                          <li key={i}>{tip}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <Separator />
+
+                    {/* Estimated Reach */}
+                    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3">
+                      <p className="text-sm font-medium text-foreground">{post.insights.estimatedReach}</p>
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
