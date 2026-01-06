@@ -47,7 +47,7 @@ export default function Landing() {
             </h1>
 
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-              PostCraft generates LinkedIn-ready posts with perfect Unicode
+              AI-powered LinkedIn post generator with perfect Unicode
               formatting — copy, paste, and publish without losing style.
             </p>
 
@@ -190,12 +190,12 @@ export default function Landing() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {[
-              "Unicode-based bold formatting",
-              "LinkedIn-native spacing",
-              "Professional emoji usage",
-              "Smart hooks & structure",
+              "AI-powered content generation",
+              "Unicode bold, italic & strikethrough",
+              "Adjustable word limit (50-500 words)",
+              "Multiple formatting styles",
+              "3 unique variants per generation",
               "Copy-paste that actually works",
-              "Built specifically for LinkedIn",
             ].map((feature, idx) => (
               <motion.div
                 key={idx}
@@ -219,7 +219,7 @@ export default function Landing() {
             className="text-center mt-12"
           >
             <p className="text-lg text-muted-foreground italic">
-              Built specifically for LinkedIn, not generic AI text.
+              Powered by GPT-4, optimized for LinkedIn.
             </p>
           </motion.div>
         </div>
@@ -248,18 +248,21 @@ export default function Landing() {
             className="bg-card border border-border rounded-lg p-8"
           >
             <pre className="whitespace-pre-wrap font-sans text-foreground leading-relaxed text-lg">
-{`🚀 𝗦𝗵𝗶𝗽𝗽𝗲𝗱 𝗮 𝗻𝗲𝘄 𝗽𝗿𝗼𝗷𝗲𝗰𝘁
+{`🚀 𝗝𝘂𝘀𝘁 𝘀𝗵𝗶𝗽𝗽𝗲𝗱 𝗮 𝗻𝗲𝘄 𝗽𝗿𝗼𝗷𝗲𝗰𝘁
 
 Spent the last few weeks building something I'm proud of.
 
 𝗪𝗵𝗮𝘁 𝘄𝗲 𝗯𝘂𝗶𝗹𝘁:
-✔️ Clean UI
+✔️ Clean, 𝘪𝘯𝘵𝘶𝘪𝘵𝘪𝘷𝘦 UI
 ✔️ Real-world use case
 ✔️ Scalable architecture
 
 Grateful for the learnings 🙌
 Always open to feedback 🤝`}
             </pre>
+            <p className="text-xs text-center text-muted-foreground mt-4">
+              Example showing 𝗕𝗼𝗹𝗱 and 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode formatting
+            </p>
           </motion.div>
         </div>
       </section>

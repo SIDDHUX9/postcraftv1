@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Copy, Check, Sparkles } from "lucide-react";
+import { Copy, Check, Sparkles, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
+import { Slider } from "@/components/ui/slider";
 import {
   Select,
   SelectContent,
@@ -14,36 +15,42 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  generateLinkedInPost,
-  type PostGenerationOptions,
-  type GeneratedPost,
-} from "@/lib/unicode";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { type PostGenerationOptions } from "@/lib/unicode";
+import { generateMultipleVariants } from "@/lib/ai";
 
 export function PostGenerator() {
   const [formData, setFormData] = useState<PostGenerationOptions>({
     postType: "achievement",
     tone: "professional",
     keyDetails: "",
+    wordLimit: 150,
     eventName: "",
     date: "",
     tags: "",
     cta: "feedback",
   });
 
-  const [generatedPosts, setGeneratedPosts] = useState<GeneratedPost[]>([]);
+  const [generatedPosts, setGeneratedPosts] = useState<string[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleGenerate = () => {
+  const handleGenerate = async () => {
     if (!formData.keyDetails.trim()) return;
 
     setIsGenerating(true);
-    setTimeout(() => {
-      const posts = generateLinkedInPost(formData);
+    setError(null);
+
+    try {
+      const posts = await generateMultipleVariants(formData, 3);
       setGeneratedPosts(posts);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to generate post');
+      console.error('Generation error:', err);
+    } finally {
       setIsGenerating(false);
-    }, 800);
+    }
   };
 
   const handleCopy = (content: string, index: number) => {
@@ -67,9 +74,16 @@ export function PostGenerator() {
                 Generate Your Post
               </h2>
               <p className="text-muted-foreground text-sm">
-                Fill in the details and we'll create a professional LinkedIn post
+                Fill in the details and AI will create a professional LinkedIn post
               </p>
             </div>
+
+            {error && (
+              <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
 
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
@@ -132,13 +146,34 @@ export function PostGenerator() {
                 </Label>
                 <Textarea
                   id="keyDetails"
-                  placeholder="What happened? What was the outcome? Add one detail per line..."
+                  placeholder="Describe what you want to share... Be specific about achievements, learnings, or outcomes."
                   value={formData.keyDetails}
                   onChange={(e) =>
                     setFormData({ ...formData, keyDetails: e.target.value })
                   }
                   className="min-h-[120px] bg-background resize-none"
                 />
+              </div>
+
+              <div>
+                <Label htmlFor="wordLimit" className="text-foreground mb-2 block">
+                  Word Limit: {formData.wordLimit} words
+                </Label>
+                <Slider
+                  id="wordLimit"
+                  min={50}
+                  max={500}
+                  step={25}
+                  value={[formData.wordLimit]}
+                  onValueChange={([value]) =>
+                    setFormData({ ...formData, wordLimit: value })
+                  }
+                  className="py-4"
+                />
+                <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                  <span>50 words</span>
+                  <span>500 words</span>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -223,15 +258,19 @@ export function PostGenerator() {
                 {isGenerating ? (
                   <>
                     <Sparkles className="mr-2 h-5 w-5 animate-pulse" />
-                    Generating...
+                    Generating with AI...
                   </>
                 ) : (
                   <>
                     <Sparkles className="mr-2 h-5 w-5" />
-                    Generate Post
+                    Generate Post with AI
                   </>
                 )}
               </Button>
+
+              <p className="text-xs text-muted-foreground text-center">
+                Powered by OpenAI GPT-4 • Formats preserved with Unicode
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -248,7 +287,7 @@ export function PostGenerator() {
             <CardContent className="text-center p-12">
               <Sparkles className="h-16 w-16 text-muted-foreground mx-auto mb-4 opacity-50" />
               <h3 className="text-xl font-semibold text-foreground mb-2">
-                Your post will appear here
+                Your AI-generated post will appear here
               </h3>
               <p className="text-muted-foreground text-sm">
                 Fill in the form and click generate to create your LinkedIn post
@@ -270,10 +309,10 @@ export function PostGenerator() {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="text-lg font-semibold text-foreground">
-                        Generated Post
+                        AI Generated Post
                       </h3>
                       <Button
-                        onClick={() => handleCopy(post.content, idx)}
+                        onClick={() => handleCopy(post, idx)}
                         variant="outline"
                         size="sm"
                         className="gap-2"
@@ -293,12 +332,11 @@ export function PostGenerator() {
                     </div>
                     <div className="bg-background border border-border rounded-lg p-6">
                       <pre className="whitespace-pre-wrap font-sans text-foreground leading-relaxed">
-                        {post.content}
+                        {post}
                       </pre>
                     </div>
                     <p className="text-xs text-muted-foreground mt-4 text-center">
-                      This post uses Unicode formatting that works perfectly on
-                      LinkedIn
+                      This post uses Unicode formatting (𝗕𝗼𝗹𝗱, 𝘐𝘵𝘢𝘭𝘪𝘤, s̸t̸r̸i̸k̸e̸) that works perfectly on LinkedIn
                     </p>
                   </CardContent>
                 </Card>

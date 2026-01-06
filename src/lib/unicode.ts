@@ -1,5 +1,5 @@
 // Unicode text formatting utilities for LinkedIn posts
-// These convert normal text to Unicode bold characters that preserve formatting when copy-pasted
+// These convert normal text to Unicode characters that preserve formatting when copy-pasted
 
 const unicodeBoldMap: Record<string, string> = {
   'a': '𝗮', 'b': '𝗯', 'c': '𝗰', 'd': '𝗱', 'e': '𝗲', 'f': '𝗳', 'g': '𝗴', 'h': '𝗵',
@@ -14,14 +14,50 @@ const unicodeBoldMap: Record<string, string> = {
   '8': '𝟴', '9': '𝟵'
 };
 
+const unicodeItalicMap: Record<string, string> = {
+  'a': '𝘢', 'b': '𝘣', 'c': '𝘤', 'd': '𝘥', 'e': '𝘦', 'f': '𝘧', 'g': '𝘨', 'h': '𝘩',
+  'i': '𝘪', 'j': '𝘫', 'k': '𝘬', 'l': '𝘭', 'm': '𝘮', 'n': '𝘯', 'o': '𝘰', 'p': '𝘱',
+  'q': '𝘲', 'r': '𝘳', 's': '𝘴', 't': '𝘵', 'u': '𝘶', 'v': '𝘷', 'w': '𝘸', 'x': '𝘹',
+  'y': '𝘺', 'z': '𝘻',
+  'A': '𝘈', 'B': '𝘉', 'C': '𝘊', 'D': '𝘋', 'E': '𝘌', 'F': '𝘍', 'G': '𝘎', 'H': '𝘏',
+  'I': '𝘐', 'J': '𝘑', 'K': '𝘒', 'L': '𝘓', 'M': '𝘔', 'N': '𝘕', 'O': '𝘖', 'P': '𝘗',
+  'Q': '𝘘', 'R': '𝘙', 'S': '𝘚', 'T': '𝘛', 'U': '𝘜', 'V': '𝘝', 'W': '𝘞', 'X': '𝘟',
+  'Y': '𝘠', 'Z': '𝘡'
+};
+
 export function toBold(text: string): string {
   return text.split('').map(char => unicodeBoldMap[char] || char).join('');
+}
+
+export function toItalic(text: string): string {
+  return text.split('').map(char => unicodeItalicMap[char] || char).join('');
+}
+
+export function toStrikethrough(text: string): string {
+  return text.split('').map(char => char + '\u0338').join('');
+}
+
+// Process markdown-like syntax to Unicode
+export function processFormatting(text: string): string {
+  // Bold: **text** or __text__
+  text = text.replace(/\*\*(.+?)\*\*/g, (_, content) => toBold(content));
+  text = text.replace(/__(.+?)__/g, (_, content) => toBold(content));
+
+  // Italic: *text* or _text_
+  text = text.replace(/\*(.+?)\*/g, (_, content) => toItalic(content));
+  text = text.replace(/_(.+?)_/g, (_, content) => toItalic(content));
+
+  // Strikethrough: ~~text~~
+  text = text.replace(/~~(.+?)~~/g, (_, content) => toStrikethrough(content));
+
+  return text;
 }
 
 export interface PostGenerationOptions {
   postType: 'achievement' | 'event' | 'project' | 'learning' | 'hackathon' | 'journey';
   tone: 'professional' | 'calm' | 'storytelling' | 'builder';
   keyDetails: string;
+  wordLimit: number;
   eventName?: string;
   date?: string;
   tags?: string;
@@ -31,135 +67,4 @@ export interface PostGenerationOptions {
 export interface GeneratedPost {
   content: string;
   variant: number;
-}
-
-const emojisByType = {
-  achievement: ['🚀', '🎯', '✨', '🏆'],
-  event: ['📅', '🎤', '🎉', '💡'],
-  project: ['🛠️', '⚡', '🔧', '💻'],
-  learning: ['📚', '🧠', '💭', '🌱'],
-  hackathon: ['⚡', '🏃', '💻', '🔥'],
-  journey: ['🌟', '🚀', '💪', '🙌']
-};
-
-const bulletPoints = ['✔️', '•', '➜', '→', '▸'];
-
-function getRandomEmoji(type: PostGenerationOptions['postType']): string {
-  const emojis = emojisByType[type];
-  return emojis[Math.floor(Math.random() * emojis.length)];
-}
-
-function getRandomBullet(): string {
-  return bulletPoints[Math.floor(Math.random() * bulletPoints.length)];
-}
-
-function generateHook(type: PostGenerationOptions['postType'], tone: string, details: string): string {
-  const hooks = {
-    achievement: [
-      `${getRandomEmoji(type)} ${toBold('Just shipped something I\'m proud of')}`,
-      `${toBold('Big milestone today')}`,
-      `${getRandomEmoji(type)} ${toBold('Crossed a major goal off the list')}`
-    ],
-    event: [
-      `${getRandomEmoji(type)} ${toBold('Excited to share what happened')}`,
-      `${toBold('Just wrapped up an incredible experience')}`,
-      `${getRandomEmoji(type)} ${toBold('Event recap')}`
-    ],
-    project: [
-      `${getRandomEmoji(type)} ${toBold('Shipped a new project')}`,
-      `${toBold('Built something worth sharing')}`,
-      `${getRandomEmoji(type)} ${toBold('New project live')}`
-    ],
-    learning: [
-      `${getRandomEmoji(type)} ${toBold('Key learnings from the past few weeks')}`,
-      `${toBold('What I learned recently')}`,
-      `${getRandomEmoji(type)} ${toBold('Growth update')}`
-    ],
-    hackathon: [
-      `${getRandomEmoji(type)} ${toBold('Hackathon recap')}`,
-      `${toBold('48 hours of building')}`,
-      `${getRandomEmoji(type)} ${toBold('What we built this weekend')}`
-    ],
-    journey: [
-      `${getRandomEmoji(type)} ${toBold('Reflecting on the journey')}`,
-      `${toBold('Where we started vs where we are now')}`,
-      `${getRandomEmoji(type)} ${toBold('Progress update')}`
-    ]
-  };
-
-  return hooks[type][Math.floor(Math.random() * hooks[type].length)];
-}
-
-function generateCTA(cta: PostGenerationOptions['cta']): string {
-  const ctas = {
-    feedback: 'Always open to feedback 🤝',
-    connect: 'Let\'s connect if this resonates 👋',
-    hiring: 'We\'re hiring! DM me if interested 📩',
-    thoughts: 'What are your thoughts? 💭',
-    none: ''
-  };
-  return ctas[cta];
-}
-
-export function generateLinkedInPost(options: PostGenerationOptions): GeneratedPost[] {
-  const { postType, tone, keyDetails, eventName, date, tags, cta } = options;
-
-  const variants: GeneratedPost[] = [];
-
-  // Generate 3 variants
-  for (let i = 0; i < 3; i++) {
-    const hook = generateHook(postType, tone, keyDetails);
-    const bullet = getRandomBullet();
-
-    // Parse key details into bullet points
-    const detailLines = keyDetails.split('\n').filter(line => line.trim());
-    const formattedDetails = detailLines.slice(0, 4).map(line => `${bullet} ${line.trim()}`).join('\n');
-
-    // Build the post
-    let post = `${hook}\n\n`;
-
-    if (tone === 'storytelling') {
-      post += `${keyDetails.split('\n')[0]}\n\n`;
-    }
-
-    if (eventName) {
-      post += `${toBold('Event:')} ${eventName}\n`;
-    }
-
-    if (date) {
-      post += `${toBold('When:')} ${date}\n`;
-    }
-
-    if (detailLines.length > 0) {
-      post += `${toBold('Key highlights:')}\n${formattedDetails}\n\n`;
-    }
-
-    // Add closing
-    if (tone === 'calm' || tone === 'professional') {
-      post += 'Grateful for the experience 🙏\n';
-    } else if (tone === 'builder') {
-      post += 'Excited for what\'s next 🚀\n';
-    }
-
-    // Add CTA
-    const ctaText = generateCTA(cta);
-    if (ctaText) {
-      post += `${ctaText}\n`;
-    }
-
-    // Add tags
-    if (tags && tags.trim()) {
-      const tagList = tags.split(',').map(t => t.trim()).filter(t => t);
-      if (tagList.length > 0) {
-        post += `\n${tagList.slice(0, 5).map(tag => tag.startsWith('#') ? tag : `#${tag}`).join(' ')}`;
-      }
-    }
-
-    variants.push({
-      content: post.trim(),
-      variant: i + 1
-    });
-  }
-
-  return variants;
 }
