@@ -2,7 +2,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Check, Sparkles, ArrowRight, Clock, Image, TrendingUp, Zap, Brain, Target, Award, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PostGenerator } from "@/components/PostGenerator";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useState } from "react";
+import { TypeAnimation } from 'react-type-animation';
 
 export default function Landing() {
   const [showGenerator, setShowGenerator] = useState(false);
@@ -37,6 +39,11 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Theme Toggle - Fixed Position */}
+      <div className="fixed top-6 right-6 z-50">
+        <ThemeToggle />
+      </div>
+
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         {/* Animated background gradient */}
@@ -98,7 +105,7 @@ export default function Landing() {
               </div>
             </motion.div>
 
-            {/* Main headline */}
+            {/* Main headline with typewriter */}
             <motion.h1
               className="text-5xl sm:text-6xl lg:text-8xl font-bold text-foreground mb-8 leading-tight"
               initial={{ opacity: 0, y: 30 }}
@@ -107,19 +114,23 @@ export default function Landing() {
             >
               LinkedIn Posts That
               <br />
-              <motion.span
-                className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent"
-                animate={{
-                  backgroundPosition: ["0%", "100%", "0%"],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-              >
-                Maximize Engagement
-              </motion.span>
+              <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+                <TypeAnimation
+                  sequence={[
+                    'Maximize Engagement',
+                    2000,
+                    'Go Viral',
+                    2000,
+                    'Drive Results',
+                    2000,
+                    'Stand Out',
+                    2000,
+                  ]}
+                  wrapper="span"
+                  speed={50}
+                  repeat={Infinity}
+                />
+              </span>
             </motion.h1>
 
             {/* Subtitle */}
@@ -490,13 +501,53 @@ Always open to feedback 🤝
               </ul>
             </div>
           </div>
-          <div className="pt-8 border-t border-border text-center">
-            <p className="text-muted-foreground">
-              Built for builders, professionals, and creators.
-            </p>
-            <p className="text-foreground font-semibold mt-2">
-              PostCraft — Make every post count.
-            </p>
+          <div className="pt-8 border-t border-border">
+            {/* Phantom Codes Credit */}
+            <div className="text-center mb-6">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="inline-block"
+              >
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/50" />
+                  <Award className="h-5 w-5 text-primary" />
+                  <span className="text-sm font-semibold text-primary uppercase tracking-wider">
+                    Phantom Codes
+                  </span>
+                  <Award className="h-5 w-5 text-primary" />
+                  <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/50" />
+                </div>
+                <p className="text-foreground font-bold text-lg mb-1">
+                  A Collection of Real-World Problem Solving Projects
+                </p>
+                <p className="text-muted-foreground text-sm">
+                  Building practical solutions that make a difference
+                </p>
+              </motion.div>
+            </div>
+
+            {/* Creator Credit */}
+            <div className="text-center pt-6 border-t border-border/50">
+              <p className="text-muted-foreground mb-2">
+                Built for builders, professionals, and creators
+              </p>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                className="inline-block"
+              >
+                <p className="text-foreground font-bold text-lg">
+                  Crafted by{" "}
+                  <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+                    Siddhu Singh
+                  </span>
+                </p>
+              </motion.div>
+              <p className="text-sm text-muted-foreground mt-3">
+                PostCraft — Make every post count. ✨
+              </p>
+            </div>
           </div>
         </div>
       </footer>
