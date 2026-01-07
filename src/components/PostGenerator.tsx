@@ -74,23 +74,28 @@ export function PostGenerator() {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 py-12 grid lg:grid-cols-2 gap-8">
+    <div className="w-full max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-2 gap-8">
       {/* Form Section */}
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
+        initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="lg:sticky lg:top-24 lg:self-start"
       >
-        <Card className="bg-card border-border">
-          <CardContent className="p-6 space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold text-foreground mb-2">
+        <Card className="bg-card/50 backdrop-blur-sm border-2 shadow-xl hover:shadow-2xl transition-shadow duration-300">
+          <CardContent className="p-6 sm:p-8 space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
                 Generate Your Post
               </h2>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-muted-foreground">
                 AI analyzes your content and creates optimized LinkedIn posts
               </p>
-            </div>
+            </motion.div>
 
             {error && (
               <Alert variant="destructive">
@@ -292,20 +297,38 @@ export function PostGenerator() {
 
       {/* Output Section */}
       <motion.div
-        initial={{ opacity: 0, x: 20 }}
+        initial={{ opacity: 0, x: 30 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
+        transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
       >
         {generatedPosts.length === 0 ? (
-          <Card className="bg-card border-border h-full flex items-center justify-center">
+          <Card className="bg-card/50 backdrop-blur-sm border-2 shadow-xl h-full flex items-center justify-center">
             <CardContent className="text-center p-12">
-              <Sparkles className="h-16 w-16 text-muted-foreground mx-auto mb-4 opacity-50" />
-              <h3 className="text-xl font-semibold text-foreground mb-2">
-                Your AI-optimized post will appear here
-              </h3>
-              <p className="text-muted-foreground text-sm">
-                Fill in the form and click generate to create posts optimized for maximum reach
-              </p>
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                <motion.div
+                  animate={{
+                    rotate: [0, 10, -10, 0],
+                    scale: [1, 1.1, 1]
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <Sparkles className="h-16 w-16 text-primary mx-auto mb-4 opacity-60" />
+                </motion.div>
+                <h3 className="text-xl font-semibold text-foreground mb-2">
+                  Your AI-optimized posts will appear here
+                </h3>
+                <p className="text-muted-foreground">
+                  Fill in the form and click generate to create 3 unique variants optimized for maximum reach
+                </p>
+              </motion.div>
             </CardContent>
           </Card>
         ) : (

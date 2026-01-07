@@ -1,22 +1,14 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Check, Sparkles, ArrowRight, Clock, Image, TrendingUp, Zap, Brain, Target, Award, Users, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PostGenerator } from "@/components/PostGenerator";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { useState } from "react";
 import { TypeAnimation } from 'react-type-animation';
+import { useNavigate } from "react-router";
 
 export default function Landing() {
-  const [showGenerator, setShowGenerator] = useState(false);
+  const navigate = useNavigate();
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 200], [1, 0]);
-
-  const scrollToGenerator = () => {
-    setShowGenerator(true);
-    setTimeout(() => {
-      document.getElementById("generator")?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
-  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -100,7 +92,7 @@ export default function Landing() {
               </a>
               <Button
                 size="sm"
-                onClick={scrollToGenerator}
+                onClick={() => navigate("/generate")}
                 className="ml-2 bg-primary hover:bg-primary/90 text-primary-foreground"
               >
                 Generate Post
@@ -117,7 +109,7 @@ export default function Landing() {
               {/* Mobile Generate Button */}
               <Button
                 size="sm"
-                onClick={scrollToGenerator}
+                onClick={() => navigate("/generate")}
                 className="md:hidden bg-primary hover:bg-primary/90 text-primary-foreground"
               >
                 Generate
@@ -236,7 +228,7 @@ export default function Landing() {
               transition={{ duration: 0.7, delay: 0.6 }}
             >
               <Button
-                onClick={scrollToGenerator}
+                onClick={() => navigate("/generate")}
                 size="lg"
                 className="text-lg px-10 py-7 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all"
               >
@@ -244,7 +236,7 @@ export default function Landing() {
                 Generate Your Best Post
               </Button>
               <Button
-                onClick={scrollToGenerator}
+                onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
                 size="lg"
                 variant="outline"
                 className="text-lg px-10 py-7 border-2"
@@ -477,34 +469,6 @@ Always open to feedback 🤝
         </div>
       </section>
 
-      {/* Generator Section */}
-      {showGenerator && (
-        <motion.section
-          id="generator"
-          className="py-24 bg-background"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="max-w-7xl mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
-              <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
-                Generate Your Perfect Post
-              </h2>
-              <p className="text-xl text-muted-foreground">
-                Get 3 AI-optimized variants with engagement insights
-              </p>
-            </motion.div>
-            <PostGenerator />
-          </div>
-        </motion.section>
-      )}
-
       {/* Final CTA */}
       <section className="py-32 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent relative overflow-hidden">
         <motion.div
@@ -538,7 +502,7 @@ Always open to feedback 🤝
             </p>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
-                onClick={scrollToGenerator}
+                onClick={() => navigate("/generate")}
                 size="lg"
                 className="text-xl px-14 py-8 bg-primary hover:bg-primary/90 text-primary-foreground shadow-2xl shadow-primary/30"
               >
