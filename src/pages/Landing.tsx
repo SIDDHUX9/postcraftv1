@@ -92,11 +92,25 @@ export default function Landing() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
+            {/* Logo */}
+            <motion.div
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.6, type: "spring", stiffness: 200 }}
+              className="flex justify-center mb-6"
+            >
+              <img
+                src="/assets/post.png"
+                alt="PostCraft Logo"
+                className="h-20 w-20 object-contain drop-shadow-2xl"
+              />
+            </motion.div>
+
             {/* Badge */}
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="flex justify-center mb-8"
             >
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2.5 rounded-full text-sm font-medium border border-primary/20 backdrop-blur-sm">
@@ -474,8 +488,12 @@ Always open to feedback 🤝
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-12 mb-12">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Sparkles className="h-6 w-6 text-primary" />
+              <div className="flex items-center gap-3 mb-4">
+                <img
+                  src="/assets/post.png"
+                  alt="PostCraft Logo"
+                  className="h-10 w-10 object-contain"
+                />
                 <span className="text-xl font-bold text-foreground">PostCraft</span>
               </div>
               <p className="text-muted-foreground">
