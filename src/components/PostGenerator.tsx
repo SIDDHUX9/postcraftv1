@@ -20,6 +20,19 @@ import { Separator } from "@/components/ui/separator";
 import { type PostGenerationOptions } from "@/lib/unicode";
 import { generateMultipleVariantsWithInsights, type PostWithInsights } from "@/lib/ai";
 
+const getPlaceholderByPostType = (postType: string): string => {
+  const placeholders: Record<string, string> = {
+    achievement: "📌 Example: 'Just completed my AWS Solutions Architect certification after 3 months of preparation. Scored 920/1000. Key topics that helped: VPC design, S3 security, Lambda optimization.'\n\n💡 Include: What you achieved, how long it took, key metrics/results, what you learned, challenges overcome.",
+    event: "📌 Example: 'Attended Google I/O 2024 in Mountain View. Key takeaways: New Gemini API features, Android 15 updates, Firebase improvements. Met 50+ developers, attended 8 sessions.'\n\n💡 Include: Event name, location, key learnings, networking highlights, memorable moments, actionable insights.",
+    project: "📌 Example: 'Built an AI-powered task manager using Next.js, OpenAI API, and Supabase. Features: smart scheduling, voice input, analytics dashboard. 1000+ users in first week, 4.8★ rating.'\n\n💡 Include: Project name, tech stack, key features, problem it solves, results/metrics, challenges faced, what's next.",
+    learning: "📌 Example: 'Spent last 30 days learning Rust. Built a CLI tool for file encryption. Key insights: ownership model is brilliant, steep learning curve worth it, performance gains are real.'\n\n💡 Include: What you learned, duration, how you learned (course/book/project), key insights, practical applications, advice for others.",
+    hackathon: "📌 Example: 'Won 1st place at ETHGlobal hackathon with our DeFi lending platform. Built in 36 hours using Solidity, React, and Hardhat. Prize: $10k + mentorship. Team of 4.'\n\n💡 Include: Hackathon name, what you built, tech stack, team size, placement/prize, time constraints, key innovations.",
+    journey: "📌 Example: 'From bootcamp graduate to Senior Engineer at Microsoft in 18 months. Applied to 200+ companies, got 15 interviews, 3 offers. Key factors: consistent LeetCode practice, open source contributions, networking.'\n\n💡 Include: Starting point, current status, timeline, key milestones, numbers/metrics, lessons learned, advice for others."
+  };
+
+  return placeholders[postType] || placeholders.achievement;
+};
+
 export function PostGenerator() {
   const [formData, setFormData] = useState<PostGenerationOptions>({
     postType: "achievement",
@@ -147,12 +160,12 @@ export function PostGenerator() {
                 </Label>
                 <Textarea
                   id="keyDetails"
-                  placeholder="Describe what you want to share... Be specific about achievements, learnings, or outcomes."
+                  placeholder={getPlaceholderByPostType(formData.postType)}
                   value={formData.keyDetails}
                   onChange={(e) =>
                     setFormData({ ...formData, keyDetails: e.target.value })
                   }
-                  className="min-h-[120px] bg-background resize-none"
+                  className="min-h-[180px] bg-background resize-none"
                 />
               </div>
 
