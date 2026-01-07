@@ -545,9 +545,14 @@ Always open to feedback 🤝
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/50" />
                   <Award className="h-5 w-5 text-primary" />
-                  <span className="text-sm font-semibold text-primary uppercase tracking-wider">
+                  <a
+                    href="https://sidcode.vercel.app/#projects"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-primary uppercase tracking-wider hover:underline transition-all"
+                  >
                     Phantom Codes
-                  </span>
+                  </a>
                   <Award className="h-5 w-5 text-primary" />
                   <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/50" />
                 </div>
@@ -571,9 +576,14 @@ Always open to feedback 🤝
               >
                 <p className="text-foreground font-bold text-lg">
                   Crafted by{" "}
-                  <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+                  <a
+                    href="https://www.linkedin.com/in/siddhu-singh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent hover:underline transition-all"
+                  >
                     Siddhu Singh
-                  </span>
+                  </a>
                 </p>
               </motion.div>
               <p className="text-sm text-muted-foreground mt-3">
