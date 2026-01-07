@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Check, Sparkles, ArrowRight, Clock, Image, TrendingUp, Zap, Brain, Target, Award, Users } from "lucide-react";
+import { Check, Sparkles, ArrowRight, Clock, Image, TrendingUp, Zap, Brain, Target, Award, Users, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PostGenerator } from "@/components/PostGenerator";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -586,7 +586,32 @@ Always open to feedback 🤝
                   </a>
                 </p>
               </motion.div>
-              <p className="text-sm text-muted-foreground mt-3">
+
+              {/* Contact Buttons */}
+              <div className="flex items-center justify-center gap-3 mt-4">
+                <motion.a
+                  href="https://www.linkedin.com/in/siddhu-singh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-primary/10 hover:bg-primary/20 border border-primary/20 hover:border-primary/40 transition-all"
+                  aria-label="LinkedIn Profile"
+                >
+                  <Linkedin className="h-4 w-4 text-primary" />
+                </motion.a>
+                <motion.a
+                  href="mailto:siddhu3116@gmail.com"
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex items-center justify-center h-9 w-9 rounded-full bg-primary/10 hover:bg-primary/20 border border-primary/20 hover:border-primary/40 transition-all"
+                  aria-label="Send Email"
+                >
+                  <Mail className="h-4 w-4 text-primary" />
+                </motion.a>
+              </div>
+
+              <p className="text-sm text-muted-foreground mt-4">
                 PostCraft — Make every post count. ✨
               </p>
             </div>
