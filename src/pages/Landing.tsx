@@ -39,13 +39,41 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Theme Toggle - Fixed Position */}
-      <div className="fixed top-6 right-6 z-50">
-        <ThemeToggle />
-      </div>
+      {/* Elegant Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/80 border-b border-border/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo and Brand */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+              className="flex items-center gap-3"
+            >
+              <img
+                src="/assets/postw.png"
+                alt="PostCraft"
+                className="h-8 w-8 object-contain"
+              />
+              <span className="text-lg font-bold text-foreground tracking-tight">
+                PostCraft
+              </span>
+            </motion.div>
+
+            {/* Theme Toggle */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <ThemeToggle />
+            </motion.div>
+          </div>
+        </div>
+      </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
+      <section className="relative overflow-hidden pt-16">
         {/* Animated background gradient */}
         <motion.div
           className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/5 pointer-events-none"
@@ -92,25 +120,11 @@ export default function Landing() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            {/* Logo */}
-            <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.6, type: "spring", stiffness: 200 }}
-              className="flex justify-center mb-6"
-            >
-              <img
-                src="/assets/post.png"
-                alt="PostCraft Logo"
-                className="h-20 w-20 object-contain drop-shadow-2xl"
-              />
-            </motion.div>
-
             {/* Badge */}
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.5 }}
               className="flex justify-center mb-8"
             >
               <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2.5 rounded-full text-sm font-medium border border-primary/20 backdrop-blur-sm">
@@ -490,7 +504,7 @@ Always open to feedback 🤝
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <img
-                  src="/assets/post.png"
+                  src="/assets/postw.png"
                   alt="PostCraft Logo"
                   className="h-10 w-10 object-contain"
                 />
