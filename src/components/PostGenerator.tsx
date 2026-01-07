@@ -351,62 +351,66 @@ export function PostGenerator() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    {/* Best Posting Times */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <Clock className="h-4 w-4 text-primary" />
-                        <h4 className="font-semibold text-foreground">Best Posting Times</h4>
-                      </div>
-                      <ul className="space-y-1 text-sm text-muted-foreground">
-                        {post.insights.bestPostingTimes.map((time, i) => (
-                          <li key={i}>{time}</li>
-                        ))}
-                      </ul>
-                    </div>
+                    {post.insights && (
+                      <>
+                        {/* Best Posting Times */}
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <Clock className="h-4 w-4 text-primary" />
+                            <h4 className="font-semibold text-foreground">Best Posting Times</h4>
+                          </div>
+                          <ul className="space-y-1 text-sm text-muted-foreground">
+                            {post.insights.bestPostingTimes?.map((time, i) => (
+                              <li key={i}>{time}</li>
+                            ))}
+                          </ul>
+                        </div>
 
-                    <Separator />
+                        <Separator />
 
-                    {/* Image Recommendation */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <Image className="h-4 w-4 text-primary" />
-                        <h4 className="font-semibold text-foreground">Image Recommendation</h4>
-                      </div>
-                      <p className="text-sm text-muted-foreground">{post.insights.imageRecommendation}</p>
-                    </div>
+                        {/* Image Recommendation */}
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <Image className="h-4 w-4 text-primary" />
+                            <h4 className="font-semibold text-foreground">Image Recommendation</h4>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{post.insights.imageRecommendation}</p>
+                        </div>
 
-                    <Separator />
+                        <Separator />
 
-                    {/* Hashtag Strategy */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <Hash className="h-4 w-4 text-primary" />
-                        <h4 className="font-semibold text-foreground">Hashtag Strategy</h4>
-                      </div>
-                      <p className="text-sm text-muted-foreground">{post.insights.hashtagStrategy}</p>
-                    </div>
+                        {/* Hashtag Strategy */}
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <Hash className="h-4 w-4 text-primary" />
+                            <h4 className="font-semibold text-foreground">Hashtag Strategy</h4>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{post.insights.hashtagStrategy}</p>
+                        </div>
 
-                    <Separator />
+                        <Separator />
 
-                    {/* Engagement Tips */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <Lightbulb className="h-4 w-4 text-primary" />
-                        <h4 className="font-semibold text-foreground">Pro Tips for Maximum Reach</h4>
-                      </div>
-                      <ul className="space-y-1 text-sm text-muted-foreground">
-                        {post.insights.engagementTips.map((tip, i) => (
-                          <li key={i}>{tip}</li>
-                        ))}
-                      </ul>
-                    </div>
+                        {/* Engagement Tips */}
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className="h-4 w-4 text-primary" />
+                            <h4 className="font-semibold text-foreground">Pro Tips for Maximum Reach</h4>
+                          </div>
+                          <ul className="space-y-1 text-sm text-muted-foreground">
+                            {post.insights.engagementTips?.map((tip, i) => (
+                              <li key={i}>{tip}</li>
+                            ))}
+                          </ul>
+                        </div>
 
-                    <Separator />
+                        <Separator />
 
-                    {/* Estimated Reach */}
-                    <div className="bg-primary/5 border border-primary/20 rounded-lg p-3">
-                      <p className="text-sm font-medium text-foreground">{post.insights.estimatedReach}</p>
-                    </div>
+                        {/* Estimated Reach */}
+                        <div className="bg-primary/5 border border-primary/20 rounded-lg p-3">
+                          <p className="text-sm font-medium text-foreground">{post.insights.estimatedReach}</p>
+                        </div>
+                      </>
+                    )}
                   </CardContent>
                 </Card>
               </TabsContent>
