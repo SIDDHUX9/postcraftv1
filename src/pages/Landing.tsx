@@ -11,19 +11,37 @@ export default function Landing() {
   const opacity = useTransform(scrollY, [0, 200], [1, 0]);
 
   // Typewriter effect
-  const [typewriterText, setTypewriterText] = useState("Maximize Engagement");
+  const [typewriterText, setTypewriterText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [phraseIndex, setPhraseIndex] = useState(0);
 
   useEffect(() => {
     const phrases = ["Maximize Engagement", "Go Viral", "Drive Results", "Stand Out"];
-    let currentIndex = 0;
+    const currentPhrase = phrases[phraseIndex];
+    const typingSpeed = isDeleting ? 50 : 100;
+    const pauseAfterTyping = 2000;
+    const pauseAfterDeleting = 500;
 
-    const interval = setInterval(() => {
-      currentIndex = (currentIndex + 1) % phrases.length;
-      setTypewriterText(phrases[currentIndex]);
-    }, 3000);
+    const timeout = setTimeout(() => {
+      if (!isDeleting && typewriterText === currentPhrase) {
+        // Finished typing, wait then start deleting
+        setTimeout(() => setIsDeleting(true), pauseAfterTyping);
+      } else if (isDeleting && typewriterText === "") {
+        // Finished deleting, move to next phrase
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+        setTimeout(() => {}, pauseAfterDeleting);
+      } else if (isDeleting) {
+        // Delete one character
+        setTypewriterText(currentPhrase.substring(0, typewriterText.length - 1));
+      } else {
+        // Type one character
+        setTypewriterText(currentPhrase.substring(0, typewriterText.length + 1));
+      }
+    }, typingSpeed);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearTimeout(timeout);
+  }, [typewriterText, isDeleting, phraseIndex]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -205,16 +223,10 @@ export default function Landing() {
             >
               LinkedIn Posts That
               <br />
-              <motion.span
-                key={typewriterText}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.5 }}
-                className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent"
-              >
+              <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent inline-block min-h-[1.2em]">
                 {typewriterText}
-              </motion.span>
+                <span className="animate-pulse ml-1">|</span>
+              </span>
             </motion.h1>
 
             {/* Subtitle */}
