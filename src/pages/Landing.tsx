@@ -12,14 +12,16 @@ export default function Landing() {
 
   // Typewriter effect
   const [typewriterText, setTypewriterText] = useState("Maximize Engagement");
-  const phrases = ["Maximize Engagement", "Go Viral", "Drive Results", "Stand Out"];
 
   useEffect(() => {
+    const phrases = ["Maximize Engagement", "Go Viral", "Drive Results", "Stand Out"];
     let currentIndex = 0;
+
     const interval = setInterval(() => {
       currentIndex = (currentIndex + 1) % phrases.length;
       setTypewriterText(phrases[currentIndex]);
     }, 3000);
+
     return () => clearInterval(interval);
   }, []);
 
