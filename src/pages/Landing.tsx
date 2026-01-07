@@ -48,7 +48,8 @@ export default function Landing() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="flex items-center gap-3"
+              className="flex items-center gap-3 cursor-pointer"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               <img
                 src="/assets/postw.png"
@@ -60,12 +61,67 @@ export default function Landing() {
               </span>
             </motion.div>
 
+            {/* Navigation Links */}
+            <motion.nav
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="hidden md:flex items-center gap-1"
+            >
+              <a
+                href="#home"
+                className="px-4 py-2 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-accent rounded-md transition-all"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                Home
+              </a>
+              <a
+                href="#features"
+                className="px-4 py-2 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-accent rounded-md transition-all"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                Features
+              </a>
+              <a
+                href="#about"
+                className="px-4 py-2 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-accent rounded-md transition-all"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                About
+              </a>
+              <Button
+                size="sm"
+                onClick={scrollToGenerator}
+                className="ml-2 bg-primary hover:bg-primary/90 text-primary-foreground"
+              >
+                Generate Post
+              </Button>
+            </motion.nav>
+
             {/* Theme Toggle */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
+              className="flex items-center gap-3"
             >
+              {/* Mobile Generate Button */}
+              <Button
+                size="sm"
+                onClick={scrollToGenerator}
+                className="md:hidden bg-primary hover:bg-primary/90 text-primary-foreground"
+              >
+                Generate
+              </Button>
               <ThemeToggle />
             </motion.div>
           </div>
@@ -73,7 +129,7 @@ export default function Landing() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-16">
+      <section id="home" className="relative overflow-hidden pt-16">
         {/* Animated background gradient */}
         <motion.div
           className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/5 pointer-events-none"
@@ -227,7 +283,7 @@ export default function Landing() {
       </section>
 
       {/* Features Grid */}
-      <section className="py-24 bg-muted/30 relative overflow-hidden">
+      <section id="features" className="py-24 bg-muted/30 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-white/[0.02] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 relative z-10">
           <motion.div
@@ -307,8 +363,8 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-24">
+      {/* How It Works / About */}
+      <section id="about" className="py-24">
         <div className="max-w-7xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
