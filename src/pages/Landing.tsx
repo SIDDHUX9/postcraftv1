@@ -2,13 +2,26 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Check, Sparkles, ArrowRight, Clock, Image, TrendingUp, Zap, Brain, Target, Award, Users, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { TypeAnimation } from 'react-type-animation';
 import { useNavigate } from "react-router";
+import { useState, useEffect } from "react";
 
 export default function Landing() {
   const navigate = useNavigate();
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 200], [1, 0]);
+
+  // Typewriter effect
+  const [typewriterText, setTypewriterText] = useState("Maximize Engagement");
+  const phrases = ["Maximize Engagement", "Go Viral", "Drive Results", "Stand Out"];
+
+  useEffect(() => {
+    let currentIndex = 0;
+    const interval = setInterval(() => {
+      currentIndex = (currentIndex + 1) % phrases.length;
+      setTypewriterText(phrases[currentIndex]);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -190,23 +203,16 @@ export default function Landing() {
             >
               LinkedIn Posts That
               <br />
-              <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
-                <TypeAnimation
-                  sequence={[
-                    'Maximize Engagement',
-                    2000,
-                    'Go Viral',
-                    2000,
-                    'Drive Results',
-                    2000,
-                    'Stand Out',
-                    2000,
-                  ]}
-                  wrapper="span"
-                  speed={50}
-                  repeat={Infinity}
-                />
-              </span>
+              <motion.span
+                key={typewriterText}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.5 }}
+                className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent"
+              >
+                {typewriterText}
+              </motion.span>
             </motion.h1>
 
             {/* Subtitle */}
