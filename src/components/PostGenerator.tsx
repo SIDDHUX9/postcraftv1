@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Copy, Check, Sparkles, AlertCircle, Clock, Image, TrendingUp, Hash, Lightbulb } from "lucide-react";
+import { Copy, Check, Sparkles, AlertCircle, Clock, Image, TrendingUp, Hash, Lightbulb, Zap, BookOpen, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 import { type PostGenerationOptions } from "@/lib/unicode";
 import { generateMultipleVariantsWithInsights, type PostWithInsights } from "@/lib/ai";
 
@@ -73,6 +74,16 @@ export function PostGenerator() {
     setTimeout(() => setCopiedIndex(null), 2000);
   };
 
+  const wordCount = formData.keyDetails.trim()
+    ? formData.keyDetails.trim().split(/\s+/).length
+    : 0;
+
+  const variantMeta = [
+    { label: "⚡ Hook-Driven", icon: Zap, color: "text-amber-500" },
+    { label: "📖 Story-Style", icon: BookOpen, color: "text-blue-500" },
+    { label: "💼 Professional", icon: Briefcase, color: "text-green-600" },
+  ];
+
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-2 gap-8">
       {/* Form Section */}
@@ -89,10 +100,10 @@ export function PostGenerator() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-1">
                 Generate Your Post
               </h2>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 AI analyzes your content and creates optimized LinkedIn posts
               </p>
             </motion.div>
@@ -104,191 +115,227 @@ export function PostGenerator() {
               </Alert>
             )}
 
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="postType" className="text-foreground">
-                    Post Type
-                  </Label>
-                  <Select
-                    value={formData.postType}
-                    onValueChange={(value) =>
-                      setFormData({
-                        ...formData,
-                        postType: value as PostGenerationOptions["postType"],
-                      })
-                    }
-                  >
-                    <SelectTrigger id="postType" className="bg-background">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="achievement">Achievement</SelectItem>
-                      <SelectItem value="event">Event</SelectItem>
-                      <SelectItem value="project">Project Launch</SelectItem>
-                      <SelectItem value="learning">Learning</SelectItem>
-                      <SelectItem value="hackathon">Hackathon</SelectItem>
-                      <SelectItem value="journey">Personal Journey</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div>
-                  <Label htmlFor="tone" className="text-foreground">
-                    Tone
-                  </Label>
-                  <Select
-                    value={formData.tone}
-                    onValueChange={(value) =>
-                      setFormData({
-                        ...formData,
-                        tone: value as PostGenerationOptions["tone"],
-                      })
-                    }
-                  >
-                    <SelectTrigger id="tone" className="bg-background">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="professional">Professional</SelectItem>
-                      <SelectItem value="calm">Calm</SelectItem>
-                      <SelectItem value="storytelling">Storytelling</SelectItem>
-                      <SelectItem value="builder">Builder</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-
+            <div className="space-y-5">
+              {/* Post Style */}
               <div>
-                <Label htmlFor="keyDetails" className="text-foreground">
-                  Key Details *
-                </Label>
-                <Textarea
-                  id="keyDetails"
-                  placeholder={getPlaceholderByPostType(formData.postType)}
-                  value={formData.keyDetails}
-                  onChange={(e) =>
-                    setFormData({ ...formData, keyDetails: e.target.value })
-                  }
-                  className="min-h-[180px] bg-background resize-none"
-                />
-              </div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                  Post Style
+                </p>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="postType" className="text-foreground text-sm">
+                      Post Type
+                    </Label>
+                    <Select
+                      value={formData.postType}
+                      onValueChange={(value) =>
+                        setFormData({
+                          ...formData,
+                          postType: value as PostGenerationOptions["postType"],
+                        })
+                      }
+                    >
+                      <SelectTrigger id="postType" className="bg-background mt-1">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="achievement">🏆 Achievement</SelectItem>
+                        <SelectItem value="event">📅 Event</SelectItem>
+                        <SelectItem value="project">🚀 Project Launch</SelectItem>
+                        <SelectItem value="learning">📚 Learning</SelectItem>
+                        <SelectItem value="hackathon">⚡ Hackathon</SelectItem>
+                        <SelectItem value="journey">🛤️ Personal Journey</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-              <div>
-                <Label htmlFor="wordLimit" className="text-foreground mb-2 block">
-                  Word Limit: {formData.wordLimit} words
-                </Label>
-                <Slider
-                  id="wordLimit"
-                  min={50}
-                  max={500}
-                  step={25}
-                  value={[formData.wordLimit]}
-                  onValueChange={([value]) =>
-                    setFormData({ ...formData, wordLimit: value })
-                  }
-                  className="py-4"
-                />
-                <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                  <span>50 words</span>
-                  <span>500 words</span>
+                  <div>
+                    <Label htmlFor="tone" className="text-foreground text-sm">
+                      Tone
+                    </Label>
+                    <Select
+                      value={formData.tone}
+                      onValueChange={(value) =>
+                        setFormData({
+                          ...formData,
+                          tone: value as PostGenerationOptions["tone"],
+                        })
+                      }
+                    >
+                      <SelectTrigger id="tone" className="bg-background mt-1">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="professional">👔 Professional</SelectItem>
+                        <SelectItem value="calm">🌿 Calm</SelectItem>
+                        <SelectItem value="storytelling">🎭 Storytelling</SelectItem>
+                        <SelectItem value="builder">🔨 Builder</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <Separator />
+
+              {/* Content */}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                  Your Content
+                </p>
                 <div>
-                  <Label htmlFor="eventName" className="text-foreground">
-                    Event Name (Optional)
-                  </Label>
-                  <Input
-                    id="eventName"
-                    placeholder="TechCon 2026"
-                    value={formData.eventName}
+                  <div className="flex items-center justify-between mb-1">
+                    <Label htmlFor="keyDetails" className="text-foreground text-sm">
+                      Key Details <span className="text-destructive">*</span>
+                    </Label>
+                    <span className={`text-xs tabular-nums ${wordCount > 0 ? "text-primary" : "text-muted-foreground"}`}>
+                      {wordCount} word{wordCount !== 1 ? "s" : ""}
+                    </span>
+                  </div>
+                  <Textarea
+                    id="keyDetails"
+                    placeholder={getPlaceholderByPostType(formData.postType)}
+                    value={formData.keyDetails}
                     onChange={(e) =>
-                      setFormData({ ...formData, eventName: e.target.value })
+                      setFormData({ ...formData, keyDetails: e.target.value })
                     }
-                    className="bg-background"
+                    className="min-h-[180px] bg-background resize-none"
                   />
                 </div>
 
-                <div>
-                  <Label htmlFor="date" className="text-foreground">
-                    Date (Optional)
-                  </Label>
-                  <Input
-                    id="date"
-                    placeholder="January 2026"
-                    value={formData.date}
-                    onChange={(e) =>
-                      setFormData({ ...formData, date: e.target.value })
+                <div className="mt-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <Label htmlFor="wordLimit" className="text-foreground text-sm">
+                      Post Length
+                    </Label>
+                    <Badge variant="secondary" className="font-mono text-xs">
+                      {formData.wordLimit} words
+                    </Badge>
+                  </div>
+                  <Slider
+                    id="wordLimit"
+                    min={50}
+                    max={500}
+                    step={25}
+                    value={[formData.wordLimit]}
+                    onValueChange={([value]) =>
+                      setFormData({ ...formData, wordLimit: value })
                     }
-                    className="bg-background"
+                    className="py-3"
                   />
+                  <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                    <span>Short (50)</span>
+                    <span>Long (500)</span>
+                  </div>
                 </div>
               </div>
 
+              <Separator />
+
+              {/* Optional Details */}
               <div>
-                <Label htmlFor="tags" className="text-foreground">
-                  Tags (Optional)
-                </Label>
-                <Input
-                  id="tags"
-                  placeholder="tech, building, startup (comma-separated)"
-                  value={formData.tags}
-                  onChange={(e) =>
-                    setFormData({ ...formData, tags: e.target.value })
-                  }
-                  className="bg-background"
-                />
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                  Optional Details
+                </p>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="eventName" className="text-foreground text-sm">
+                        Event Name
+                      </Label>
+                      <Input
+                        id="eventName"
+                        placeholder="TechCon 2026"
+                        value={formData.eventName}
+                        onChange={(e) =>
+                          setFormData({ ...formData, eventName: e.target.value })
+                        }
+                        className="bg-background mt-1"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="date" className="text-foreground text-sm">
+                        Date
+                      </Label>
+                      <Input
+                        id="date"
+                        placeholder="January 2026"
+                        value={formData.date}
+                        onChange={(e) =>
+                          setFormData({ ...formData, date: e.target.value })
+                        }
+                        className="bg-background mt-1"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="tags" className="text-foreground text-sm">
+                      Tags
+                    </Label>
+                    <Input
+                      id="tags"
+                      placeholder="tech, building, startup (comma-separated)"
+                      value={formData.tags}
+                      onChange={(e) =>
+                        setFormData({ ...formData, tags: e.target.value })
+                      }
+                      className="bg-background mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="cta" className="text-foreground text-sm">
+                      Call to Action
+                    </Label>
+                    <Select
+                      value={formData.cta}
+                      onValueChange={(value) =>
+                        setFormData({
+                          ...formData,
+                          cta: value as PostGenerationOptions["cta"],
+                        })
+                      }
+                    >
+                      <SelectTrigger id="cta" className="bg-background mt-1">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="feedback">💬 Open to feedback</SelectItem>
+                        <SelectItem value="connect">🤝 Let's connect</SelectItem>
+                        <SelectItem value="hiring">📢 We're hiring</SelectItem>
+                        <SelectItem value="thoughts">💭 Share thoughts</SelectItem>
+                        <SelectItem value="none">— None</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
               </div>
 
-              <div>
-                <Label htmlFor="cta" className="text-foreground">
-                  Call to Action
-                </Label>
-                <Select
-                  value={formData.cta}
-                  onValueChange={(value) =>
-                    setFormData({
-                      ...formData,
-                      cta: value as PostGenerationOptions["cta"],
-                    })
-                  }
+              <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }}>
+                <Button
+                  onClick={handleGenerate}
+                  disabled={!formData.keyDetails.trim() || isGenerating}
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all"
+                  size="lg"
                 >
-                  <SelectTrigger id="cta" className="bg-background">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="feedback">Open to feedback</SelectItem>
-                    <SelectItem value="connect">Let's connect</SelectItem>
-                    <SelectItem value="hiring">We're hiring</SelectItem>
-                    <SelectItem value="thoughts">Share thoughts</SelectItem>
-                    <SelectItem value="none">None</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <Button
-                onClick={handleGenerate}
-                disabled={!formData.keyDetails.trim() || isGenerating}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
-                size="lg"
-              >
-                {isGenerating ? (
-                  <>
-                    <Sparkles className="mr-2 h-5 w-5 animate-pulse" />
-                    Generating with AI...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="mr-2 h-5 w-5" />
-                    Generate Best-in-Class Post
-                  </>
-                )}
-              </Button>
+                  {isGenerating ? (
+                    <>
+                      <Sparkles className="mr-2 h-5 w-5 animate-pulse" />
+                      Generating with AI…
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="mr-2 h-5 w-5" />
+                      Generate 3 Variants
+                    </>
+                  )}
+                </Button>
+              </motion.div>
 
               <p className="text-xs text-muted-foreground text-center">
-                Powered by Groq AI (Llama 3.3 70B) • Optimized for maximum engagement
+                Powered by Groq AI (Llama 3.3 70B) · Optimized for maximum engagement
               </p>
             </div>
           </CardContent>
@@ -302,7 +349,7 @@ export function PostGenerator() {
         transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
       >
         {generatedPosts.length === 0 ? (
-          <Card className="bg-card/50 backdrop-blur-sm border-2 shadow-xl h-full flex items-center justify-center">
+          <Card className="bg-card/50 backdrop-blur-sm border-2 shadow-xl h-full flex items-center justify-center min-h-[400px]">
             <CardContent className="text-center p-12">
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
@@ -325,50 +372,68 @@ export function PostGenerator() {
                 <h3 className="text-xl font-semibold text-foreground mb-2">
                   Your AI-optimized posts will appear here
                 </h3>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-sm max-w-xs mx-auto">
                   Fill in the form and click generate to create 3 unique variants optimized for maximum reach
                 </p>
+                <div className="flex items-center justify-center gap-2 mt-6">
+                  {variantMeta.map((v, i) => (
+                    <Badge key={i} variant="secondary" className="text-xs gap-1">
+                      {v.label}
+                    </Badge>
+                  ))}
+                </div>
               </motion.div>
             </CardContent>
           </Card>
         ) : (
           <Tabs defaultValue="0" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 bg-muted">
-              {generatedPosts.map((_, idx) => (
-                <TabsTrigger key={idx} value={idx.toString()}>
-                  Variant {idx + 1}
-                </TabsTrigger>
-              ))}
+            <TabsList className="grid w-full grid-cols-3 bg-muted/60 border border-border h-auto p-1 gap-1">
+              {generatedPosts.map((_, idx) => {
+                const meta = variantMeta[idx] ?? { label: `Variant ${idx + 1}` };
+                return (
+                  <TabsTrigger
+                    key={idx}
+                    value={idx.toString()}
+                    className="text-xs sm:text-sm font-medium rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm py-2"
+                  >
+                    {meta.label}
+                  </TabsTrigger>
+                );
+              })}
             </TabsList>
             {generatedPosts.map((post, idx) => (
-              <TabsContent key={idx} value={idx.toString()} className="space-y-4">
-                <Card className="bg-card border-border">
+              <TabsContent key={idx} value={idx.toString()} className="space-y-4 mt-4">
+                <Card className="bg-card border-border shadow-md">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-lg font-semibold text-foreground">
-                        AI Generated Post
-                      </h3>
-                      <Button
-                        onClick={() => handleCopy(post.content, idx)}
-                        variant="outline"
-                        size="sm"
-                        className="gap-2"
-                      >
-                        {copiedIndex === idx ? (
-                          <>
-                            <Check className="h-4 w-4" />
-                            Copied!
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-4 w-4" />
-                            Copy Post
-                          </>
-                        )}
-                      </Button>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline" className="text-xs">
+                          {variantMeta[idx]?.label ?? `Variant ${idx + 1}`}
+                        </Badge>
+                      </div>
+                      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                        <Button
+                          onClick={() => handleCopy(post.content, idx)}
+                          variant={copiedIndex === idx ? "default" : "outline"}
+                          size="sm"
+                          className="gap-2 transition-all"
+                        >
+                          {copiedIndex === idx ? (
+                            <>
+                              <Check className="h-4 w-4" />
+                              Copied!
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-4 w-4" />
+                              Copy Post
+                            </>
+                          )}
+                        </Button>
+                      </motion.div>
                     </div>
-                    <div className="bg-background border border-border rounded-lg p-6 mb-4">
-                      <pre className="whitespace-pre-wrap font-sans text-foreground leading-relaxed">
+                    <div className="bg-background border border-border rounded-xl p-5 mb-4">
+                      <pre className="whitespace-pre-wrap font-sans text-foreground leading-relaxed text-sm">
                         {post.content}
                       </pre>
                     </div>
@@ -379,27 +444,33 @@ export function PostGenerator() {
                 </Card>
 
                 {/* Engagement Insights */}
-                <Card className="bg-card border-border">
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center gap-2">
-                      <TrendingUp className="h-5 w-5 text-primary" />
+                <Card className="bg-card border-border shadow-md">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-base flex items-center gap-2">
+                      <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10">
+                        <TrendingUp className="h-4 w-4 text-primary" />
+                      </div>
                       Engagement Optimization
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-4">
+                  <CardContent className="space-y-4 pt-2">
                     {post.insights && (
                       <>
                         {/* Best Posting Times */}
                         <div>
                           <div className="flex items-center gap-2 mb-2">
-                            <Clock className="h-4 w-4 text-primary" />
-                            <h4 className="font-semibold text-foreground">Best Posting Times</h4>
+                            <div className="flex items-center justify-center w-6 h-6 rounded-md bg-orange-500/10">
+                              <Clock className="h-3.5 w-3.5 text-orange-500" />
+                            </div>
+                            <h4 className="font-semibold text-foreground text-sm">Best Posting Times</h4>
                           </div>
-                          <ul className="space-y-1 text-sm text-muted-foreground">
+                          <div className="flex flex-wrap gap-2">
                             {post.insights.bestPostingTimes?.map((time, i) => (
-                              <li key={i}>{time}</li>
+                              <Badge key={i} variant="secondary" className="text-xs font-normal">
+                                {time}
+                              </Badge>
                             ))}
-                          </ul>
+                          </div>
                         </div>
 
                         <Separator />
@@ -407,10 +478,12 @@ export function PostGenerator() {
                         {/* Image Recommendation */}
                         <div>
                           <div className="flex items-center gap-2 mb-2">
-                            <Image className="h-4 w-4 text-primary" />
-                            <h4 className="font-semibold text-foreground">Image Recommendation</h4>
+                            <div className="flex items-center justify-center w-6 h-6 rounded-md bg-green-500/10">
+                              <Image className="h-3.5 w-3.5 text-green-600" />
+                            </div>
+                            <h4 className="font-semibold text-foreground text-sm">Image Recommendation</h4>
                           </div>
-                          <p className="text-sm text-muted-foreground">{post.insights.imageRecommendation}</p>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{post.insights.imageRecommendation}</p>
                         </div>
 
                         <Separator />
@@ -418,10 +491,12 @@ export function PostGenerator() {
                         {/* Hashtag Strategy */}
                         <div>
                           <div className="flex items-center gap-2 mb-2">
-                            <Hash className="h-4 w-4 text-primary" />
-                            <h4 className="font-semibold text-foreground">Hashtag Strategy</h4>
+                            <div className="flex items-center justify-center w-6 h-6 rounded-md bg-blue-500/10">
+                              <Hash className="h-3.5 w-3.5 text-blue-500" />
+                            </div>
+                            <h4 className="font-semibold text-foreground text-sm">Hashtag Strategy</h4>
                           </div>
-                          <p className="text-sm text-muted-foreground">{post.insights.hashtagStrategy}</p>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{post.insights.hashtagStrategy}</p>
                         </div>
 
                         <Separator />
@@ -429,12 +504,17 @@ export function PostGenerator() {
                         {/* Engagement Tips */}
                         <div>
                           <div className="flex items-center gap-2 mb-2">
-                            <Lightbulb className="h-4 w-4 text-primary" />
-                            <h4 className="font-semibold text-foreground">Pro Tips for Maximum Reach</h4>
+                            <div className="flex items-center justify-center w-6 h-6 rounded-md bg-yellow-500/10">
+                              <Lightbulb className="h-3.5 w-3.5 text-yellow-500" />
+                            </div>
+                            <h4 className="font-semibold text-foreground text-sm">Pro Tips for Maximum Reach</h4>
                           </div>
-                          <ul className="space-y-1 text-sm text-muted-foreground">
+                          <ul className="space-y-1.5">
                             {post.insights.engagementTips?.map((tip, i) => (
-                              <li key={i}>{tip}</li>
+                              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                <span className="text-primary mt-0.5 shrink-0">•</span>
+                                {tip}
+                              </li>
                             ))}
                           </ul>
                         </div>
@@ -442,7 +522,11 @@ export function PostGenerator() {
                         <Separator />
 
                         {/* Estimated Reach */}
-                        <div className="bg-primary/5 border border-primary/20 rounded-lg p-3">
+                        <div className="bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-xl p-4">
+                          <div className="flex items-center gap-2 mb-1">
+                            <TrendingUp className="h-4 w-4 text-primary" />
+                            <span className="text-xs font-semibold uppercase tracking-wider text-primary">Estimated Reach</span>
+                          </div>
                           <p className="text-sm font-medium text-foreground">{post.insights.estimatedReach}</p>
                         </div>
                       </>

@@ -194,103 +194,204 @@ export default function Landing() {
           }}
         />
 
-        <div className="max-w-7xl mx-auto px-4 py-24 sm:py-32 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            {/* Badge */}
+        <div className="max-w-7xl mx-auto px-4 py-20 sm:py-28 relative z-10">
+          {/* Two-column layout: text left, post mockup right */}
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left column */}
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              className="flex justify-center mb-8"
-            >
-              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2.5 rounded-full text-sm font-medium border border-primary/20 backdrop-blur-sm">
-                <Sparkles className="h-4 w-4 animate-pulse" />
-                <span className="font-semibold">Best-in-Class LinkedIn Post Generator</span>
-              </div>
-            </motion.div>
-
-            {/* Main headline with typewriter */}
-            <motion.h1
-              className="text-5xl sm:text-6xl lg:text-8xl font-bold text-foreground mb-8 leading-tight"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              LinkedIn Posts That
-              <br />
-              <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent inline-block min-h-[1.2em]">
-                {typewriterText}
-                <span className="animate-pulse ml-1">|</span>
-              </span>
-            </motion.h1>
-
-            {/* Subtitle */}
-            <motion.p
-              className="text-xl sm:text-2xl text-muted-foreground max-w-3xl mx-auto mb-12 leading-relaxed"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
+              transition={{ duration: 0.6 }}
             >
-              AI-powered post generation with <span className="text-foreground font-semibold">real-time optimization insights</span>.
-              Get best posting times, image recommendations, and engagement strategies.
-            </motion.p>
-
-            {/* CTA Buttons */}
-            <motion.div
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
-            >
-              <Button
-                onClick={() => navigate("/generate")}
-                size="lg"
-                className="text-lg px-10 py-7 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all"
+              {/* Badge */}
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.5 }}
+                className="flex mb-8"
               >
-                <Sparkles className="mr-2 h-6 w-6" />
-                Generate Your Best Post
-              </Button>
-              <Button
-                onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
-                size="lg"
-                variant="outline"
-                className="text-lg px-10 py-7 border-2"
-              >
-                See How It Works
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </motion.div>
+                <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-5 py-2.5 rounded-full text-sm font-medium border border-primary/20 backdrop-blur-sm">
+                  <Sparkles className="h-4 w-4 animate-pulse" />
+                  <span className="font-semibold">Best-in-Class LinkedIn Post Generator</span>
+                </div>
+              </motion.div>
 
-            {/* Stats */}
-            <motion.div
-              className="grid grid-cols-3 gap-8 max-w-3xl mx-auto mt-20"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.8 }}
-            >
-              {[
-                { icon: Zap, label: "Lightning Fast", value: "<1s" },
-                { icon: Brain, label: "AI Powered", value: "Llama 3.3" },
-                { icon: Target, label: "Avg. Reach", value: "3-5x" }
-              ].map((stat, idx) => (
-                <motion.div
-                  key={idx}
-                  className="text-center"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <stat.icon className="h-8 w-8 mx-auto mb-2 text-primary" />
-                  <div className="text-2xl font-bold text-foreground">{stat.value}</div>
-                  <div className="text-sm text-muted-foreground">{stat.label}</div>
+              {/* Main headline with typewriter */}
+              <motion.h1
+                className="text-5xl sm:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+              >
+                LinkedIn Posts That
+                <br />
+                <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent inline-block min-h-[1.2em]">
+                  {typewriterText}
+                  <span className="animate-pulse ml-1">|</span>
+                </span>
+              </motion.h1>
+
+              {/* Subtitle */}
+              <motion.p
+                className="text-lg sm:text-xl text-muted-foreground mb-10 leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
+                AI-powered post generation with{" "}
+                <span className="text-foreground font-semibold">real-time optimization insights</span>.
+                Get best posting times, image recommendations, and engagement strategies.
+              </motion.p>
+
+              {/* CTA Buttons */}
+              <motion.div
+                className="flex flex-col sm:flex-row items-start gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.6 }}
+              >
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                  <Button
+                    onClick={() => navigate("/generate")}
+                    size="lg"
+                    className="text-lg px-10 py-7 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all"
+                  >
+                    <Sparkles className="mr-2 h-5 w-5" />
+                    Generate Your Best Post
+                  </Button>
                 </motion.div>
-              ))}
+                <Button
+                  onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+                  size="lg"
+                  variant="outline"
+                  className="text-lg px-10 py-7 border-2"
+                >
+                  See How It Works
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </motion.div>
+
+              {/* Stats */}
+              <motion.div
+                className="grid grid-cols-3 gap-6 mt-14 pt-10 border-t border-border/50"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.8 }}
+              >
+                {[
+                  { icon: Zap, label: "Lightning Fast", value: "<1s" },
+                  { icon: Brain, label: "AI Powered", value: "Llama 3.3" },
+                  { icon: Target, label: "Avg. Reach", value: "3-5x" }
+                ].map((stat, idx) => (
+                  <motion.div
+                    key={idx}
+                    className="text-left"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary/10 mb-2">
+                      <stat.icon className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="text-2xl font-bold text-foreground">{stat.value}</div>
+                    <div className="text-sm text-muted-foreground">{stat.label}</div>
+                  </motion.div>
+                ))}
+              </motion.div>
             </motion.div>
-          </motion.div>
+
+            {/* Right column – LinkedIn Post Mockup */}
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="hidden lg:block"
+            >
+              <motion.div
+                animate={{ y: [0, -12, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="relative"
+              >
+                {/* Glow behind card */}
+                <div className="absolute -inset-4 bg-primary/10 rounded-3xl blur-2xl" />
+
+                {/* LinkedIn post card */}
+                <div className="relative bg-card border-2 border-primary/20 rounded-2xl shadow-2xl shadow-primary/10 overflow-hidden">
+                  {/* LinkedIn-style header */}
+                  <div className="flex items-center gap-3 p-4 border-b border-border/60">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center text-primary-foreground font-bold text-sm shrink-0">
+                      SS
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">Siddhu Singh</p>
+                      <p className="text-xs text-muted-foreground">Software Engineer · 1st</p>
+                      <p className="text-xs text-muted-foreground">2m ago · 🌐</p>
+                    </div>
+                  </div>
+
+                  {/* Post body */}
+                  <div className="p-5">
+                    <pre className="whitespace-pre-wrap font-sans text-foreground text-sm leading-relaxed">
+{`🚀 𝗝𝘂𝘀𝘁 𝘀𝗵𝗶𝗽𝗽𝗲𝗱 𝘀𝗼𝗺𝗲𝘁𝗵𝗶𝗻𝗴 𝗜'𝗺 𝗽𝗿𝗼𝘂𝗱 𝗼𝗳
+
+Spent the last few weeks building something I'm
+proud of.
+
+𝗪𝗵𝗮𝘁 𝘄𝗲 𝗯𝘂𝗶𝗹𝘁:
+✔️ Clean, 𝘪𝘯𝘵𝘶𝘪𝘵𝘪𝘷𝘦 UI
+✔️ Real-world use case
+✔️ Scalable architecture
+
+Grateful for the learnings 🙌
+Always open to feedback 🤝
+
+#TechLeadership #Building #AI`}
+                    </pre>
+                  </div>
+
+                  {/* Engagement bar */}
+                  <div className="px-5 pb-4 border-t border-border/40 pt-3 flex items-center justify-between text-xs text-muted-foreground">
+                    <span>👍 ❤️ 🎉 <span className="ml-1">247</span></span>
+                    <span>48 comments · 12 reposts</span>
+                  </div>
+
+                  {/* AI badge overlay */}
+                  <div className="absolute top-3 right-3">
+                    <div className="flex items-center gap-1 bg-primary/10 text-primary border border-primary/20 rounded-full px-2 py-0.5 text-xs font-medium backdrop-blur-sm">
+                      <Sparkles className="h-3 w-3" />
+                      AI-crafted
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating insight cards */}
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 1, duration: 0.5 }}
+                  className="absolute -right-8 top-12 bg-card border border-border rounded-xl shadow-lg p-3 text-xs w-36"
+                >
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <Clock className="h-3.5 w-3.5 text-orange-500" />
+                    <span className="font-semibold text-foreground">Best Time</span>
+                  </div>
+                  <p className="text-muted-foreground">Tue–Thu, 8–10 AM</p>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 1.2, duration: 0.5 }}
+                  className="absolute -left-8 bottom-16 bg-card border border-border rounded-xl shadow-lg p-3 text-xs w-36"
+                >
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <TrendingUp className="h-3.5 w-3.5 text-green-500" />
+                    <span className="font-semibold text-foreground">Est. Reach</span>
+                  </div>
+                  <p className="text-muted-foreground">3–5× followers</p>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -325,37 +426,49 @@ export default function Landing() {
                 icon: Brain,
                 title: "Real AI Analysis",
                 description: "Llama 3.3 70B analyzes your content and creates scroll-stopping posts optimized for engagement",
-                gradient: "from-blue-500/10 to-purple-500/10"
+                gradient: "from-blue-500/10 to-purple-500/10",
+                iconBg: "bg-blue-500/15",
+                iconColor: "text-blue-600 dark:text-blue-400"
               },
               {
                 icon: Clock,
                 title: "Best Posting Times",
                 description: "Research-backed optimal posting times for each content type to maximize reach (3x more impressions)",
-                gradient: "from-orange-500/10 to-red-500/10"
+                gradient: "from-orange-500/10 to-red-500/10",
+                iconBg: "bg-orange-500/15",
+                iconColor: "text-orange-600 dark:text-orange-400"
               },
               {
                 icon: Image,
                 title: "Image Recommendations",
                 description: "Specific visual suggestions with engagement stats (38% more engagement with faces, 65% with before/after)",
-                gradient: "from-green-500/10 to-teal-500/10"
+                gradient: "from-green-500/10 to-teal-500/10",
+                iconBg: "bg-green-500/15",
+                iconColor: "text-green-600 dark:text-green-400"
               },
               {
                 icon: TrendingUp,
                 title: "Engagement Strategies",
                 description: "Pro tips on reply timing, tagging strategy, and algorithm optimization for maximum visibility",
-                gradient: "from-pink-500/10 to-rose-500/10"
+                gradient: "from-pink-500/10 to-rose-500/10",
+                iconBg: "bg-pink-500/15",
+                iconColor: "text-pink-600 dark:text-pink-400"
               },
               {
                 icon: Award,
                 title: "Unicode Formatting",
                 description: "Perfect 𝗕𝗼𝗹𝗱, 𝘐𝘵𝘢𝘭𝘪𝘤, and s̸t̸r̸i̸k̸e̸ formatting that works flawlessly on LinkedIn",
-                gradient: "from-yellow-500/10 to-amber-500/10"
+                gradient: "from-yellow-500/10 to-amber-500/10",
+                iconBg: "bg-yellow-500/15",
+                iconColor: "text-yellow-600 dark:text-yellow-400"
               },
               {
                 icon: Users,
                 title: "3-5x Expected Reach",
                 description: "With optimal timing, imagery, and engagement tactics, expect 3-5x your follower count in reach",
-                gradient: "from-indigo-500/10 to-blue-500/10"
+                gradient: "from-indigo-500/10 to-blue-500/10",
+                iconBg: "bg-indigo-500/15",
+                iconColor: "text-indigo-600 dark:text-indigo-400"
               }
             ].map((feature, idx) => (
               <motion.div
@@ -366,7 +479,9 @@ export default function Landing() {
                 className={`relative bg-gradient-to-br ${feature.gradient} backdrop-blur-sm border border-border rounded-2xl p-8 group cursor-pointer`}
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                <feature.icon className="h-12 w-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
+                <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${feature.iconBg} mb-5 group-hover:scale-110 transition-transform`}>
+                  <feature.icon className={`h-6 w-6 ${feature.iconColor}`} />
+                </div>
                 <h3 className="text-xl font-bold text-foreground mb-3">{feature.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
               </motion.div>

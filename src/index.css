@@ -123,4 +123,29 @@
   [role="button"]:not([disabled]) {
     cursor: pointer;
   }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+
+  /* Smooth focus transitions */
+  :focus-visible {
+    transition: outline-offset 0.1s ease;
+  }
+
+  /* Smooth link transitions */
+  a {
+    transition: color 0.15s ease, opacity 0.15s ease;
+  }
 }
