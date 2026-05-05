@@ -323,7 +323,7 @@ export function PostGenerator() {
                   {isGenerating ? (
                     <>
                       <Sparkles className="mr-2 h-5 w-5 animate-pulse" />
-                      Generating with AI…
+                      Generating with AI...
                     </>
                   ) : (
                     <>
@@ -335,7 +335,7 @@ export function PostGenerator() {
               </motion.div>
 
               <p className="text-xs text-muted-foreground text-center">
-                Powered by Groq AI (Llama 3.3 70B) · Optimized for maximum engagement
+                Powered by Groq AI (Llama 3.3 70B) - Optimized for maximum engagement
               </p>
             </div>
           </CardContent>
