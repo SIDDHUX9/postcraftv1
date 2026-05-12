@@ -9,7 +9,7 @@ export function AuroraScene({ className = "" }: { className?: string }) {
         if (!container) return;
 
         const scene = new THREE.Scene();
-        scene.fog = new THREE.Fog("#001a1a", 4, 12);
+        scene.fog = new THREE.Fog("#0F0E0B", 4, 12);
 
         const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 100);
         camera.position.set(0, 0, 5);
@@ -29,18 +29,18 @@ export function AuroraScene({ className = "" }: { className?: string }) {
         resize();
         window.addEventListener("resize", resize);
 
-        const ambientLight = new THREE.AmbientLight(0x00ffd1, 0.25);
+        const ambientLight = new THREE.AmbientLight(0x2ED3B7, 0.25);
         scene.add(ambientLight);
 
-        const pointLightA = new THREE.PointLight(0x00ffd1, 15, 15);
+        const pointLightA = new THREE.PointLight(0x2ED3B7, 15, 15);
         pointLightA.position.set(3, 2, 3);
         scene.add(pointLightA);
 
-        const pointLightB = new THREE.PointLight(0x00ffe1, 10, 12);
+        const pointLightB = new THREE.PointLight(0x2ED3B7, 10, 12);
         pointLightB.position.set(-3, -1, 2);
         scene.add(pointLightB);
 
-        const pointLightC = new THREE.PointLight(0x2effd1, 6, 10);
+        const pointLightC = new THREE.PointLight(0xD5FAD3, 6, 10);
         pointLightC.position.set(0, 3, -2);
         scene.add(pointLightC);
 
@@ -49,8 +49,8 @@ export function AuroraScene({ className = "" }: { className?: string }) {
 
         const coreGeometry = new THREE.IcosahedronGeometry(0.62, 1);
         const coreMaterial = new THREE.MeshStandardMaterial({
-            color: 0x00ffd1,
-            emissive: 0x00ffd1,
+            color: 0x2ED3B7,
+            emissive: 0x2ED3B7,
             emissiveIntensity: 0.5,
             metalness: 0.6,
             roughness: 0.1,

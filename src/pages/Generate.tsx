@@ -1,193 +1,138 @@
 import { motion } from "framer-motion";
 import {
-    ArrowLeft,
-    BadgeCheck,
-    ChartNoAxesCombined,
-    Clock3,
-    Sparkles,
-    SquarePen,
-    WandSparkles,
-    Zap,
+  ArrowLeft,
+  ChevronDown,
+  ChevronRight,
+  Cpu,
+  Globe,
+  Layers,
+  Settings,
+  Sparkles,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PostGenerator } from "@/components/PostGenerator";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { AuroraScene } from "@/components/AuroraScene";
 import { useNavigate } from "react-router";
 
 export default function Generate() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const studioMetrics = [
-        { label: "Output", value: "3 polished variants" },
-        { label: "Voice", value: "Professional, human" },
-        { label: "Support", value: "Timing + engagement" },
-    ];
+  return (
+    <div className="relative min-h-screen bg-background font-sans selection:bg-accent/30 overflow-x-hidden">
+      {/* BACKGROUND ELEMENTS */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-accent/5 blur-[150px] rounded-full translate-x-1/3 -translate-y-1/3" />
+      </div>
 
-    const workflow = [
-        {
-            title: "Context and outcomes",
-            detail: "Add your core facts, measurable impact, and intent.",
-            icon: SquarePen,
-        },
-        {
-            title: "Narrative generation",
-            detail: "Generate alternatives that preserve voice and improve clarity.",
-            icon: WandSparkles,
-        },
-        {
-            title: "Publishing strategy",
-            detail: "Apply recommendations to maximize quality reach.",
-            icon: ChartNoAxesCombined,
-        },
-    ];
+      {/* APTOS-STYLE FLOATING PILL HEADER */}
+      <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6">
+        <nav className="bg-[#0F0E0B] border border-white/5 h-16 md:h-18 px-3 py-2 rounded-full flex items-center justify-between gap-12 w-full max-w-[1200px] shadow-2xl backdrop-blur-md">
+          <div className="flex items-center gap-12 pl-6">
+            <button onClick={() => navigate("/")} className="flex items-center gap-3 group">
+              <div className="h-8 w-8 bg-foreground flex items-center justify-center rounded-full group-hover:bg-accent transition-colors">
+                <ArrowLeft className="h-4 w-4 invert group-hover:invert-0" />
+              </div>
+              <span className="text-xl font-bold tracking-tighter text-foreground uppercase">Studio</span>
+            </button>
+            <div className="hidden lg:flex items-center gap-6 text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase">
+              <span className="text-accent flex items-center gap-2">
+                <div className="h-1 w-1 bg-accent rounded-full animate-pulse" />
+                Live
+              </span>
+              <span className="opacity-30">/</span>
+              <span>Narrative_Flow</span>
+            </div>
+          </div>
+          <div className="pr-1">
+             <Button onClick={() => navigate("/")} variant="ghost" className="rounded-full px-8 border border-white/10 text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-white/5 h-12 md:h-14 mr-4">
+                Exit
+             </Button>
+             <Button className="rounded-full px-8 bg-white text-black hover:bg-white/90 h-12 md:h-14 text-[10px] font-bold tracking-[0.2em] uppercase transition-all shadow-lg">
+                Get Support
+             </Button>
+          </div>
+        </nav>
+      </div>
 
-    return (
-        <div className="relative min-h-screen overflow-x-clip bg-background font-sans">
-            <AuroraScene className="fixed inset-0 -z-10" />
+      <main className="relative pt-32 pb-20 px-6 md:px-10">
+        <div className="max-w-[1440px] mx-auto space-y-20">
+          {/* HEADER SECTION */}
+          <section className="space-y-8 pt-10">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="mono text-[10px] text-accent font-bold tracking-[0.4em] uppercase flex items-center gap-3"
+            >
+              <Cpu className="h-4 w-4" />
+              NARRATIVE GENERATION CORE
+            </motion.div>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
+               <motion.h1 
+                 initial={{ opacity: 0, y: 20 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ delay: 0.1 }}
+                 className="text-5xl md:text-7xl lg:text-9xl font-serif italic tracking-tighter text-foreground leading-[0.8]"
+               >
+                 Post <br />
+                 <span className="not-italic">Constructor.</span>
+               </motion.h1>
+               <motion.div 
+                 initial={{ opacity: 0, y: 20 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ delay: 0.2 }}
+                 className="max-w-md space-y-6"
+               >
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    Architecting high-impact narratives across the global social graph. 
+                    Engineered for precision, scale, and algorithmic visibility.
+                  </p>
+                  <div className="flex items-center gap-6 text-[10px] font-bold tracking-widest uppercase text-muted-foreground">
+                     <span className="flex items-center gap-2">
+                        <Globe className="h-3 w-3" />
+                        GLOBAL_READY
+                     </span>
+                     <span className="flex items-center gap-2">
+                        <Zap className="h-3 w-3" />
+                        ULTRA_LATENCY
+                     </span>
+                  </div>
+               </motion.div>
+            </div>
+          </section>
 
-            {/* Navigation */}
-            <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/10 bg-background/5 backdrop-blur-2xl">
-                <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-                    <div className="flex items-center gap-6">
-                        <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="gap-2 rounded-full hover:bg-primary/10 hover:text-primary">
-                            <ArrowLeft className="h-4 w-4" />
-                            <span className="hidden sm:inline font-bold uppercase tracking-widest text-xs">Exit Studio</span>
-                        </Button>
-                        <div className="h-6 w-[1px] bg-border/50 hidden sm:block" />
-                        <button onClick={() => navigate("/")} className="flex items-center gap-3 group" type="button">
-                            <div className="relative h-8 w-8 overflow-hidden rounded-lg bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <img src="/assets/postw.png" alt="PostCraft" className="h-5 w-5 object-contain" />
-                            </div>
-                            <span className="text-lg font-black tracking-tighter text-foreground hidden sm:block">POSTCRAFT</span>
-                        </button>
-                    </div>
+          {/* GENERATOR INTERFACE */}
+          <motion.section
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="relative"
+          >
+            <div className="absolute inset-0 bg-accent/5 blur-[100px] -z-10 rounded-full" />
+            <PostGenerator />
+          </motion.section>
 
-                    <div className="flex items-center gap-4">
-                        <div className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-black uppercase tracking-widest text-primary animate-in fade-in slide-in-from-right-4 duration-1000">
-                            <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                            Live Protocol v1.0
-                        </div>
-                        <ThemeToggle />
-                    </div>
+          {/* FOOTER INFO */}
+          <footer className="pt-20 border-t border-white/5 grid md:grid-cols-3 gap-12">
+             <div className="space-y-4">
+                <h4 className="mono text-[10px] text-foreground font-bold tracking-widest uppercase">System Status</h4>
+                <div className="flex items-center gap-4">
+                   <div className="h-2 w-2 bg-accent rounded-full animate-pulse" />
+                   <span className="mono text-[8px] text-muted-foreground uppercase tracking-widest">Core Engine Operational</span>
                 </div>
-            </header>
-
-            <main className="relative z-10 pt-32 pb-20">
-                <div className="mx-auto max-w-7xl space-y-12 px-6 lg:px-8">
-                    <section className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            className="lg:col-span-8 glass-card p-8 lg:p-10"
-                        >
-                            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-primary mb-6">
-                                <Zap className="h-3 w-3 fill-primary" />
-                                Deployment Terminal
-                            </div>
-
-                            <h1 className="text-4xl font-black leading-tight text-foreground sm:text-6xl tracking-tight">
-                                Deploy <br />
-                                <span className="text-gradient">Strategic Narrative.</span>
-                            </h1>
-
-                            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-                                Convert raw context into high-impact digital assets. 
-                                Our protocol optimizes for trust, authority, and engagement.
-                            </p>
-
-                            <div className="mt-10 grid gap-4 sm:grid-cols-3">
-                                {studioMetrics.map((metric, i) => (
-                                    <motion.div 
-                                        key={metric.label}
-                                        initial={{ opacity: 0, scale: 0.95 }}
-                                        animate={{ opacity: 1, scale: 1 }}
-                                        transition={{ delay: 0.3 + i * 0.1 }}
-                                        className="rounded-2xl border border-border/50 bg-background/50 p-5 hover:border-primary/30 transition-colors group"
-                                    >
-                                        <p className="text-[10px] font-black tracking-widest uppercase text-muted-foreground mb-1">{metric.label}</p>
-                                        <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">{metric.value}</p>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.1 }}
-                            className="lg:col-span-4 glass-card p-8"
-                        >
-                            <h2 className="text-lg font-black uppercase tracking-tight text-foreground">Execution Flow</h2>
-                            <div className="mt-8 space-y-6">
-                                {workflow.map((item, i) => (
-                                    <div key={item.title} className="flex items-start gap-4 group">
-                                        <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                                            <item.icon className="h-5 w-5" />
-                                        </div>
-                                        <div>
-                                            <p className="text-sm font-black text-foreground uppercase tracking-tight">{item.title}</p>
-                                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="mt-10 flex items-center gap-3 rounded-2xl border border-primary/10 bg-primary/5 px-5 py-4">
-                                <Clock3 className="h-5 w-5 text-primary animate-pulse" />
-                                <p className="text-sm font-bold text-foreground">Sub-minute finality guaranteed.</p>
-                            </div>
-                        </motion.div>
-                    </section>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="relative"
-                    >
-                        {/* Glow effect behind generator */}
-                        <div className="absolute -inset-4 bg-primary/5 blur-3xl -z-10 rounded-full" />
-                        <PostGenerator />
-                    </motion.div>
-
-                    <motion.section
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="glass-card p-10 text-center relative overflow-hidden"
-                    >
-                        <div className="absolute top-0 right-0 p-4 opacity-10">
-                             <Sparkles className="h-32 w-32 text-primary" />
-                        </div>
-                        
-                        <p className="text-[10px] font-black uppercase tracking-widest text-primary mb-4">Strategic Advisory</p>
-                        <h3 className="text-3xl font-black text-foreground sm:text-4xl tracking-tight leading-tight">
-                            Lead with one sharp insight.
-                        </h3>
-                        <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-                            High-impact narratives prioritize concrete outcomes and clear lessons. 
-                            The network rewards clarity over noise.
-                        </p>
-                        <Button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} variant="outline" className="mt-10 h-12 rounded-full px-8 font-bold border-border/50 hover:bg-muted/50">
-                            <Sparkles className="mr-2 h-4 w-4 text-primary" />
-                            Refine Deployment Brief
-                        </Button>
-                    </motion.section>
+             </div>
+             <div className="space-y-4">
+                <h4 className="mono text-[10px] text-foreground font-bold tracking-widest uppercase">Encryption</h4>
+                <div className="flex items-center gap-4">
+                   <span className="mono text-[8px] text-muted-foreground uppercase tracking-widest">End-to-End Narrative Security Active</span>
                 </div>
-            </main>
-
-            <footer className="border-t border-border/10 py-12">
-                <div className="mx-auto max-w-7xl px-8 flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                    <div className="flex items-center gap-3">
-                         <img src="/assets/postw.png" alt="PostCraft" className="h-5 w-5 object-contain opacity-30" />
-                         <span>Terminal ID: PC-771-NX</span>
-                    </div>
-                    <p>© 2026 POSTCRAFT PROTOCOL</p>
-                </div>
-            </footer>
+             </div>
+             <div className="space-y-4 text-right">
+                <p className="mono text-[8px] text-muted-foreground uppercase tracking-widest">© 2026 POSTCRAFT // STUDIO_V1</p>
+             </div>
+          </footer>
         </div>
-    );
+      </main>
+    </div>
+  );
 }
-

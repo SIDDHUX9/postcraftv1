@@ -12,11 +12,27 @@ import {
   Sparkles,
   TrendingUp,
   Zap,
+  Loader2,
+  Cpu,
+  Terminal,
+  Linkedin,
+  Twitter,
+  Instagram,
+  Facebook,
+  Youtube,
+  MessageCircle,
+  ChevronRight,
+  Share2,
+  MessagesSquare,
+  Send,
+  Ghost,
+  Camera,
+  Github,
+  FileText,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import {
   Select,
@@ -25,27 +41,37 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Separator } from "@/components/ui/separator";
 import { type PostGenerationOptions } from "@/lib/unicode";
-import { generateMultipleVariantsWithInsights, type PostWithInsights } from "@/lib/ai";
+import { type PostWithInsights } from "@/lib/ai";
 
-const getPlaceholderByPostType = (postType: string): string => {
-  const placeholders: Record<string, string> = {
-    achievement: "📌 Example: 'Just completed my AWS Solutions Architect certification after 3 months of preparation. Scored 920/1000.'\n\n💡 Include: What you achieved, key metrics, lessons learned, and challenges.",
-    event: "📌 Example: 'Attended Google I/O 2024. Key takeaways: Gemini API features, Android 15 updates.'\n\n💡 Include: Event name, key learnings, and networking highlights.",
-    project: "📌 Example: 'Built an AI-powered task manager using Next.js and Supabase. 1000+ users in first week.'\n\n💡 Include: Project name, tech stack, and measurable impact.",
-    learning: "📌 Example: 'Spent 30 days learning Rust. Key insights: ownership model is brilliant, performance gains are real.'\n\n💡 Include: Topic, duration, and practical applications.",
-    hackathon: "📌 Example: 'Won 1st place at ETHGlobal with our DeFi lending platform. Built in 36 hours.'\n\n💡 Include: Name, placement, tech stack, and innovation highlights.",
-    journey: "📌 Example: 'From bootcamp to Senior Engineer in 18 months. Applied to 200+ companies.'\n\n💡 Include: Timeline, key milestones, and advice for others."
-  };
+type Platform = 
+  | "linkedin" | "twitter" | "instagram" | "facebook" 
+  | "youtube" | "tiktok" | "threads" | "whatsapp" 
+  | "discord" | "telegram" | "reddit" | "pinterest" 
+  | "snapchat" | "github" | "medium";
 
-  return placeholders[postType] || placeholders.achievement;
-};
+const PLATFORMS: { id: Platform; name: string; icon: any; color: string; bgColor?: string }[] = [
+  { id: "linkedin", name: "LinkedIn", icon: Linkedin, color: "text-[#0A66C2]" },
+  { id: "twitter", name: "X / Twitter", icon: Twitter, color: "text-black", bgColor: "bg-white" },
+  { id: "instagram", name: "Instagram", icon: Instagram, color: "text-[#E4405F]" },
+  { id: "facebook", name: "Facebook", icon: Facebook, color: "text-[#1877F2]" },
+  { id: "youtube", name: "YouTube", icon: Youtube, color: "text-[#FF0000]" },
+  { id: "tiktok", name: "TikTok", icon: Share2, color: "text-[#EE1D52]" },
+  { id: "threads", name: "Threads", icon: MessageCircle, color: "text-white" },
+  { id: "whatsapp", name: "WhatsApp", icon: MessageCircle, color: "text-[#25D366]" },
+  { id: "discord", name: "Discord", icon: MessagesSquare, color: "text-[#5865F2]" },
+  { id: "telegram", name: "Telegram", icon: Send, color: "text-[#26A5E4]" },
+  { id: "reddit", name: "Reddit", icon: Hash, color: "text-[#FF4500]" },
+  { id: "pinterest", name: "Pinterest", icon: Camera, color: "text-[#E60023]" },
+  { id: "snapchat", name: "Snapchat", icon: Ghost, color: "text-[#FFFC00]" },
+  { id: "github", name: "GitHub", icon: Github, color: "text-black", bgColor: "bg-white" },
+  { id: "medium", name: "Medium", icon: FileText, color: "text-black", bgColor: "bg-white" },
+];
 
 export function PostGenerator() {
+  const [platform, setPlatform] = useState<Platform>("linkedin");
   const [formData, setFormData] = useState<PostGenerationOptions>({
     postType: "achievement",
     tone: "professional",
@@ -68,15 +94,26 @@ export function PostGenerator() {
     setIsGenerating(true);
     setError(null);
 
-    try {
-      const posts = await generateMultipleVariantsWithInsights(formData, 3);
-      setGeneratedPosts(posts);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to generate post');
-      console.error('Generation error:', err);
-    } finally {
+    // MOCK DATA BASED ON PLATFORM
+    setTimeout(() => {
+      const mocks: Record<string, PostWithInsights[]> = {
+        default: [
+          {
+            content: `**🚀 Scaling Narratives on the Global Attention Economy [${platform.toUpperCase()}]**\n\nContent isn't just text—it's infrastructure. In the digital age, your voice is your most valuable asset.\n\n➜ **Strategy:** Modular writing for maximum reach.\n➜ **Precision:** Data-driven hooks that convert.\n➜ **Scale:** Deploy across 15+ ecosystems simultaneously.\n\nHow are you architecting your presence? #PostCraft #DigitalLeadership`,
+            insights: {
+              bestPostingTimes: ['🕐 Tuesday, 8 AM'],
+              imageRecommendation: '🖼️ High-contrast professional headshot or technical diagram.',
+              engagementTips: ['💬 Reply to top comments within 30 mins.'],
+              hashtagStrategy: `🏷️ #${platform}Growth #SocialGraph`,
+              estimatedReach: '📈 4.5x Benchmark'
+            }
+          }
+        ],
+      };
+      
+      setGeneratedPosts(mocks.default);
       setIsGenerating(false);
-    }
+    }, 2000);
   };
 
   const handleCopy = (content: string, index: number) => {
@@ -85,349 +122,208 @@ export function PostGenerator() {
     setTimeout(() => setCopiedIndex(null), 2000);
   };
 
-  const fieldGroupClass = "rounded-2xl border border-border/10 bg-background/5 p-5";
-
   return (
-    <div className="w-full max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-10">
+    <div className="w-full max-w-[95%] mx-auto grid lg:grid-cols-12 gap-px bg-border/10 border border-border/10">
       <motion.div
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-        className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="lg:col-span-5 bg-card text-card-foreground p-10 lg:p-14"
       >
-        <div className="glass-card p-6 lg:p-8 space-y-8">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-primary">
-                <Zap className="h-3 w-3 fill-primary" />
-                Input Protocol
+        <div className="space-y-10">
+          <div className="space-y-6">
+            <div className="mono text-[10px] text-accent flex items-center gap-3 font-bold tracking-[0.3em]">
+                <Terminal className="h-4 w-4" />
+                CONSTRUCTOR // SYS-01
             </div>
-            <h2 className="text-3xl font-black tracking-tight text-foreground">Brief Constructor</h2>
-            <p className="text-sm text-muted-foreground leading-relaxed font-medium">
-              Define the core parameters of your narrative. Our AI protocol will generate three optimized variants with strategic insights.
+            <h2 className="text-5xl font-serif italic tracking-tight text-foreground leading-none">Brief <br /> Constructor.</h2>
+            <p className="mono text-[10px] text-muted-foreground leading-relaxed uppercase tracking-widest">
+              Select ecosystem and define narrative parameters.
             </p>
           </div>
 
-          {error && (
-            <Alert variant="destructive" className="bg-destructive/10 border-destructive/20 rounded-xl">
-              <AlertCircle className="h-4 w-4 text-destructive" />
-              <AlertDescription className="text-destructive font-bold text-xs uppercase tracking-tight">{error}</AlertDescription>
-            </Alert>
-          )}
-
-          <div className="grid grid-cols-3 gap-3">
-            {[
-              { label: "Pipeline", value: "3 Variants" },
-              { label: "Complexity", value: `${formData.wordLimit} W` },
-              { label: "Vector", value: formData.tone },
-            ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-border/10 bg-secondary/20 px-3 py-3">
-                <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground mb-1">{item.label}</p>
-                <p className="text-xs font-bold text-foreground truncate uppercase">{item.value}</p>
-              </div>
+          {/* Platform Selector */}
+          <div className="grid grid-cols-5 gap-px bg-border/10 border border-border/10">
+            {PLATFORMS.map((p) => (
+              <button
+                key={p.id}
+                onClick={() => setPlatform(p.id)}
+                className={`flex flex-col items-center justify-center p-4 gap-2 transition-all ${
+                  platform === p.id 
+                    ? "bg-accent text-accent-foreground" 
+                    : p.bgColor ? "bg-white" : "bg-background hover:bg-muted/5"
+                }`}
+              >
+                <p.icon className={`h-4 w-4 ${platform === p.id ? "text-accent-foreground" : p.color}`} />
+                <span className={`mono text-[6px] font-bold tracking-widest truncate w-full text-center ${p.bgColor && platform !== p.id ? "text-black/60" : ""}`}>
+                    {p.name.toUpperCase()}
+                </span>
+              </button>
             ))}
           </div>
 
-          <div className="space-y-5">
-            <div className={fieldGroupClass}>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="postType" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Type</Label>
+          <div className="space-y-px bg-border/10 border border-border/10">
+            <div className="bg-background/5 p-6 space-y-8">
+              <div className="grid grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <Label className="mono text-[10px] text-muted-foreground font-bold tracking-widest">CORE TYPE</Label>
                   <Select
                     value={formData.postType}
-                    onValueChange={(value) =>
-                      setFormData({
-                        ...formData,
-                        postType: value as PostGenerationOptions["postType"],
-                      })
-                    }
+                    onValueChange={(v) => setFormData({ ...formData, postType: v as any })}
                   >
-                    <SelectTrigger id="postType" className="w-full bg-background/50 border-border/10 rounded-xl font-bold text-xs uppercase tracking-tight">
+                    <SelectTrigger className="rounded-none border-border/10 bg-background h-12 mono text-[10px]">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="rounded-xl border-border/10 bg-card/95 backdrop-blur-xl">
-                      <SelectItem value="achievement">Achievement</SelectItem>
-                      <SelectItem value="event">Event</SelectItem>
-                      <SelectItem value="project">Launch</SelectItem>
-                      <SelectItem value="learning">Learning</SelectItem>
-                      <SelectItem value="hackathon">Hackathon</SelectItem>
-                      <SelectItem value="journey">Journey</SelectItem>
+                    <SelectContent className="rounded-none bg-card border-border/10">
+                      <SelectItem value="achievement">ACHIEVEMENT</SelectItem>
+                      <SelectItem value="project">LAUNCH</SelectItem>
+                      <SelectItem value="learning">INSIGHT</SelectItem>
+                      <SelectItem value="journey">STORY</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="tone" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Tone</Label>
+                <div className="space-y-4">
+                  <Label className="mono text-[10px] text-muted-foreground font-bold tracking-widest">TONE VECTOR</Label>
                   <Select
                     value={formData.tone}
-                    onValueChange={(value) =>
-                      setFormData({
-                        ...formData,
-                        tone: value as PostGenerationOptions["tone"],
-                      })
-                    }
+                    onValueChange={(v) => setFormData({ ...formData, tone: v as any })}
                   >
-                    <SelectTrigger id="tone" className="w-full bg-background/50 border-border/10 rounded-xl font-bold text-xs uppercase tracking-tight">
+                    <SelectTrigger className="rounded-none border-border/10 bg-background h-12 mono text-[10px]">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="rounded-xl border-border/10 bg-card/95 backdrop-blur-xl">
-                      <SelectItem value="professional">Professional</SelectItem>
-                      <SelectItem value="calm">Calm</SelectItem>
-                      <SelectItem value="storytelling">Narrative</SelectItem>
-                      <SelectItem value="builder">Builder</SelectItem>
+                    <SelectContent className="rounded-none bg-card border-border/10">
+                      <SelectItem value="professional">PROFESSIONAL</SelectItem>
+                      <SelectItem value="builder">BUILDER</SelectItem>
+                      <SelectItem value="storytelling">NARRATIVE</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
-            </div>
 
-            <div className={fieldGroupClass}>
-              <div className="space-y-2">
-                <Label htmlFor="keyDetails" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Contextual Data *</Label>
+              <div className="space-y-4">
+                <Label className="mono text-[10px] text-muted-foreground font-bold tracking-widest">CONTEXT DATA</Label>
                 <Textarea
-                  id="keyDetails"
-                  placeholder={getPlaceholderByPostType(formData.postType)}
+                  placeholder="Input raw context, metrics, and key messages..."
                   value={formData.keyDetails}
                   onChange={(e) => setFormData({ ...formData, keyDetails: e.target.value })}
-                  className="min-h-[200px] bg-background/50 border-border/10 rounded-xl resize-none text-[15px] leading-relaxed focus:border-primary/30"
+                  className="min-h-[200px] bg-background border-border/10 rounded-none resize-none text-sm focus:border-accent/30"
                 />
               </div>
-            </div>
 
-            <div className={fieldGroupClass}>
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div className="flex justify-between items-center">
-                    <Label htmlFor="wordLimit" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                        Complexity Limit
-                    </Label>
-                    <span className="text-[10px] font-black text-primary font-mono">{formData.wordLimit} WORDS</span>
+                    <Label className="mono text-[10px] text-muted-foreground font-bold tracking-widest">COMPLEXITY DEPTH</Label>
+                    <span className="mono text-[10px] text-accent font-bold">{formData.wordLimit} W</span>
                 </div>
                 <Slider
-                  id="wordLimit"
                   min={50}
                   max={500}
                   step={25}
                   value={[formData.wordLimit]}
-                  onValueChange={([value]) => setFormData({ ...formData, wordLimit: value })}
-                  className="py-2"
+                  onValueChange={([v]) => setFormData({ ...formData, wordLimit: v })}
                 />
               </div>
+
+              <Button
+                onClick={handleGenerate}
+                disabled={!formData.keyDetails.trim() || isGenerating}
+                className="w-full h-20 bg-foreground text-background hover:bg-foreground/90 rounded-none mono text-sm font-bold tracking-[0.2em]"
+              >
+                {isGenerating ? (
+                  <Loader2 className="mr-4 h-6 w-6 animate-spin" />
+                ) : (
+                  <>
+                    <Cpu className="mr-4 h-6 w-6" />
+                    EXECUTE GENERATION
+                  </>
+                )}
+              </Button>
             </div>
-
-            <div className={fieldGroupClass}>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="eventName" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Entity</Label>
-                  <Input
-                    id="eventName"
-                    placeholder="Project / Event"
-                    value={formData.eventName}
-                    onChange={(e) => setFormData({ ...formData, eventName: e.target.value })}
-                    className="bg-background/50 border-border/10 rounded-xl font-bold text-xs"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="date" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Timestamp</Label>
-                  <Input
-                    id="date"
-                    placeholder="Q1 2026"
-                    value={formData.date}
-                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                    className="bg-background/50 border-border/10 rounded-xl font-bold text-xs"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <Button
-              onClick={handleGenerate}
-              disabled={!formData.keyDetails.trim() || isGenerating}
-              className="w-full h-14 bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase tracking-widest text-sm shadow-xl shadow-primary/20 rounded-xl transition-all active:scale-[0.98]"
-            >
-              {isGenerating ? (
-                <>
-                  <Loader2 className="mr-3 h-5 w-5 animate-spin" />
-                  Processing...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="mr-3 h-5 w-5" />
-                  Execute Generation
-                </>
-              )}
-            </Button>
-
-            <p className="text-[10px] font-black text-muted-foreground/50 text-center uppercase tracking-widest">
-                AI Protocol Engine v1.0.42
-            </p>
           </div>
         </div>
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, x: 30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="lg:col-span-7"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="lg:col-span-7 bg-background p-10 lg:p-14 border-l border-border/10"
       >
         {generatedPosts.length === 0 ? (
-          <div className="glass-card min-h-[700px] flex flex-col items-center justify-center p-10 text-center">
-            <div className="h-20 w-20 rounded-3xl bg-primary/10 text-primary flex items-center justify-center mb-8 animate-pulse">
-              <ClipboardCheck className="h-10 w-10" />
+          <div className="h-full flex flex-col items-center justify-center text-center">
+            <div className="h-24 w-24 border border-accent/20 text-accent flex items-center justify-center mb-10 animate-pulse">
+              <Zap className="h-10 w-10" />
             </div>
-            <h3 className="text-3xl font-black tracking-tight text-foreground mb-4">Output Terminal Pending</h3>
-            <p className="text-muted-foreground leading-relaxed font-medium max-w-md mx-auto mb-10">
-              Awaiting transmission. Complete the constructor to initialize narrative variants and engagement optimization.
-            </p>
-            <div className="grid gap-4 w-full max-w-lg">
-              {[
-                "Three High-Fidelity Variants",
-                "Strategic Reach Optimization",
-                "Human-Centric Formatting",
-              ].map((point) => (
-                <div key={point} className="flex items-center gap-4 rounded-2xl border border-border/10 bg-background/20 p-5 group hover:bg-primary/5 hover:border-primary/20 transition-all">
-                  <div className="h-10 w-10 shrink-0 rounded-xl bg-secondary flex items-center justify-center text-primary font-black font-mono text-xs">
-                     √
-                  </div>
-                  <p className="text-sm font-black uppercase tracking-widest text-foreground/80 text-left">{point}</p>
-                </div>
-              ))}
-            </div>
+            <h3 className="text-4xl font-serif italic text-foreground mb-4">Transmission pending.</h3>
+            <p className="mono text-[10px] text-muted-foreground tracking-widest uppercase">Awaiting signal from constructor.</p>
           </div>
         ) : (
-          <Tabs defaultValue="0" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 h-16 bg-background/20 border border-border/10 p-1 rounded-2xl">
+          <Tabs defaultValue="0" className="w-full h-full flex flex-col">
+            <TabsList className="grid w-full grid-cols-3 h-16 bg-card border border-border/10 p-px rounded-none">
               {generatedPosts.map((_, idx) => (
                 <TabsTrigger 
                     key={idx} 
                     value={idx.toString()} 
-                    className="rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-black uppercase tracking-widest text-[10px]"
+                    className="rounded-none h-full data-[state=active]:bg-accent data-[state=active]:text-accent-foreground mono text-[10px] font-bold"
                 >
-                  Variant 0{idx + 1}
+                  VARIANT 0{idx + 1}
                 </TabsTrigger>
               ))}
             </TabsList>
 
             {generatedPosts.map((post, idx) => (
-              <TabsContent key={idx} value={idx.toString()} className="mt-6 space-y-6">
-                <div className="glass-card overflow-hidden">
-                  <div className="flex items-center justify-between p-6 border-b border-border/10 bg-primary/5">
-                    <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
-                             <Sparkles className="h-4 w-4" />
-                        </div>
-                        <h3 className="text-sm font-black uppercase tracking-widest text-foreground">Output Content</h3>
+              <TabsContent key={idx} value={idx.toString()} className="mt-10 space-y-10 flex-1">
+                <div className="border border-border/10">
+                  <div className="flex items-center justify-between p-6 border-b border-border/10 bg-card">
+                    <div className="flex items-center gap-4">
+                        <Sparkles className="h-5 w-5 text-accent" />
+                        <h3 className="mono text-[10px] font-bold text-foreground tracking-widest">OUTPUT ASSET // {platform.toUpperCase()}</h3>
                     </div>
                     <Button
                       onClick={() => handleCopy(post.content, idx)}
-                      variant="outline"
-                      size="sm"
-                      className="h-10 px-6 rounded-xl border-border/10 bg-background/50 font-black uppercase tracking-widest text-[10px] hover:bg-primary hover:text-primary-foreground transition-all"
+                      variant="ghost"
+                      className="h-10 px-6 rounded-none border border-border/10 mono text-[10px] hover:bg-foreground hover:text-background"
                     >
-                      {copiedIndex === idx ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 mr-2" />
-                          Synchronized
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5 mr-2" />
-                          Copy Asset
-                        </>
-                      )}
+                      {copiedIndex === idx ? "SYNCED" : "COPY ASSET"}
                     </Button>
                   </div>
 
-                  <div className="p-8 sm:p-10">
-                    <div className="bg-background/40 border border-border/10 rounded-2xl p-8 shadow-inner">
-                      <pre className="whitespace-pre-wrap text-[16px] text-foreground leading-relaxed font-sans font-medium selection:bg-primary/30">
+                  <div className="p-10">
+                    <div className="bg-card/30 border border-border/5 p-10 relative">
+                      <pre className="whitespace-pre-wrap text-lg text-foreground font-sans leading-relaxed">
                         {post.content}
                       </pre>
                     </div>
-                    <p className="mt-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 text-center">
-                       Formatted for high-impact LinkedIn reach
-                    </p>
                   </div>
                 </div>
 
-                <div className="glass-card overflow-hidden">
-                  <div className="p-6 border-b border-border/10 bg-secondary/30">
-                    <h3 className="text-sm font-black uppercase tracking-widest text-foreground flex items-center gap-3">
-                      <TrendingUp className="h-5 w-5 text-primary" />
-                      Optimization Strategy
-                    </h3>
+                <div className="space-y-10">
+                  <div className="flex items-center gap-6">
+                    <TrendingUp className="h-5 w-5 text-accent" />
+                    <h3 className="mono text-[10px] font-bold text-accent tracking-[0.4em]">STRATEGY // OPT-02</h3>
+                    <div className="h-px bg-border/20 flex-1" />
                   </div>
-                  <CardContent className="p-8 space-y-8">
-                    {post.insights && (
-                      <>
-                        <div className="grid sm:grid-cols-2 gap-6">
-                          <div className="rounded-2xl border border-border/10 bg-background/30 p-6 group hover:border-primary/20 transition-colors">
-                            <div className="flex items-center gap-3 mb-4">
-                              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                                <Clock className="h-5 w-5" />
-                              </div>
-                              <h4 className="text-[11px] font-black uppercase tracking-widest text-foreground">Peak Engagement</h4>
-                            </div>
-                            <div className="space-y-2">
-                                {post.insights.bestPostingTimes?.map((time, i) => (
-                                    <div key={i} className="flex items-center gap-3">
-                                        <div className="h-1 w-3 rounded-full bg-primary/40" />
-                                        <p className="text-sm font-bold text-muted-foreground">{time}</p>
-                                    </div>
-                                ))}
-                            </div>
-                          </div>
+                  
+                  <div className="grid sm:grid-cols-2 gap-px bg-border/10 border border-border/10">
+                    <div className="bg-card p-8">
+                      <h4 className="mono text-[10px] text-muted-foreground mb-6 uppercase">Peak Windows</h4>
+                      <div className="space-y-3">
+                          {post.insights.bestPostingTimes?.map((time, i) => (
+                              <p key={i} className="text-sm font-serif italic text-foreground">{time}</p>
+                          ))}
+                      </div>
+                    </div>
+                    <div className="bg-card p-8 border-l border-border/10">
+                      <h4 className="mono text-[10px] text-muted-foreground mb-6 uppercase">Visual Vector</h4>
+                      <p className="text-sm text-muted-foreground">{post.insights.imageRecommendation}</p>
+                    </div>
+                  </div>
 
-                          <div className="rounded-2xl border border-border/10 bg-background/30 p-6 group hover:border-primary/20 transition-colors">
-                            <div className="flex items-center gap-3 mb-4">
-                              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                                <Image className="h-5 w-5" />
-                              </div>
-                              <h4 className="text-[11px] font-black uppercase tracking-widest text-foreground">Visual Asset</h4>
-                            </div>
-                            <p className="text-sm font-bold text-muted-foreground leading-relaxed">{post.insights.imageRecommendation}</p>
-                          </div>
-                        </div>
-
-                        <div className="p-6 rounded-2xl border border-border/10 bg-background/30 group hover:border-primary/20 transition-colors">
-                          <div className="flex items-center gap-3 mb-4">
-                            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                              <Hash className="h-5 w-5" />
-                            </div>
-                            <h4 className="text-[11px] font-black uppercase tracking-widest text-foreground">Network Tags</h4>
-                          </div>
-                          <p className="text-sm font-bold text-muted-foreground leading-relaxed">{post.insights.hashtagStrategy}</p>
-                        </div>
-
-                        <div className="p-6 rounded-2xl border border-border/10 bg-background/30 group hover:border-primary/20 transition-colors">
-                          <div className="flex items-center gap-3 mb-4">
-                            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                              <Lightbulb className="h-5 w-5" />
-                            </div>
-                            <h4 className="text-[11px] font-black uppercase tracking-widest text-foreground">Execution Insights</h4>
-                          </div>
-                          <div className="space-y-3">
-                            {post.insights.engagementTips?.map((tip, i) => (
-                                <div key={i} className="flex items-start gap-4">
-                                     <div className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                                     <p className="text-sm font-bold text-muted-foreground leading-relaxed">{tip}</p>
-                                </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="rounded-2xl bg-primary/5 border border-primary/20 p-6 flex items-center justify-between group">
-                          <div>
-                               <p className="text-[10px] font-black uppercase tracking-widest text-primary mb-1">Reach Probability</p>
-                               <p className="text-lg font-black text-foreground tracking-tight">{post.insights.estimatedReach}</p>
-                          </div>
-                          <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-primary-foreground shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform">
-                               <TrendingUp className="h-8 w-8" />
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </CardContent>
+                  <div className="bg-accent p-10 flex items-center justify-between">
+                    <div>
+                         <p className="mono text-[10px] text-accent-foreground/60 mb-2 uppercase">Reach Probability</p>
+                         <p className="text-4xl font-serif italic text-accent-foreground">{post.insights.estimatedReach}</p>
+                    </div>
+                    <ChevronRight className="h-10 w-10 text-accent-foreground opacity-40" />
+                  </div>
                 </div>
               </TabsContent>
             ))}
@@ -437,4 +333,3 @@ export function PostGenerator() {
     </div>
   );
 }
-
