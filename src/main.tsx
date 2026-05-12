@@ -24,7 +24,7 @@ function RouteLoading() {
   );
 }
 
-const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
+const convex = new ConvexReactClient((import.meta.env.VITE_CONVEX_URL as string) || "https://dummy.convex.cloud");
 
 
 

@@ -15,9 +15,10 @@ import {
 } from "@/components/ui/input-otp";
 
 import { useAuth } from "@/hooks/use-auth";
-import { ArrowRight, Loader2, Mail, UserX } from "lucide-react";
+import { ArrowRight, Loader2, Mail, UserX, Zap } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import { AuroraScene } from "@/components/AuroraScene";
 
 interface AuthProps {
   redirectAfterAuth?: string;
@@ -97,103 +98,116 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-
+    <div className="relative min-h-screen flex flex-col font-sans bg-background overflow-hidden">
+      <AuroraScene className="fixed inset-0 -z-10" />
       
       {/* Auth Content */}
-      <div className="flex-1 flex items-center justify-center">
-        <div className="flex items-center justify-center h-full flex-col">
-        <Card className="min-w-[350px] pb-0 border shadow-md">
+      <div className="flex-1 flex items-center justify-center p-6">
+        <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="w-full max-w-[420px]"
+        >
+        <div className="glass-card overflow-hidden shadow-2xl shadow-primary/10">
           {step === "signIn" ? (
             <>
-              <CardHeader className="text-center">
-              <div className="flex justify-center">
-                    <img
-                      src="./logo.svg"
-                      alt="Lock Icon"
-                      width={64}
-                      height={64}
-                      className="rounded-lg mb-4 mt-4 cursor-pointer"
-                      onClick={() => navigate("/")}
-                    />
+              <CardHeader className="text-center pt-10 pb-6">
+              <div className="flex justify-center mb-6">
+                    <button 
+                        onClick={() => navigate("/")}
+                        className="relative h-14 w-14 overflow-hidden rounded-2xl bg-primary/20 flex items-center justify-center hover:scale-110 transition-transform group"
+                    >
+                         <img src="/assets/postw.png" alt="PostCraft" className="h-10 w-10 object-contain" />
+                         <div className="absolute inset-0 bg-primary/10 group-hover:animate-pulse" />
+                    </button>
                   </div>
-                <CardTitle className="text-xl">Get Started</CardTitle>
-                <CardDescription>
-                  Enter your email to log in or sign up
+                <CardTitle className="text-3xl font-black tracking-tight text-foreground">Protocol Access</CardTitle>
+                <CardDescription className="text-muted-foreground mt-2 font-medium">
+                  Enter your terminal address to synchronize
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleEmailSubmit}>
-                <CardContent>
-                  
-                  <div className="relative flex items-center gap-2">
-                    <div className="relative flex-1">
-                      <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        name="email"
-                        placeholder="name@example.com"
-                        type="email"
-                        className="pl-9"
+                <CardContent className="px-8 pb-10">
+                  <div className="space-y-6">
+                    <div className="relative flex items-center gap-3">
+                        <div className="relative flex-1">
+                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-primary" />
+                        <Input
+                            name="email"
+                            placeholder="operator@network.xyz"
+                            type="email"
+                            className="h-14 pl-12 bg-background/50 border-border/50 focus:border-primary/50 rounded-xl"
+                            disabled={isLoading}
+                            required
+                        />
+                        </div>
+                        <Button
+                        type="submit"
+                        className="h-14 w-14 shrink-0 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20"
                         disabled={isLoading}
-                        required
-                      />
+                        >
+                        {isLoading ? (
+                            <Loader2 className="h-6 w-6 animate-spin" />
+                        ) : (
+                            <ArrowRight className="h-6 w-6" />
+                        )}
+                        </Button>
                     </div>
-                    <Button
-                      type="submit"
-                      variant="outline"
-                      size="icon"
-                      disabled={isLoading}
-                    >
-                      {isLoading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <ArrowRight className="h-4 w-4" />
-                      )}
-                    </Button>
-                  </div>
-                  {error && (
-                    <p className="mt-2 text-sm text-red-500">{error}</p>
-                  )}
-                  
-                  <div className="mt-4">
-                    <div className="relative">
-                      <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t" />
-                      </div>
-                      <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-background px-2 text-muted-foreground">
-                          Or
-                        </span>
-                      </div>
-                    </div>
+
+                    {error && (
+                        <div className="flex items-center gap-2 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm font-bold animate-in fade-in slide-in-from-top-2">
+                             <UserX className="h-4 w-4" />
+                             {error}
+                        </div>
+                    )}
                     
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="w-full mt-4"
-                      onClick={handleGuestLogin}
-                      disabled={isLoading}
-                    >
-                      <UserX className="mr-2 h-4 w-4" />
-                      Continue as Guest
-                    </Button>
+                    <div className="pt-4">
+                        <div className="relative">
+                        <div className="absolute inset-0 flex items-center">
+                            <span className="w-full border-t border-border/50" />
+                        </div>
+                        <div className="relative flex justify-center text-[10px] font-black uppercase tracking-widest">
+                            <span className="bg-card px-4 text-muted-foreground">
+                            Alternative Flow
+                            </span>
+                        </div>
+                        </div>
+                        
+                        <Button
+                        type="button"
+                        variant="outline"
+                        className="w-full h-14 mt-6 rounded-xl border-border/50 font-bold uppercase tracking-widest text-xs hover:bg-primary/10 hover:text-primary transition-all group"
+                        onClick={handleGuestLogin}
+                        disabled={isLoading}
+                        >
+                        <UserX className="mr-3 h-5 w-5 group-hover:rotate-12 transition-transform" />
+                        Continue as Guest
+                        </Button>
+                    </div>
                   </div>
                 </CardContent>
               </form>
             </>
           ) : (
             <>
-              <CardHeader className="text-center mt-4">
-                <CardTitle>Check your email</CardTitle>
-                <CardDescription>
-                  We've sent a code to {step.email}
+              <CardHeader className="text-center pt-10 pb-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-primary mx-auto mb-4">
+                    <Zap className="h-3 w-3 fill-primary animate-pulse" />
+                    Verification Required
+                </div>
+                <CardTitle className="text-3xl font-black tracking-tight text-foreground">Synchronizing...</CardTitle>
+                <CardDescription className="text-muted-foreground mt-2 font-medium">
+                  Authorization code sent to <br />
+                  <span className="text-primary font-bold">{step.email}</span>
                 </CardDescription>
               </CardHeader>
               <form onSubmit={handleOtpSubmit}>
-                <CardContent className="pb-4">
+                <CardContent className="px-8 pb-4">
                   <input type="hidden" name="email" value={step.email} />
                   <input type="hidden" name="code" value={otp} />
 
-                  <div className="flex justify-center">
+                  <div className="flex justify-center my-6">
                     <InputOTP
                       value={otp}
                       onChange={setOtp}
@@ -201,7 +215,6 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                       disabled={isLoading}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" && otp.length === 6 && !isLoading) {
-                          // Find the closest form and submit it
                           const form = (e.target as HTMLElement).closest("form");
                           if (form) {
                             form.requestSubmit();
@@ -209,44 +222,44 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                         }
                       }}
                     >
-                      <InputOTPGroup>
+                      <InputOTPGroup className="gap-2">
                         {Array.from({ length: 6 }).map((_, index) => (
-                          <InputOTPSlot key={index} index={index} />
+                          <InputOTPSlot key={index} index={index} className="h-14 w-12 rounded-xl bg-background/50 border-border/50 text-xl font-bold" />
                         ))}
                       </InputOTPGroup>
                     </InputOTP>
                   </div>
                   {error && (
-                    <p className="mt-2 text-sm text-red-500 text-center">
+                    <p className="p-3 rounded-lg bg-destructive/10 text-destructive text-xs font-bold text-center">
                       {error}
                     </p>
                   )}
-                  <p className="text-sm text-muted-foreground text-center mt-4">
-                    Didn't receive a code?{" "}
+                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-center mt-8">
+                    Missing code?{" "}
                     <Button
                       variant="link"
-                      className="p-0 h-auto"
+                      className="p-0 h-auto text-primary font-black hover:text-primary/80 transition-colors uppercase tracking-widest text-[10px]"
                       onClick={() => setStep("signIn")}
                     >
-                      Try again
+                      Retry Session
                     </Button>
                   </p>
                 </CardContent>
-                <CardFooter className="flex-col gap-2">
+                <CardFooter className="flex-col gap-4 px-8 pb-10 pt-4">
                   <Button
                     type="submit"
-                    className="w-full"
+                    className="w-full h-14 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase tracking-widest text-sm shadow-lg shadow-primary/20"
                     disabled={isLoading || otp.length !== 6}
                   >
                     {isLoading ? (
                       <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="mr-3 h-5 w-5 animate-spin" />
                         Verifying...
                       </>
                     ) : (
                       <>
-                        Verify code
-                        <ArrowRight className="ml-2 h-4 w-4" />
+                        Authorize Session
+                        <ArrowRight className="ml-3 h-5 w-5" />
                       </>
                     )}
                   </Button>
@@ -255,28 +268,28 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
                     variant="ghost"
                     onClick={() => setStep("signIn")}
                     disabled={isLoading}
-                    className="w-full"
+                    className="w-full h-12 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground"
                   >
-                    Use different email
+                    Reset Terminal Address
                   </Button>
                 </CardFooter>
               </form>
             </>
           )}
 
-          <div className="py-4 px-6 text-xs text-center text-muted-foreground bg-muted border-t rounded-b-lg">
-            Secured by{" "}
+          <div className="py-6 px-8 text-[10px] font-black uppercase tracking-[0.2em] text-center text-muted-foreground/50 bg-background/50 border-t border-border/10">
+            Protocol Secured by{" "}
             <a
               href="https://vly.ai"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-primary transition-colors"
+              className="text-primary hover:text-primary/80 transition-colors"
             >
-              vly.ai
+              VLY.AI
             </a>
           </div>
-        </Card>
         </div>
+        </motion.div>
       </div>
     </div>
   );
@@ -289,3 +302,4 @@ export default function AuthPage(props: AuthProps) {
     </Suspense>
   );
 }
+

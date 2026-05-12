@@ -7,6 +7,7 @@ import {
     Sparkles,
     SquarePen,
     WandSparkles,
+    Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PostGenerator } from "@/components/PostGenerator";
@@ -42,97 +43,112 @@ export default function Generate() {
     ];
 
     return (
-        <div className="relative min-h-screen overflow-x-clip bg-background">
-            <AuroraScene className="fixed inset-0 -z-10 opacity-[0.92]" />
+        <div className="relative min-h-screen overflow-x-clip bg-background font-sans">
+            <AuroraScene className="fixed inset-0 -z-10" />
 
-            <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/55 bg-background/72 backdrop-blur-xl">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex h-16 items-center justify-between">
-                        <div className="flex items-center gap-4">
-                            <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="gap-2 rounded-full">
-                                <ArrowLeft className="h-4 w-4" />
-                                <span className="hidden sm:inline">Back</span>
-                            </Button>
-                            <button onClick={() => navigate("/")} className="flex items-center gap-3" type="button">
-                                <img src="/assets/postw.png" alt="PostCraft" className="h-8 w-8 object-contain" />
-                                <span className="text-lg font-bold tracking-tight text-foreground">PostCraft</span>
-                            </button>
+            {/* Navigation */}
+            <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/10 bg-background/5 backdrop-blur-2xl">
+                <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
+                    <div className="flex items-center gap-6">
+                        <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="gap-2 rounded-full hover:bg-primary/10 hover:text-primary">
+                            <ArrowLeft className="h-4 w-4" />
+                            <span className="hidden sm:inline font-bold uppercase tracking-widest text-xs">Exit Studio</span>
+                        </Button>
+                        <div className="h-6 w-[1px] bg-border/50 hidden sm:block" />
+                        <button onClick={() => navigate("/")} className="flex items-center gap-3 group" type="button">
+                            <div className="relative h-8 w-8 overflow-hidden rounded-lg bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <img src="/assets/postw.png" alt="PostCraft" className="h-5 w-5 object-contain" />
+                            </div>
+                            <span className="text-lg font-black tracking-tighter text-foreground hidden sm:block">POSTCRAFT</span>
+                        </button>
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                        <div className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-[10px] font-black uppercase tracking-widest text-primary animate-in fade-in slide-in-from-right-4 duration-1000">
+                            <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                            Live Protocol v1.0
                         </div>
                         <ThemeToggle />
                     </div>
                 </div>
             </header>
 
-            <main className="relative z-10 pt-24 pb-20">
-                <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
-                    <section className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+            <main className="relative z-10 pt-32 pb-20">
+                <div className="mx-auto max-w-7xl space-y-12 px-6 lg:px-8">
+                    <section className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
                         <motion.div
-                            initial={{ opacity: 0, y: 18 }}
+                            initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.55 }}
-                            className="lg:col-span-8 rounded-3xl border border-border/70 bg-card/82 px-6 py-7 shadow-lg shadow-black/5 backdrop-blur-sm sm:px-8 sm:py-8"
+                            transition={{ duration: 0.6 }}
+                            className="lg:col-span-8 glass-card p-8 lg:p-10"
                         >
-                            <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase text-primary">
-                                <BadgeCheck className="h-3.5 w-3.5" />
-                                Generate Studio
+                            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-primary mb-6">
+                                <Zap className="h-3 w-3 fill-primary" />
+                                Deployment Terminal
                             </div>
 
-                            <h1 className="mt-5 text-4xl font-bold leading-tight text-foreground sm:text-5xl">
-                                Build high-trust LinkedIn posts
-                                <span className="bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
-                                    {" "}
-                                    with strategic precision.
-                                </span>
+                            <h1 className="text-4xl font-black leading-tight text-foreground sm:text-6xl tracking-tight">
+                                Deploy <br />
+                                <span className="text-gradient">Strategic Narrative.</span>
                             </h1>
 
-                            <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                                Convert raw notes into publication-ready drafts with stronger framing, sharper storytelling,
-                                and practical optimization guidance for serious professional visibility.
+                            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+                                Convert raw context into high-impact digital assets. 
+                                Our protocol optimizes for trust, authority, and engagement.
                             </p>
 
-                            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                                {studioMetrics.map((metric) => (
-                                    <div key={metric.label} className="rounded-2xl border border-border/70 bg-background/70 p-4">
-                                        <p className="text-[11px] tracking-[0.13em] uppercase text-muted-foreground">{metric.label}</p>
-                                        <p className="mt-1 text-sm font-semibold text-foreground">{metric.value}</p>
-                                    </div>
+                            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+                                {studioMetrics.map((metric, i) => (
+                                    <motion.div 
+                                        key={metric.label}
+                                        initial={{ opacity: 0, scale: 0.95 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        transition={{ delay: 0.3 + i * 0.1 }}
+                                        className="rounded-2xl border border-border/50 bg-background/50 p-5 hover:border-primary/30 transition-colors group"
+                                    >
+                                        <p className="text-[10px] font-black tracking-widest uppercase text-muted-foreground mb-1">{metric.label}</p>
+                                        <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">{metric.value}</p>
+                                    </motion.div>
                                 ))}
                             </div>
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 18 }}
+                            initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.55, delay: 0.08 }}
-                            className="lg:col-span-4 rounded-3xl border border-border/70 bg-card/85 p-6 shadow-lg shadow-black/5"
+                            transition={{ duration: 0.6, delay: 0.1 }}
+                            className="lg:col-span-4 glass-card p-8"
                         >
-                            <h2 className="text-lg font-semibold text-foreground">Studio workflow</h2>
-                            <div className="mt-5 space-y-4">
-                                {workflow.map((item) => (
-                                    <div key={item.title} className="flex items-start gap-3">
-                                        <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl bg-primary/12 text-primary">
-                                            <item.icon className="h-4 w-4" />
+                            <h2 className="text-lg font-black uppercase tracking-tight text-foreground">Execution Flow</h2>
+                            <div className="mt-8 space-y-6">
+                                {workflow.map((item, i) => (
+                                    <div key={item.title} className="flex items-start gap-4 group">
+                                        <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+                                            <item.icon className="h-5 w-5" />
                                         </div>
                                         <div>
-                                            <p className="text-sm font-semibold text-foreground">{item.title}</p>
+                                            <p className="text-sm font-black text-foreground uppercase tracking-tight">{item.title}</p>
                                             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
                                         </div>
                                     </div>
                                 ))}
                             </div>
 
-                            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-border/70 bg-secondary/40 px-4 py-3">
-                                <Clock3 className="h-4 w-4 text-primary" />
-                                <p className="text-sm text-foreground">Typical first draft delivery: under one minute.</p>
+                            <div className="mt-10 flex items-center gap-3 rounded-2xl border border-primary/10 bg-primary/5 px-5 py-4">
+                                <Clock3 className="h-5 w-5 text-primary animate-pulse" />
+                                <p className="text-sm font-bold text-foreground">Sub-minute finality guaranteed.</p>
                             </div>
                         </motion.div>
                     </section>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.65, delay: 0.15 }}
+                        transition={{ duration: 0.8, delay: 0.2 }}
+                        className="relative"
                     >
+                        {/* Glow effect behind generator */}
+                        <div className="absolute -inset-4 bg-primary/5 blur-3xl -z-10 rounded-full" />
                         <PostGenerator />
                     </motion.div>
 
@@ -140,24 +156,38 @@ export default function Generate() {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.55 }}
-                        className="rounded-3xl border border-border/70 bg-card/82 p-6 text-center shadow-lg shadow-black/5 backdrop-blur-sm"
+                        className="glass-card p-10 text-center relative overflow-hidden"
                     >
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Professional tip</p>
-                        <h3 className="mt-2 text-2xl font-bold text-foreground sm:text-3xl">
-                            Best-performing posts lead with one sharp insight, then back it with evidence.
+                        <div className="absolute top-0 right-0 p-4 opacity-10">
+                             <Sparkles className="h-32 w-32 text-primary" />
+                        </div>
+                        
+                        <p className="text-[10px] font-black uppercase tracking-widest text-primary mb-4">Strategic Advisory</p>
+                        <h3 className="text-3xl font-black text-foreground sm:text-4xl tracking-tight leading-tight">
+                            Lead with one sharp insight.
                         </h3>
-                        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                            In the brief, prioritize concrete outcomes, one key lesson, and a clear reader takeaway.
-                            This improves both credibility and comment quality.
+                        <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+                            High-impact narratives prioritize concrete outcomes and clear lessons. 
+                            The network rewards clarity over noise.
                         </p>
-                        <Button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} variant="outline" className="mt-5 rounded-full">
-                            <Sparkles className="mr-2 h-4 w-4" />
-                            Refine Brief Inputs
+                        <Button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} variant="outline" className="mt-10 h-12 rounded-full px-8 font-bold border-border/50 hover:bg-muted/50">
+                            <Sparkles className="mr-2 h-4 w-4 text-primary" />
+                            Refine Deployment Brief
                         </Button>
                     </motion.section>
                 </div>
             </main>
+
+            <footer className="border-t border-border/10 py-12">
+                <div className="mx-auto max-w-7xl px-8 flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                    <div className="flex items-center gap-3">
+                         <img src="/assets/postw.png" alt="PostCraft" className="h-5 w-5 object-contain opacity-30" />
+                         <span>Terminal ID: PC-771-NX</span>
+                    </div>
+                    <p>© 2026 POSTCRAFT PROTOCOL</p>
+                </div>
+            </footer>
         </div>
     );
 }
+
