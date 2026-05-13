@@ -78,7 +78,7 @@ export default function About() {
                   <p className="text-lg font-serif italic">Siddhu Singh (PhantomCodes)</p>
                 </div>
                 <div>
-                  <p className="mono text-[10px] font-bold tracking-widest uppercase">Frontent Architect</p>
+                  <p className="mono text-[10px] font-bold tracking-widest uppercase">Frontend Architect</p>
                   <p className="text-lg font-serif italic">Shriyash Soni (PhantomCodes)</p>
                 </div>
               </div>
