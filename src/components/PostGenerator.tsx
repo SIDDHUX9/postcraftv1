@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Hash,
@@ -17,6 +17,8 @@ import {
   Instagram,
   Facebook,
   FileText,
+  Youtube,
+  Github,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,6 +47,8 @@ const PLATFORMS: PlatformMeta[] = [
   { id: "threads", name: "Threads", icon: MessageCircle, color: "text-foreground" },
   { id: "reddit", name: "Reddit", icon: Hash, color: "text-[#FF4500]" },
   { id: "medium", name: "Medium", icon: FileText, color: "text-foreground" },
+  { id: "youtube", name: "YouTube", icon: Youtube, color: "text-[#FF0000]" },
+  { id: "github", name: "GitHub", icon: Github, color: "text-foreground" },
 ];
 
 const TONE_OPTIONS: Record<PlatformType, { value: string; label: string }[]> = {
@@ -96,6 +100,18 @@ const TONE_OPTIONS: Record<PlatformType, { value: string; label: string }[]> = {
     { value: "academic", label: "ACADEMIC" },
     { value: "witty", label: "WITTY" },
   ],
+  youtube: [
+    { value: "educational", label: "EDUCATIONAL" },
+    { value: "energetic", label: "ENERGETIC" },
+    { value: "authoritative", label: "AUTHORITATIVE" },
+    { value: "casual", label: "CASUAL" },
+  ],
+  github: [
+    { value: "technical", label: "TECHNICAL" },
+    { value: "builder", label: "BUILDER" },
+    { value: "professional", label: "PROFESSIONAL" },
+    { value: "informative", label: "INFORMATIVE" },
+  ],
 };
 
 function getDefaultFormData(platform: PlatformType): PostGenerationOptions {
@@ -109,6 +125,8 @@ function getDefaultFormData(platform: PlatformType): PostGenerationOptions {
     case "instagram": return { ...base, wordLimit: 150, instaContentType: "post", instaAudience: "", instaHashtagCount: 20 };
     case "facebook": return { ...base, wordLimit: 200, fbPostType: "personal", fbFormat: "post" };
     case "medium": return { ...base, wordLimit: 500, mediumTitle: "", mediumPublication: "", mediumReadTime: 5, mediumStyle: "how-to" };
+    case "youtube": return { ...base, wordLimit: 500, ytTitle: "", ytCategory: "tutorial", ytDescriptionType: "detailed" };
+    case "github": return { ...base, wordLimit: 300, ghRepoName: "", ghUpdateType: "readme", ghTechnicalLevel: "mid" };
     default: return base;
   }
 }
@@ -384,6 +402,90 @@ function MediumFields({ formData, setField }: { formData: PostGenerationOptions;
   );
 }
 
+function YouTubeFields({ formData, setField }: { formData: PostGenerationOptions; setField: (k: string, v: any) => void }) {
+  return (
+    <>
+      <div className="space-y-4">
+        <Label className={labelCls}>VIDEO TITLE</Label>
+        <Input placeholder="Leave empty for AI title suggestions…" value={formData.ytTitle || ""} onChange={(e) => setField("ytTitle", e.target.value)} className={inputCls} />
+      </div>
+      <div className="grid grid-cols-2 gap-8">
+        <div className="space-y-4">
+          <Label className={labelCls}>CATEGORY</Label>
+          <Select value={formData.ytCategory || "tutorial"} onValueChange={(v) => setField("ytCategory", v)}>
+            <SelectTrigger className={selectCls}><SelectValue /></SelectTrigger>
+            <SelectContent className={selectContentCls}>
+              <SelectItem value="tutorial">TUTORIAL</SelectItem>
+              <SelectItem value="vlog">VLOG</SelectItem>
+              <SelectItem value="review">REVIEW</SelectItem>
+              <SelectItem value="news">NEWS</SelectItem>
+              <SelectItem value="essay">VIDEO ESSAY</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-4">
+          <Label className={labelCls}>DESC TYPE</Label>
+          <Select value={formData.ytDescriptionType || "detailed"} onValueChange={(v) => setField("ytDescriptionType", v)}>
+            <SelectTrigger className={selectCls}><SelectValue /></SelectTrigger>
+            <SelectContent className={selectContentCls}>
+              <SelectItem value="short">SHORT / PUNCHY</SelectItem>
+              <SelectItem value="detailed">DETAILED / STRUCTURED</SelectItem>
+              <SelectItem value="optimized">SEO OPTIMIZED</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function GitHubFields({ formData, setField }: { formData: PostGenerationOptions; setField: (k: string, v: any) => void }) {
+  return (
+    <>
+      <div className="space-y-4">
+        <Label className={labelCls}>REPOSITORY NAME</Label>
+        <Input placeholder="e.g. postcraft-v1, awesome-ai…" value={formData.ghRepoName || ""} onChange={(e) => setField("ghRepoName", e.target.value)} className={inputCls} />
+      </div>
+      <div className="grid grid-cols-2 gap-8">
+        <div className="space-y-4">
+          <Label className={labelCls}>UPDATE TYPE</Label>
+          <Select value={formData.ghUpdateType || "readme"} onValueChange={(v) => setField("ghUpdateType", v)}>
+            <SelectTrigger className={selectCls}><SelectValue /></SelectTrigger>
+            <SelectContent className={selectContentCls}>
+              <SelectItem value="readme">README / OVERVIEW</SelectItem>
+              <SelectItem value="release">RELEASE NOTES</SelectItem>
+              <SelectItem value="commit">COMMIT MESSAGE</SelectItem>
+              <SelectItem value="documentation">DOCUMENTATION</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-4">
+          <Label className={labelCls}>TECH LEVEL</Label>
+          <Select value={formData.ghTechnicalLevel || "mid"} onValueChange={(v) => setField("ghTechnicalLevel", v)}>
+            <SelectTrigger className={selectCls}><SelectValue /></SelectTrigger>
+            <SelectContent className={selectContentCls}>
+              <SelectItem value="high">HIGH (ELITE)</SelectItem>
+              <SelectItem value="mid">MID (PRACTICAL)</SelectItem>
+              <SelectItem value="low">LOW (ACCESSIBLE)</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+      {formData.ghUpdateType === "readme" && (
+        <div className="space-y-4">
+          <Label className={labelCls}>TECH STACK</Label>
+          <Input
+            placeholder="e.g. React, TypeScript, Vite, TailwindCSS…"
+            value={formData.ghTechStack || ""}
+            onChange={(e) => setField("ghTechStack", e.target.value)}
+            className={inputCls}
+          />
+        </div>
+      )}
+    </>
+  );
+}
+
 /* ─── Main Component ─── */
 export function PostGenerator() {
   const [platform, setPlatform] = useState<PlatformType>("linkedin");
@@ -392,6 +494,9 @@ export function PostGenerator() {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [progressLabel, setProgressLabel] = useState("INITIALIZING...");
+  const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const handlePlatformChange = (id: PlatformType) => {
     setPlatform(id);
@@ -406,14 +511,44 @@ export function PostGenerator() {
     if (!formData.keyDetails.trim()) return;
     setIsGenerating(true);
     setError(null);
+    setProgress(0);
+    setProgressLabel("INITIALIZING...");
+
+    // Animated progress simulation
+    const stages = [
+      { target: 30, label: "INITIALIZING..." },
+      { target: 65, label: "SYNTHESIZING NARRATIVE..." },
+      { target: 90, label: "RENDERING VARIANTS..." },
+    ];
+    let stageIdx = 0;
+    let current = 0;
+    progressRef.current = setInterval(() => {
+      const stage = stages[stageIdx];
+      if (!stage) return;
+      if (current < stage.target) {
+        current += 1;
+        setProgress(current);
+        setProgressLabel(stage.label);
+      } else if (stageIdx < stages.length - 1) {
+        stageIdx++;
+      }
+    }, 80);
+
     try {
       const variants = await generateMultipleVariantsWithInsights(formData, 3);
-      setGeneratedPosts(variants);
+      if (progressRef.current) clearInterval(progressRef.current);
+      setProgress(100);
+      setProgressLabel("COMPLETE.");
+      setTimeout(() => setGeneratedPosts(variants), 400);
     } catch (err: any) {
+      if (progressRef.current) clearInterval(progressRef.current);
       setError(err.message || "Failed to generate posts.");
       console.error(err);
     } finally {
-      setIsGenerating(false);
+      setTimeout(() => {
+        setIsGenerating(false);
+        setProgress(0);
+      }, 600);
     }
   };
 
@@ -440,6 +575,8 @@ export function PostGenerator() {
       case "instagram": return <InstagramFields {...props} />;
       case "facebook": return <FacebookFields {...props} />;
       case "medium": return <MediumFields {...props} />;
+      case "youtube": return <YouTubeFields {...props} />;
+      case "github": return <GitHubFields {...props} />;
     }
   };
 
@@ -566,21 +703,55 @@ export function PostGenerator() {
                 </div>
               )}
 
-              {/* Generate button */}
-              <Button
-                onClick={handleGenerate}
-                disabled={!formData.keyDetails.trim() || isGenerating}
-                className="w-full h-16 sm:h-20 bg-foreground text-background hover:bg-foreground/90 rounded-none mono text-xs sm:text-sm font-bold tracking-[0.2em]"
-              >
-                {isGenerating ? (
-                  <Loader2 className="mr-3 sm:mr-4 h-5 w-5 sm:h-6 sm:w-6 animate-spin" />
-                ) : (
-                  <>
-                    <Cpu className="mr-3 sm:mr-4 h-5 w-5 sm:h-6 sm:w-6" />
-                    EXECUTE GENERATION
-                  </>
-                )}
-              </Button>
+              {/* Generate button / Progress bar */}
+              <div className="relative w-full h-16 sm:h-20 overflow-hidden">
+                <AnimatePresence mode="wait">
+                  {!isGenerating ? (
+                    <motion.button
+                      key="btn"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.3 }}
+                      onClick={handleGenerate}
+                      disabled={!formData.keyDetails.trim()}
+                      className="absolute inset-0 w-full h-full bg-foreground text-background hover:bg-foreground/90 disabled:opacity-40 disabled:cursor-not-allowed mono text-xs sm:text-sm font-bold tracking-[0.2em] flex items-center justify-center gap-3 transition-colors"
+                    >
+                      <Cpu className="h-5 w-5 sm:h-6 sm:w-6" />
+                      EXECUTE GENERATION
+                    </motion.button>
+                  ) : (
+                    <motion.div
+                      key="progress"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.3 }}
+                      className="absolute inset-0 w-full h-full bg-card border border-border/10 flex flex-col justify-center px-6 sm:px-8 overflow-hidden"
+                    >
+                      {/* Progress fill */}
+                      <motion.div
+                        className="absolute inset-y-0 left-0 bg-accent/20"
+                        animate={{ width: `${progress}%` }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                      />
+                      {/* Bright leading edge */}
+                      <motion.div
+                        className="absolute inset-y-0 w-[2px] bg-accent"
+                        animate={{ left: `${progress}%` }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                      />
+                      <div className="relative z-10 flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <Loader2 className="h-4 w-4 text-accent animate-spin" />
+                          <span className="mono text-[10px] font-bold tracking-[0.3em] text-accent">{progressLabel}</span>
+                        </div>
+                        <span className="mono text-[10px] font-bold text-muted-foreground">{progress}%</span>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         </div>

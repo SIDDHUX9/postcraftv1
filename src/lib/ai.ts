@@ -153,6 +153,27 @@ ${options.mediumPublication ? `- This is for the publication: "${options.mediumP
 - Break content into scannable sections with headers.
 - End with a strong conclusion and CTA.
 - Output format: Start with "# TITLE" on first line, then "*subtitle*", then the body.`,
+
+    youtube: `You are a TOP-TIER YouTube SEO and content strategist.
+    
+YOUTUBE-SPECIFIC RULES:
+- OUTPUT FORMAT: Start with "VIDEO TITLE: " on the first line, then a blank line, then "DESCRIPTION:".
+- Category: ${options.ytCategory || 'tutorial'} — match the style of top creators in this niche.
+- Title should be high-click-through (CTR optimized) using hooks or curiosity.
+- Description type: ${options.ytDescriptionType === 'short' ? 'Short and punchy with immediate CTA' : options.ytDescriptionType === 'optimized' ? 'SEO-heavy with keywords naturally integrated' : 'Detailed and structured with sections'}.
+- Include a "TIMESTAMPS" section with placeholders like [0:00] Intro.
+- Include 3-5 high-volume tags at the end.
+- Target ~${wordLimit} words for the description.`,
+
+    github: `You are a SENIOR Software Engineer and documentation expert.
+
+GITHUB-SPECIFIC RULES:
+- Update type: ${options.ghUpdateType === 'release' ? 'Release Notes — focus on features, fixes, and breaking changes' : options.ghUpdateType === 'commit' ? 'Commit Message — following Conventional Commits (feat/fix/chore)' : options.ghUpdateType === 'documentation' ? 'Technical Documentation — focus on usage, API, and setup' : 'README — focus on project value, installation, and quick start'}.
+- Technical level: ${options.ghTechnicalLevel === 'high' ? 'Deep technical detail for experts' : options.ghTechnicalLevel === 'low' ? 'Simple, beginner-friendly language' : 'Standard professional technical writing'}.
+${options.ghRepoName ? `- This is for the repository: "${options.ghRepoName}".` : ''}
+- Use clean Markdown: code blocks, tables, and nested lists.
+- Be precise, concise, and accurate.
+- Target ~${wordLimit} words.`,
   };
 
   return platformPrompts[platform] || platformPrompts.linkedin;
@@ -209,6 +230,18 @@ function buildUserPrompt(platform: string, options: PostGenerationOptions): stri
       if (options.mediumPublication) prompt += `**Publication:** ${options.mediumPublication}\n`;
       if (options.mediumStyle) prompt += `**Writing Style:** ${options.mediumStyle}\n`;
       prompt += `**Target Read Time:** ~${options.mediumReadTime || 5} minutes\n`;
+      break;
+    case 'youtube':
+      if (options.ytTitle) prompt += `**Video Title Hint:** ${options.ytTitle}\n`;
+      if (options.ytCategory) prompt += `**Category:** ${options.ytCategory}\n`;
+      if (options.ytDescriptionType) prompt += `**Description Type:** ${options.ytDescriptionType}\n`;
+      prompt += `**Word Limit:** ~${wordLimit} words\n`;
+      break;
+    case 'github':
+      if (options.ghRepoName) prompt += `**Repository:** ${options.ghRepoName}\n`;
+      if (options.ghUpdateType) prompt += `**Update Type:** ${options.ghUpdateType}\n`;
+      if (options.ghTechnicalLevel) prompt += `**Technical Level:** ${options.ghTechnicalLevel}\n`;
+      prompt += `**Word Limit:** ~${wordLimit} words\n`;
       break;
   }
 

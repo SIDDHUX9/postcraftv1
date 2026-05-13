@@ -53,7 +53,7 @@ export function processFormatting(text: string): string {
   return text;
 }
 
-export type PlatformType = 'linkedin' | 'twitter' | 'telegram' | 'threads' | 'reddit' | 'instagram' | 'facebook' | 'medium';
+export type PlatformType = 'linkedin' | 'twitter' | 'telegram' | 'threads' | 'reddit' | 'instagram' | 'facebook' | 'medium' | 'youtube' | 'github';
 
 export interface PostGenerationOptions {
   platform: PlatformType;
@@ -98,6 +98,17 @@ export interface PostGenerationOptions {
   mediumPublication?: string;
   mediumReadTime?: number;
   mediumStyle?: 'technical' | 'opinion' | 'how-to' | 'storytelling' | 'listicle';
+
+  // YouTube-specific
+  ytTitle?: string;
+  ytCategory?: 'tutorial' | 'vlog' | 'review' | 'news' | 'essay';
+  ytDescriptionType?: 'short' | 'detailed' | 'optimized';
+
+  // GitHub-specific
+  ghRepoName?: string;
+  ghUpdateType?: 'readme' | 'release' | 'commit' | 'documentation';
+  ghTechnicalLevel?: 'high' | 'mid' | 'low';
+  ghTechStack?: string;
 }
 
 export interface GeneratedPost {

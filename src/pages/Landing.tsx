@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ChevronRight,
@@ -37,7 +38,7 @@ import { useNavigate, Link } from "react-router";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 
-const SUPPORTED_IDS = new Set(["linkedin", "twitter", "instagram", "facebook", "telegram", "threads", "reddit", "medium"]);
+const SUPPORTED_IDS = new Set(["linkedin", "twitter", "instagram", "facebook", "telegram", "threads", "reddit", "medium", "github", "youtube"]);
 
 const ALL_PLATFORMS = [
   { id: "linkedin", name: "LinkedIn", icon: Linkedin, color: "text-[#0A66C2]" },
@@ -57,23 +58,33 @@ const ALL_PLATFORMS = [
   { id: "medium", name: "Medium", icon: FileText, color: "text-foreground" },
 ];
 
+const PHRASES = [
+  { top: "The Professional", bottom: "Presence." },
+  { top: "The Connection", bottom: "Post." },
+  { top: "The Sharp", bottom: "Take." },
+  { top: "The Saved", bottom: "Read." },
+  { top: "The Credibility", bottom: "Post." },
+  { top: "The Aesthetic", bottom: "Drop." },
+  { top: "The Discussion", bottom: "Starter." },
+];
+
 const FEATURES = [
   {
-    title: "Multimodal Synthesis.",
-    desc: "Deploy your message across the entire social ecosystem from a single raw brief. One context, infinite reach.",
-    tags: ["Cross-Platform", "Context-Aware"],
+    title: "Multimodal Core.",
+    desc: "Deploy your vision across the entire social grid from a single brief. PostCraft automatically reformulates context for LinkedIn authority, X/Twitter velocity, and beyond.",
+    tags: ["CROSS-VECTOR", "CONTEXT-AWARE"],
     image: "/multimodal.png"
   },
   {
-    title: "Narrative Intelligence.",
-    desc: "Architect compelling titles and high-fidelity descriptions. Our engine synthesizes context into scroll-stopping social assets.",
-    tags: ["Title Engineering", "Content Synthesis"],
+    title: "Narrative Logic.",
+    desc: "Architect compelling hooks and scroll-stopping descriptions. Our engine utilizes advanced heuristics to synthesize raw context into high-performance social assets.",
+    tags: ["TITLE ENGINEERING", "CONTENT SYNTHESIS"],
     image: "/narrative.png"
   },
   {
-    title: "Strategic Reach.",
-    desc: "Optimized timing and hashtag heuristics to maximize visibility in real-time across every algorithm.",
-    tags: ["Data-Driven", "Real-Time"],
+    title: "Strategic Velocity.",
+    desc: "Maximize reach with platform-aware optimization. From hashtag clusters to timing heuristics, we ensure your message lands with absolute impact.",
+    tags: ["ALGORITHMIC PRECISION", "REAL-TIME"],
     image: "/strategic.png"
   },
 ];
@@ -86,6 +97,15 @@ export default function Landing() {
   const row2 = ALL_PLATFORMS.slice(4, 8);
   const row3 = ALL_PLATFORMS.slice(8, 12);
   const row4 = ALL_PLATFORMS.slice(12, 15);
+
+  const [phraseIndex, setPhraseIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % PHRASES.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="relative min-h-screen bg-background font-sans selection:bg-accent/30 overflow-x-hidden">
@@ -102,121 +122,162 @@ export default function Landing() {
         <section className="max-w-[1400px] mx-auto px-6 md:px-8 mb-24 md:mb-40">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="space-y-8 md:space-y-12 text-center lg:text-left">
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="mono text-[8px] md:text-[10px] text-accent font-bold tracking-[0.4em] uppercase"
               >
-                // ALL-ROUNDER NARRATIVE ENGINE
+                // NEXT-GEN NARRATIVE ARCHITECTURE
               </motion.div>
-              <motion.h1 
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="text-5xl sm:text-7xl md:text-8xl lg:text-[110px] font-serif italic leading-[0.9] tracking-tighter text-foreground"
-              >
-                Infinite <br /> 
-                <span className="not-italic">Reach.</span>
-              </motion.h1>
-              <motion.p 
+
+              <div className="space-y-4 md:space-y-6">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0.2, 0.6, 0.2] }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  className="mono text-[9px] md:text-[18px] font-bold tracking-[0.3em] uppercase text-accent/90"
+                >
+                  Architecting
+                </motion.div>
+
+                <div className="h-[120px] sm:h-[160px] md:h-[220px] lg:h-[260px] relative overflow-visible">
+                  <AnimatePresence mode="wait">
+                    <motion.h1
+                      key={phraseIndex}
+                      initial="initial"
+                      animate="animate"
+                      exit="exit"
+                      className="absolute inset-0 text-5xl sm:text-7xl md:text-8xl lg:text-[110px] font-serif italic leading-[0.9] tracking-tighter text-foreground flex flex-col justify-center"
+                    >
+                      <motion.span
+                        variants={{
+                          initial: { opacity: 0, y: 40, rotateX: -20, filter: "blur(10px)" },
+                          animate: { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" },
+                          exit: { opacity: 0, y: -40, rotateX: 20, filter: "blur(10px)" }
+                        }}
+                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                      >
+                        {PHRASES[phraseIndex].top}
+                      </motion.span>
+                      <motion.span
+                        variants={{
+                          initial: { opacity: 0, y: 40, rotateX: -20, filter: "blur(10px)" },
+                          animate: { opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" },
+                          exit: { opacity: 0, y: -40, rotateX: 20, filter: "blur(10px)" }
+                        }}
+                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+                        className="not-italic"
+                      >
+                        {PHRASES[phraseIndex].bottom}
+                      </motion.span>
+                    </motion.h1>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0"
+                transition={{ delay: 0.3 }}
+                className="text-base md:text-xl text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0 pt-6 md:pt-8"
               >
-                The all-rounder writing protocol for high-impact creators. 
-                Deploy professional narratives across 15+ social ecosystems with absolute precision.
+                The editorial workbench for high-impact creators.
+                Master every content archetype from professional authority to aesthetic drops with high-fidelity synthesis across 15+ digital ecosystems.
               </motion.p>
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
                 className="flex flex-col sm:flex-row gap-4 md:gap-6 pt-4 md:pt-6 justify-center lg:justify-start"
               >
                 <Button onClick={() => navigate("/generate")} size="lg" className="rounded-none px-8 md:px-12 h-14 md:h-16 bg-accent text-accent-foreground hover:bg-accent/90 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase">
-                  Start Building <ArrowRight className="ml-3 md:ml-4 h-4 w-4" />
+                  Launch Studio <ArrowRight className="ml-3 md:ml-4 h-4 w-4" />
                 </Button>
-                <Button 
+                <Button
                   onClick={() => navigate("/docs")}
                   size="lg" variant="ghost" className="rounded-none px-8 md:px-12 h-14 md:h-16 border border-white/10 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-white/5"
                 >
-                  View Specs
+                  Read Protocol
                 </Button>
               </motion.div>
             </div>
-            
+
             {/* HERO VISUAL BOX */}
             <div className="relative group overflow-hidden h-[400px] md:h-[600px] bg-card/30 border border-white/5">
-                <div className="absolute top-6 md:top-8 left-6 md:left-8 mono text-[6px] md:text-[8px] text-muted-foreground/30 uppercase tracking-[0.5em] z-20 flex items-center gap-2 md:gap-3">
-                   <Network className="h-3 w-3 text-accent" />
-                   ECOSYSTEM // GLOBAL_FLOW
-                </div>
-                
-                <div className="h-full flex flex-col justify-center gap-3 md:gap-4 relative z-10 scale-[0.6] sm:scale-75 md:scale-90 lg:scale-100">
-                   {[row1, row2, row3, row4].map((row, rIdx) => (
-                      <div key={rIdx} className={`flex gap-3 md:gap-4 justify-center ${rIdx === 1 ? 'translate-x-[-40px]' : rIdx === 2 ? 'translate-x-[40px]' : ''}`}>
-                        {row.map((p, i) => (
-                          <div key={i} className={`relative h-24 w-24 md:h-32 md:w-32 bg-white/5 border border-white/5 flex flex-col items-center justify-center gap-2 md:gap-3 group/item hover:bg-accent hover:text-accent-foreground transition-all duration-500 cursor-default ${!SUPPORTED_IDS.has(p.id) ? 'opacity-50' : ''}`}>
-                             {!SUPPORTED_IDS.has(p.id) && (
-                               <span className="absolute top-1.5 right-1.5 md:top-2 md:right-2 mono text-[4px] md:text-[5px] font-bold tracking-widest bg-white/10 text-muted-foreground px-1 py-0.5 md:px-1.5 md:py-0.5 uppercase rounded-sm">SOON</span>
-                             )}
-                             <p.icon className={`h-4 w-4 md:h-6 md:w-6 ${p.color} group-hover/item:text-accent-foreground transition-all`} />
-                             <span className="mono text-[5px] md:text-[7px] font-bold tracking-[0.1em] text-muted-foreground group-hover/item:text-accent-foreground">{p.name.toUpperCase()}</span>
-                          </div>
-                        ))}
-                      </div>
-                   ))}
-                </div>
+              <div className="absolute top-6 md:top-8 left-6 md:left-8 mono text-[6px] md:text-[8px] text-muted-foreground/30 uppercase tracking-[0.5em] z-20 flex items-center gap-2 md:gap-3">
+                <Network className="h-3 w-3 text-accent" />
+                ECOSYSTEM // NARRATIVE_ORCHESTRATION
+              </div>
 
-                <div className="absolute bottom-6 md:bottom-8 right-6 md:right-8 mono text-[6px] md:text-[8px] text-muted-foreground/30 uppercase tracking-[0.5em] z-20 flex items-center gap-2">
-                   <Activity className="h-2 w-2 md:h-3 md:w-3 text-accent animate-pulse" />
-                   PC_DATA_MATRIX // UNIQUE_VECTORS
-                </div>
+              <div className="h-full flex flex-col justify-center gap-3 md:gap-4 relative z-10 scale-[0.6] sm:scale-75 md:scale-90 lg:scale-100">
+                {[row1, row2, row3, row4].map((row, rIdx) => (
+                  <div key={rIdx} className={`flex gap-3 md:gap-4 justify-center ${rIdx === 1 ? 'translate-x-[-40px]' : rIdx === 2 ? 'translate-x-[40px]' : ''}`}>
+                    {row.map((p, i) => (
+                      <div key={i} className={`relative h-24 w-24 md:h-32 md:w-32 bg-white/5 border border-white/5 flex flex-col items-center justify-center gap-2 md:gap-3 group/item hover:bg-accent hover:text-accent-foreground transition-all duration-500 cursor-default ${!SUPPORTED_IDS.has(p.id) ? 'opacity-50' : ''}`}>
+                        {!SUPPORTED_IDS.has(p.id) && (
+                          <span className="absolute top-1.5 right-1.5 md:top-2 md:right-2 mono text-[7px] md:text-[8px] font-bold tracking-widest bg-accent text-accent-foreground px-1.5 py-0.5 uppercase rounded-sm z-30 shadow-lg">SOON</span>
+                        )}
+                        <p.icon className={`h-4 w-4 md:h-6 md:w-6 ${p.color} group-hover/item:text-accent-foreground transition-all`} />
+                        <span className="mono text-[5px] md:text-[7px] font-bold tracking-[0.1em] text-muted-foreground group-hover/item:text-accent-foreground">{p.name.toUpperCase()}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              <div className="absolute bottom-6 md:bottom-8 right-6 md:right-8 mono text-[6px] md:text-[8px] text-muted-foreground/30 uppercase tracking-[0.5em] z-20 flex items-center gap-2">
+                <Activity className="h-2 w-2 md:h-3 md:w-3 text-accent animate-pulse" />
+                PC_STUDIO // DYNAMIC_VECTORS
+              </div>
             </div>
           </div>
         </section>
 
         {/* ECOSYSTEM SHOWCASE */}
         <section id="ecosystem" className="border-y border-white/5 bg-card/20 py-20 md:py-32 overflow-hidden">
-           <div className="max-w-[1400px] mx-auto px-6 md:px-8 mb-12 md:mb-20">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 md:gap-12">
-                 <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif italic tracking-tighter text-foreground leading-[1.1]">
-                   Unified <br className="hidden md:block" /> Social Hub.
-                 </h2>
-                 <p className="text-xs md:text-lg text-muted-foreground leading-relaxed uppercase mono tracking-widest opacity-60">
-                   One core brief. Every major narrative vector supported in real-time.
-                 </p>
-              </div>
-           </div>
-           
-           <div className="relative">
-              <div className="flex gap-4 md:gap-6 px-4">
-                 <motion.div 
-                   animate={{ x: ["0%", "-50%"] }}
-                   transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-                   className="flex gap-4 md:gap-6"
-                 >
-                   {[...ALL_PLATFORMS, ...ALL_PLATFORMS].map((p, i) => (
-                     <div key={i} className={`relative w-[240px] md:w-[300px] h-[320px] md:h-[400px] bg-background border border-white/5 p-8 md:p-12 flex flex-col justify-between group hover:border-accent transition-all ${!SUPPORTED_IDS.has(p.id) ? 'opacity-40' : ''}`}>
-                        {!SUPPORTED_IDS.has(p.id) && (
-                           <span className="absolute top-4 right-4 mono text-[6px] font-bold tracking-widest border border-white/20 text-muted-foreground px-2 py-1 uppercase rounded-sm">SOON</span>
-                        )}
-                        <p.icon className={`h-8 w-8 md:h-12 md:w-12 ${p.color} mb-8 md:mb-12 group-hover:scale-110 transition-transform`} />
-                        <div className="space-y-3 md:space-y-4">
-                           <h3 className="text-2xl md:text-3xl font-serif italic text-foreground">{p.name}</h3>
-                           <p className="text-muted-foreground text-[8px] md:text-[9px] leading-relaxed uppercase mono tracking-widest">
-                              OPTIMIZED FOR {p.name.toUpperCase()} ALGORITHM
-                           </p>
-                           <div className="pt-4 md:pt-6 flex items-center gap-2 text-accent opacity-0 group-hover:opacity-100 transition-all">
-                              <span className="mono text-[8px] md:text-[9px] font-bold tracking-widest">{SUPPORTED_IDS.has(p.id) ? 'ENTER VECTOR' : 'COMING SOON'}</span>
-                              <ChevronRight className="h-3 w-3" />
-                           </div>
-                        </div>
-                     </div>
-                   ))}
-                 </motion.div>
-              </div>
-           </div>
+          <div className="max-w-[1400px] mx-auto px-6 md:px-8 mb-12 md:mb-20">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 md:gap-12">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif italic tracking-tighter text-foreground leading-[1.1]">
+                Unified <br className="hidden md:block" /> Studio Core.
+              </h2>
+              <p className="text-xs md:text-lg text-muted-foreground leading-relaxed uppercase mono tracking-widest opacity-60">
+                One source of truth. Fifteen social vectors. Seamless distribution.
+              </p>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="flex gap-4 md:gap-6 px-4">
+              <motion.div
+                animate={{ x: ["0%", "-50%"] }}
+                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+                className="flex gap-4 md:gap-6"
+              >
+                {[...ALL_PLATFORMS, ...ALL_PLATFORMS].map((p, i) => (
+                  <div key={i} className={`relative w-[240px] md:w-[300px] h-[320px] md:h-[400px] bg-background border border-white/5 p-8 md:p-12 flex flex-col justify-between group hover:border-accent transition-all ${!SUPPORTED_IDS.has(p.id) ? 'opacity-40' : ''}`}>
+                    {!SUPPORTED_IDS.has(p.id) && (
+                      <span className="absolute top-4 right-4 mono text-[10px] font-bold tracking-widest bg-accent text-accent-foreground px-3 py-1 uppercase rounded-sm shadow-xl z-20">SOON</span>
+                    )}
+                    <p.icon className={`h-8 w-8 md:h-12 md:w-12 ${p.color} mb-8 md:mb-12 group-hover:scale-110 transition-transform`} />
+                    <div className="space-y-3 md:space-y-4">
+                      <h3 className="text-2xl md:text-3xl font-serif italic text-foreground">{p.name}</h3>
+                      <p className="text-muted-foreground text-[8px] md:text-[9px] leading-relaxed uppercase mono tracking-widest">
+                        CALIBRATED FOR {p.name.toUpperCase()} KINETICS
+                      </p>
+                      <div className="pt-4 md:pt-6 flex items-center gap-2 text-accent opacity-0 group-hover:opacity-100 transition-all">
+                        <span className="mono text-[8px] md:text-[9px] font-bold tracking-widest">{SUPPORTED_IDS.has(p.id) ? `INITIATE ${p.name.toUpperCase()} SEQUENCE` : 'SYSTEM_OFFLINE'}</span>
+                        <ChevronRight className="h-3 w-3" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+          </div>
         </section>
 
         {/* FEATURE SPLIT SECTION */}
@@ -224,28 +285,28 @@ export default function Landing() {
           <div className="space-y-20 md:space-y-40">
             {FEATURES.map((f, i) => (
               <div key={i} className={`grid lg:grid-cols-2 gap-12 md:gap-20 items-center ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
-                  <div className={`space-y-6 md:space-y-10 ${i % 2 !== 0 ? 'lg:order-2' : ''} text-center lg:text-left`}>
-                    <div className="mono text-[8px] md:text-[10px] text-accent tracking-[0.4em] uppercase font-bold">// FEATURE 0{i + 1}</div>
-                    <h2 className="text-4xl sm:text-5xl lg:text-8xl font-serif italic tracking-tighter text-foreground leading-[1]">{f.title}</h2>
-                    <p className="text-base md:text-2xl text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">{f.desc}</p>
-                    <div className="flex flex-wrap justify-center lg:justify-start gap-3 md:gap-4 pt-4 md:pt-6">
-                      {f.tags.map((t, j) => (
-                        <span key={j} className="px-4 md:px-6 py-1.5 md:py-2 border border-white/10 text-[8px] md:text-[10px] font-bold tracking-widest text-foreground uppercase">{t}</span>
-                      ))}
-                    </div>
+                <div className={`space-y-6 md:space-y-10 ${i % 2 !== 0 ? 'lg:order-2' : ''} text-center lg:text-left`}>
+                  <div className="mono text-[8px] md:text-[10px] text-accent tracking-[0.4em] uppercase font-bold">// FEATURE 0{i + 1}</div>
+                  <h2 className="text-4xl sm:text-5xl lg:text-8xl font-serif italic tracking-tighter text-foreground leading-[1]">{f.title}</h2>
+                  <p className="text-base md:text-2xl text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">{f.desc}</p>
+                  <div className="flex flex-wrap justify-center lg:justify-start gap-3 md:gap-4 pt-4 md:pt-6">
+                    {f.tags.map((t, j) => (
+                      <span key={j} className="px-4 md:px-6 py-1.5 md:py-2 border border-white/10 text-[8px] md:text-[10px] font-bold tracking-widest text-foreground uppercase">{t}</span>
+                    ))}
                   </div>
-                  <div className="h-[300px] sm:h-[400px] md:h-[600px] bg-white/5 border border-white/5 p-px group overflow-hidden relative">
-                    <div className="h-full w-full bg-gradient-to-tr from-card to-background relative overflow-hidden">
-                       {/* FEATURE IMAGE */}
-                       <img 
-                          src={f.image} 
-                          alt={f.title} 
-                          className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-1000 grayscale hover:grayscale-0"
-                       />
-                       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-                       <div className="absolute bottom-6 md:bottom-8 right-6 md:right-8 mono text-[6px] md:text-[8px] text-muted-foreground/40 uppercase tracking-[0.5em]">PC_DATA_FLOW // V1.0</div>
-                    </div>
+                </div>
+                <div className="h-[300px] sm:h-[400px] md:h-[600px] bg-white/5 border border-white/5 p-px group overflow-hidden relative">
+                  <div className="h-full w-full bg-gradient-to-tr from-card to-background relative overflow-hidden">
+                    {/* FEATURE IMAGE */}
+                    <img
+                      src={f.image}
+                      alt={f.title}
+                      className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-1000 grayscale hover:grayscale-0"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+                    <div className="absolute bottom-6 md:bottom-8 right-6 md:right-8 mono text-[6px] md:text-[8px] text-muted-foreground/40 uppercase tracking-[0.5em]">STUDIO_LOGIC // SYNC_COMPLETE</div>
                   </div>
+                </div>
               </div>
             ))}
           </div>

@@ -68,12 +68,12 @@ export function Header() {
                 onClick={() => navigate("/generate")} 
                 className="hidden sm:flex rounded-full px-8 bg-white text-black hover:bg-white/90 h-11 md:h-14 text-[9px] md:text-[10px] font-bold tracking-[0.2em] uppercase transition-all active:scale-[0.98] shadow-lg"
               >
-                Get Started
+                Enter Studio
               </Button>
             )}
             {isGeneratePage && (
                <Button onClick={() => window.location.href = 'mailto:siddhunarzo@gmail.com'} className="hidden sm:flex rounded-full px-8 bg-white text-black hover:bg-white/90 h-11 md:h-14 text-[9px] md:text-[10px] font-bold tracking-[0.2em] uppercase transition-all active:scale-[0.98] shadow-lg">
-                  Get Support
+                  Contact Command
                </Button>
             )}
             <Button 
