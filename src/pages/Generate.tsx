@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { PostGenerator } from "@/components/PostGenerator";
 import { useNavigate } from "react-router";
+import { Footer } from "@/components/Footer";
 
 export default function Generate() {
   const navigate = useNavigate();
@@ -48,7 +49,10 @@ export default function Generate() {
              <Button onClick={() => navigate("/")} variant="ghost" className="rounded-full px-8 border border-white/10 text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-white/5 h-12 md:h-14 mr-4">
                 Exit
              </Button>
-             <Button className="rounded-full px-8 bg-white text-black hover:bg-white/90 h-12 md:h-14 text-[10px] font-bold tracking-[0.2em] uppercase transition-all shadow-lg">
+             <Button 
+                onClick={() => window.location.href = 'mailto:siddhunarzo@gmail.com'}
+                className="rounded-full px-8 bg-white text-black hover:bg-white/90 h-12 md:h-14 text-[10px] font-bold tracking-[0.2em] uppercase transition-all shadow-lg"
+             >
                 Get Support
              </Button>
           </div>
@@ -112,25 +116,7 @@ export default function Generate() {
             <PostGenerator />
           </motion.section>
 
-          {/* FOOTER INFO */}
-          <footer className="pt-20 border-t border-white/5 grid md:grid-cols-3 gap-12">
-             <div className="space-y-4">
-                <h4 className="mono text-[10px] text-foreground font-bold tracking-widest uppercase">System Status</h4>
-                <div className="flex items-center gap-4">
-                   <div className="h-2 w-2 bg-accent rounded-full animate-pulse" />
-                   <span className="mono text-[8px] text-muted-foreground uppercase tracking-widest">Core Engine Operational</span>
-                </div>
-             </div>
-             <div className="space-y-4">
-                <h4 className="mono text-[10px] text-foreground font-bold tracking-widest uppercase">Encryption</h4>
-                <div className="flex items-center gap-4">
-                   <span className="mono text-[8px] text-muted-foreground uppercase tracking-widest">End-to-End Narrative Security Active</span>
-                </div>
-             </div>
-             <div className="space-y-4 text-right">
-                <p className="mono text-[8px] text-muted-foreground uppercase tracking-widest">© 2026 POSTCRAFT // STUDIO_V1</p>
-             </div>
-          </footer>
+          <Footer />
         </div>
       </main>
     </div>

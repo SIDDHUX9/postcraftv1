@@ -197,13 +197,11 @@ function buildUserPrompt(platform: string, options: PostGenerationOptions): stri
     case 'instagram':
       if (options.instaContentType) prompt += `**Content Type:** ${options.instaContentType}\n`;
       if (options.instaAudience) prompt += `**Target Audience:** ${options.instaAudience}\n`;
-      if (options.instaSongSuggestion) prompt += `**Include Song Suggestions:** Yes\n`;
       prompt += `**Hashtag Count:** ${options.instaHashtagCount || 20}\n`;
       break;
     case 'facebook':
       if (options.fbPostType) prompt += `**Page Type:** ${options.fbPostType}\n`;
       if (options.fbFormat) prompt += `**Format:** ${options.fbFormat}\n`;
-      if (options.fbSongSuggestion) prompt += `**Include Song Suggestions:** Yes\n`;
       prompt += `**Word Limit:** ~${wordLimit} words\n`;
       break;
     case 'medium':
@@ -220,11 +218,42 @@ function buildUserPrompt(platform: string, options: PostGenerationOptions): stri
 
 export async function generatePostWithInsights(options: PostGenerationOptions): Promise<PostWithInsights> {
   const content = await generatePostWithAI(options);
-  const insights = generateInsights(options);
+  
+  try {
+    const insightPrompt = `Analyze this ${options.platform} post and provide strategic insights:
+    POST CONTENT: "${content}"
+    
+    Provide exactly:
+    1. 3 Best Posting Times (with reasoning)
+    2. A specific Image/Visual recommendation
+    3. 2 Engagement Tips for this specific content
+    4. A hashtag strategy
+    5. Estimated reach percentage (e.g. "4.5x average")
+    
+    Format as JSON:
+    {
+      "bestPostingTimes": ["time1", "time2", "time3"],
+      "imageRecommendation": "...",
+      "engagementTips": ["...", "..."],
+      "hashtagStrategy": "...",
+      "estimatedReach": "..."
+    }`;
+
+    const response = await puter.ai.chat(insightPrompt, { model: 'gpt-4o', temperature: 0.3 });
+    const insightText = typeof response === 'string' ? response : response?.message?.content || '';
+    
+    const jsonMatch = insightText.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      const aiInsights = JSON.parse(jsonMatch[0]);
+      return { content, insights: aiInsights };
+    }
+  } catch (e) {
+    console.error('Insight Generation Error:', e);
+  }
 
   return {
     content,
-    insights
+    insights: generateInsights(options)
   };
 }
 

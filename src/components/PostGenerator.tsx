@@ -302,7 +302,6 @@ function InstagramFields({ formData, setField }: { formData: PostGenerationOptio
           </Select>
         </div>
       </div>
-      </div>
       <div className="space-y-4">
         <Label className={labelCls}>TARGET AUDIENCE</Label>
         <Input placeholder="e.g. Gen-Z, fitness enthusiasts, tech lovers…" value={formData.instaAudience || ""} onChange={(e) => setField("instaAudience", e.target.value)} className={inputCls} />
@@ -599,7 +598,7 @@ export function PostGenerator() {
           </div>
         ) : (
           <Tabs defaultValue="0" className="w-full h-full flex flex-col">
-            <TabsList className="grid w-full grid-cols-3 h-16 bg-card border border-border/10 p-px rounded-none">
+            <TabsList className="grid w-full grid-cols-3 h-14 sm:h-16 bg-card border border-border/10 p-px rounded-none">
               {generatedPosts.map((_, idx) => (
                 <TabsTrigger key={idx} value={idx.toString()} className="rounded-none h-full data-[state=active]:bg-accent data-[state=active]:text-accent-foreground mono text-[10px] font-bold">
                   VARIANT 0{idx + 1}
@@ -619,9 +618,9 @@ export function PostGenerator() {
                       {copiedIndex === idx ? "SYNCED" : "COPY ASSET"}
                     </Button>
                   </div>
-                  <div className="p-10">
-                    <div className="bg-card/30 border border-border/5 p-10 relative">
-                      <pre className="whitespace-pre-wrap text-lg text-foreground font-sans leading-relaxed">{post.content}</pre>
+                  <div className="p-4 sm:p-10">
+                    <div className="bg-card/30 border border-border/5 p-6 sm:p-10 relative">
+                      <pre className="whitespace-pre-wrap text-base sm:text-lg text-foreground font-sans leading-relaxed">{post.content}</pre>
                     </div>
                   </div>
                 </div>
@@ -646,12 +645,12 @@ export function PostGenerator() {
                       <p className="text-sm text-muted-foreground">{post.insights.imageRecommendation}</p>
                     </div>
                   </div>
-                  <div className="bg-accent p-10 flex items-center justify-between">
+                  <div className="bg-accent p-6 sm:p-10 flex items-center justify-between">
                     <div>
-                      <p className="mono text-[10px] text-accent-foreground/60 mb-2 uppercase">Reach Probability</p>
-                      <p className="text-4xl font-serif italic text-accent-foreground">{post.insights.estimatedReach}</p>
+                      <p className="mono text-[8px] sm:text-[10px] text-accent-foreground/60 mb-2 uppercase">Reach Probability</p>
+                      <p className="text-3xl sm:text-4xl font-serif italic text-accent-foreground">{post.insights.estimatedReach}</p>
                     </div>
-                    <ChevronRight className="h-10 w-10 text-accent-foreground opacity-40" />
+                    <ChevronRight className="h-8 w-8 sm:h-10 sm:w-10 text-accent-foreground opacity-40" />
                   </div>
                 </div>
               </TabsContent>

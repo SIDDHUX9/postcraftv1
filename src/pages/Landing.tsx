@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ChevronRight,
@@ -33,7 +34,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
+import { Footer } from "@/components/Footer";
 
 const SUPPORTED_IDS = new Set(["linkedin", "twitter", "instagram", "facebook", "telegram", "threads", "reddit", "medium"]);
 
@@ -107,7 +109,10 @@ export default function Landing() {
 
           {/* NAV LINKS (CENTER) */}
           <div className="hidden lg:flex items-center gap-10">
-            {['About', 'Ecosystem', 'Platform'].map((item) => (
+            <Link to="/about" className="text-[10px] font-bold tracking-[0.2em] text-white/70 hover:text-white transition-all uppercase flex items-center gap-1.5">
+              About <ChevronDown className="h-3 w-3 opacity-40" />
+            </Link>
+            {['Ecosystem', 'Platform'].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`} 
@@ -209,7 +214,10 @@ export default function Landing() {
                 <Button onClick={() => navigate("/generate")} size="lg" className="rounded-none px-8 md:px-12 h-14 md:h-16 bg-accent text-accent-foreground hover:bg-accent/90 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase">
                   Start Building <ArrowRight className="ml-3 md:ml-4 h-4 w-4" />
                 </Button>
-                <Button size="lg" variant="ghost" className="rounded-none px-8 md:px-12 h-14 md:h-16 border border-white/10 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-white/5">
+                <Button 
+                  onClick={() => navigate("/docs")}
+                  size="lg" variant="ghost" className="rounded-none px-8 md:px-12 h-14 md:h-16 border border-white/10 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-white/5"
+                >
                   View Specs
                 </Button>
               </motion.div>
@@ -290,21 +298,21 @@ export default function Landing() {
         </section>
 
         {/* FEATURE SPLIT SECTION */}
-        <section id="platform" className="max-w-[1400px] mx-auto px-8 py-40">
-          <div className="space-y-40">
+        <section id="platform" className="max-w-[1400px] mx-auto px-8 py-20 md:py-40">
+          <div className="space-y-20 md:space-y-40">
             {FEATURES.map((f, i) => (
-              <div key={i} className={`grid lg:grid-cols-2 gap-20 items-center ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
-                 <div className={`space-y-10 ${i % 2 !== 0 ? 'lg:order-2' : ''}`}>
-                    <div className="mono text-[10px] text-accent tracking-[0.4em] uppercase font-bold">// FEATURE 0{i + 1}</div>
-                    <h2 className="text-5xl lg:text-8xl font-serif italic tracking-tighter text-foreground leading-[1]">{f.title}</h2>
-                    <p className="text-2xl text-muted-foreground leading-relaxed max-w-xl">{f.desc}</p>
-                    <div className="flex gap-4 pt-6">
+              <div key={i} className={`grid lg:grid-cols-2 gap-12 md:gap-20 items-center ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
+                  <div className={`space-y-6 md:space-y-10 ${i % 2 !== 0 ? 'lg:order-2' : ''} text-center lg:text-left`}>
+                    <div className="mono text-[8px] md:text-[10px] text-accent tracking-[0.4em] uppercase font-bold">// FEATURE 0{i + 1}</div>
+                    <h2 className="text-4xl sm:text-5xl lg:text-8xl font-serif italic tracking-tighter text-foreground leading-[1]">{f.title}</h2>
+                    <p className="text-base md:text-2xl text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0">{f.desc}</p>
+                    <div className="flex flex-wrap justify-center lg:justify-start gap-3 md:gap-4 pt-4 md:pt-6">
                       {f.tags.map((t, j) => (
-                        <span key={j} className="px-6 py-2 border border-white/10 text-[10px] font-bold tracking-widest text-foreground uppercase">{t}</span>
+                        <span key={j} className="px-4 md:px-6 py-1.5 md:py-2 border border-white/10 text-[8px] md:text-[10px] font-bold tracking-widest text-foreground uppercase">{t}</span>
                       ))}
                     </div>
-                 </div>
-                 <div className="h-[600px] bg-white/5 border border-white/5 p-px group overflow-hidden relative">
+                  </div>
+                  <div className="h-[300px] sm:h-[400px] md:h-[600px] bg-white/5 border border-white/5 p-px group overflow-hidden relative">
                     <div className="h-full w-full bg-gradient-to-tr from-card to-background relative overflow-hidden">
                        {/* FEATURE IMAGE */}
                        <img 
@@ -313,105 +321,16 @@ export default function Landing() {
                           className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-105 transition-all duration-1000 grayscale hover:grayscale-0"
                        />
                        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-                       <div className="absolute bottom-8 right-8 mono text-[8px] text-muted-foreground/40 uppercase tracking-[0.5em]">PC_DATA_FLOW // V1.0</div>
+                       <div className="absolute bottom-6 md:bottom-8 right-6 md:right-8 mono text-[6px] md:text-[8px] text-muted-foreground/40 uppercase tracking-[0.5em]">PC_DATA_FLOW // V1.0</div>
                     </div>
-                 </div>
+                  </div>
               </div>
             ))}
           </div>
         </section>
       </main>
 
-      {/* APTOS-STYLE FOOTER */}
-      <footer className="bg-black text-white pt-32 pb-12 overflow-hidden border-t border-white/5">
-        <div className="max-w-[1400px] mx-auto px-8">
-          <div className="grid lg:grid-cols-12 gap-20 mb-32">
-            {/* LEFT SIDE: LOGO & NEWSLETTER */}
-            <div className="lg:col-span-5 space-y-16">
-              <div className="space-y-4">
-                <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">SYSTEM OPERATOR</p>
-                <div className="flex items-center gap-4">
-                  <div className="h-10 w-10 bg-white flex items-center justify-center rounded-full">
-                    <img src="/assets/postw.png" alt="Logo" className="h-6 w-6 invert" />
-                  </div>
-                  <span className="text-2xl font-bold tracking-tighter">PostCraft V1</span>
-                </div>
-              </div>
-
-              <div className="space-y-10">
-                <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">NARRATIVE UPDATES</p>
-                <h3 className="text-4xl font-serif italic leading-tight text-white max-w-sm">
-                   Subscribe to our protocol log to receive the latest engine updates.
-                </h3>
-                <div className="relative max-w-sm group">
-                   <input 
-                      type="email" 
-                      placeholder="Protocol Email" 
-                      className="w-full bg-transparent border-b border-white/20 py-4 text-sm focus:border-white transition-colors outline-none pr-12 font-serif italic"
-                   />
-                   <button className="absolute right-0 top-1/2 -translate-y-1/2 h-10 w-10 border border-white/20 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all">
-                      <ArrowRight className="h-4 w-4" />
-                   </button>
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT SIDE: LINKS */}
-            <div className="lg:col-span-7 grid sm:grid-cols-3 gap-12">
-               <div className="space-y-10">
-                  <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">ENGINEERING</p>
-                  <ul className="space-y-6 text-sm text-white/60">
-                     <li className="flex items-center gap-2 hover:text-white cursor-pointer group">API Specs <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all" /></li>
-                     <li className="flex items-center gap-2 hover:text-white cursor-pointer group">Open Source <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all" /></li>
-                     <li className="hover:text-white cursor-pointer transition-all">Beta Program</li>
-                     <li className="hover:text-white cursor-pointer transition-all">Engine Docs</li>
-                     <li className="flex items-center gap-2 hover:text-white cursor-pointer group">Feedback System <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all" /></li>
-                  </ul>
-               </div>
-               <div className="space-y-10">
-                  <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">SUPPORTED NETWORKS</p>
-                  <ul className="space-y-6 text-sm text-white/60">
-                     <li className="hover:text-white cursor-pointer transition-all">LinkedIn Matrix</li>
-                     <li className="hover:text-white cursor-pointer transition-all">X / Twitter Flow</li>
-                     <li className="flex items-center gap-2 hover:text-white cursor-pointer group">Creator Hub <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all" /></li>
-                     <li className="hover:text-white cursor-pointer transition-all">Narrative Studio</li>
-                     <li className="flex items-center gap-2 hover:text-white cursor-pointer group">Core Systems <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all" /></li>
-                     <li className="flex items-center gap-2 hover:text-white cursor-pointer group">System Health <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-all" /></li>
-                  </ul>
-               </div>
-               <div className="space-y-10">
-                  <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase">PLATFORM & LEGAL</p>
-                  <ul className="space-y-6 text-sm text-white/60">
-                     <li className="hover:text-white cursor-pointer transition-all">About PostCraft</li>
-                     <li className="hover:text-white cursor-pointer transition-all">Features Matrix</li>
-                     <li className="hover:text-white cursor-pointer transition-all">Security Protocol</li>
-                     <li className="hover:text-white cursor-pointer transition-all">Use Cases</li>
-                     <li className="hover:text-white cursor-pointer transition-all">Engineering Blog</li>
-                     <li className="hover:text-white cursor-pointer transition-all">Media Kit</li>
-                     <li className="hover:text-white cursor-pointer transition-all">Careers</li>
-                  </ul>
-               </div>
-            </div>
-          </div>
-
-          {/* BOTTOM BAR */}
-          <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
-             <div className="flex flex-wrap items-center gap-8 text-[10px] font-bold tracking-widest uppercase text-muted-foreground">
-                <span>© 2026 POSTCRAFT STUDIO // ALL RIGHTS RESERVED</span>
-                <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-                <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-             </div>
-             
-             <div className="flex items-center gap-4">
-                {[Hash, Send, Linkedin, Youtube, MessagesSquare, Github, Twitter].map((Icon, i) => (
-                   <div key={i} className="h-10 w-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all cursor-pointer">
-                      <Icon className="h-4 w-4" />
-                   </div>
-                ))}
-             </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
