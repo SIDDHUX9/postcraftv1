@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronRight,
@@ -36,6 +35,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 
 const SUPPORTED_IDS = new Set(["linkedin", "twitter", "instagram", "facebook", "telegram", "threads", "reddit", "medium"]);
 
@@ -80,7 +80,6 @@ const FEATURES = [
 
 export default function Landing() {
   const navigate = useNavigate();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Split platforms into 4 unique groups for the hero matrix
   const row1 = ALL_PLATFORMS.slice(0, 4);
@@ -96,84 +95,7 @@ export default function Landing() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-accent/5 blur-[120px] rounded-full" />
       </div>
 
-      {/* APTOS-STYLE FLOATING PILL HEADER */}
-      <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6">
-        <nav className="bg-[#0F0E0B] border border-white/5 h-16 md:h-18 px-3 py-2 rounded-full flex items-center justify-between gap-12 w-full max-w-[1200px] shadow-2xl backdrop-blur-md">
-          {/* LOGO */}
-          <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex items-center gap-3 pl-6 hover:opacity-80 transition-opacity">
-            <div className="h-8 w-8 bg-foreground flex items-center justify-center rounded-full">
-              <img src="/assets/postw.png" alt="Logo" className="h-5 w-5 invert" />
-            </div>
-            <span className="text-xl font-bold tracking-tighter text-foreground">PostCraft</span>
-          </button>
-
-          {/* NAV LINKS (CENTER) */}
-          <div className="hidden lg:flex items-center gap-10">
-            <Link to="/about" className="text-[10px] font-bold tracking-[0.2em] text-white/70 hover:text-white transition-all uppercase flex items-center gap-1.5">
-              About <ChevronDown className="h-3 w-3 opacity-40" />
-            </Link>
-            {['Ecosystem', 'Platform'].map((item) => (
-              <a 
-                key={item} 
-                href={`#${item.toLowerCase()}`} 
-                className="text-[10px] font-bold tracking-[0.2em] text-white/70 hover:text-white transition-all uppercase flex items-center gap-1.5"
-              >
-                {item}
-                <ChevronDown className="h-3 w-3 opacity-40" />
-              </a>
-            ))}
-          </div>
-
-          {/* CTA & MOBILE TOGGLE (RIGHT) */}
-          <div className="flex items-center gap-2 pr-1">
-            <Button 
-              onClick={() => navigate("/generate")} 
-              className="hidden sm:flex rounded-full px-8 bg-white text-black hover:bg-white/90 h-11 md:h-14 text-[9px] md:text-[10px] font-bold tracking-[0.2em] uppercase transition-all active:scale-[0.98] shadow-lg"
-            >
-              Get Started
-            </Button>
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              className="lg:hidden text-white hover:bg-white/5 rounded-full"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
-          </div>
-        </nav>
-      </div>
-
-      {/* MOBILE MENU OVERLAY */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl lg:hidden pt-32 px-6"
-          >
-            <div className="flex flex-col gap-8 pt-10">
-              {['About', 'Ecosystem', 'Platform'].map((item) => (
-                <a 
-                  key={item} 
-                  href={`#${item.toLowerCase()}`} 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-2xl font-serif italic text-foreground border-b border-white/5 pb-4"
-                >
-                  {item}
-                </a>
-              ))}
-              <Button 
-                onClick={() => navigate("/generate")} 
-                className="w-full rounded-none h-16 bg-accent text-accent-foreground text-[10px] font-bold tracking-[0.3em] uppercase"
-              >
-                Launch Protocol <ArrowRight className="ml-4 h-4 w-4" />
-              </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Header />
 
       <main className="relative pt-32 md:pt-40 pb-20 md:pb-32">
         {/* HERO SECTION */}

@@ -25,9 +25,7 @@ export function Footer() {
             <div className="space-y-4">
               <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase opacity-50">ENGINEERING_LOG</p>
               <Link to="/" className="flex items-center gap-4 group">
-                <div className="h-10 w-10 bg-white flex items-center justify-center rounded-full group-hover:rotate-12 transition-transform">
-                  <img src="/assets/postw.png" alt="Logo" className="h-6 w-6 invert" />
-                </div>
+                <img src="/assets/postw.png" alt="Logo" className="h-8 w-8 object-contain" />
                 <span className="text-xl md:text-2xl font-bold tracking-tighter">PostCraft V1</span>
               </Link>
             </div>

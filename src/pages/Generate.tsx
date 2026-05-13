@@ -12,8 +12,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PostGenerator } from "@/components/PostGenerator";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 
 export default function Generate() {
   const navigate = useNavigate();
@@ -26,38 +27,7 @@ export default function Generate() {
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-accent/5 blur-[150px] rounded-full translate-x-1/3 -translate-y-1/3" />
       </div>
 
-      {/* APTOS-STYLE FLOATING PILL HEADER */}
-      <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6">
-        <nav className="bg-[#0F0E0B] border border-white/5 h-16 md:h-18 px-3 py-2 rounded-full flex items-center justify-between gap-12 w-full max-w-[1200px] shadow-2xl backdrop-blur-md">
-          <div className="flex items-center gap-12 pl-6">
-            <button onClick={() => navigate("/")} className="flex items-center gap-3 group">
-              <div className="h-8 w-8 bg-foreground flex items-center justify-center rounded-full group-hover:bg-accent transition-colors">
-                <ArrowLeft className="h-4 w-4 invert group-hover:invert-0" />
-              </div>
-              <span className="text-xl font-bold tracking-tighter text-foreground uppercase">Studio</span>
-            </button>
-            <div className="hidden lg:flex items-center gap-6 text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase">
-              <span className="text-accent flex items-center gap-2">
-                <div className="h-1 w-1 bg-accent rounded-full animate-pulse" />
-                Live
-              </span>
-              <span className="opacity-30">/</span>
-              <span>Narrative_Flow</span>
-            </div>
-          </div>
-          <div className="pr-1">
-             <Button onClick={() => navigate("/")} variant="ghost" className="rounded-full px-8 border border-white/10 text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-white/5 h-12 md:h-14 mr-4">
-                Exit
-             </Button>
-             <Button 
-                onClick={() => window.location.href = 'mailto:siddhunarzo@gmail.com'}
-                className="rounded-full px-8 bg-white text-black hover:bg-white/90 h-12 md:h-14 text-[10px] font-bold tracking-[0.2em] uppercase transition-all shadow-lg"
-             >
-                Get Support
-             </Button>
-          </div>
-        </nav>
-      </div>
+      <Header />
 
       <main className="relative pt-32 pb-20 px-6 md:px-10">
         <div className="max-w-[1440px] mx-auto space-y-20">
