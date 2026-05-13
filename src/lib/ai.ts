@@ -47,9 +47,14 @@ export async function generatePostWithAI(options: PostGenerationOptions): Promis
 
     // Only apply Unicode formatting for LinkedIn
     return platform === 'linkedin' ? processFormatting(generatedText) : generatedText;
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error generating post with AI:', error);
-    throw new Error('Failed to generate post with Puter.js. Please try again.');
+    const msg = error?.message?.toLowerCase() || "";
+    const code = error?.code?.toLowerCase() || "";
+    if (msg.includes('balance') || msg.includes('fund') || msg.includes('usage') || code.includes('fund') || code.includes('usage')) {
+      throw new Error('Low Puter balance. Please switch accounts or upgrade your Puter.js plan.');
+    }
+    throw new Error('Failed to generate post with Puter.js. If the error persists, try switching accounts.');
   }
 }
 

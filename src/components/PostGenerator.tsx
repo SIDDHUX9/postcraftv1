@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Hash,
@@ -14,11 +14,20 @@ import {
   ChevronRight,
   Send,
   Copy,
+  PenTool,
   Instagram,
   Facebook,
   FileText,
   Youtube,
   Github,
+  Bold,
+  Italic,
+  Strikethrough,
+  Save,
+  X,
+  Check,
+  LogOut,
+  User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +42,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { type PostGenerationOptions, type PlatformType } from "@/lib/unicode";
+import { type PostGenerationOptions, type PlatformType, processFormatting, toBold, toItalic, toStrikethrough } from "@/lib/unicode";
 import { type PostWithInsights, generateMultipleVariantsWithInsights } from "@/lib/ai";
 
 type PlatformMeta = { id: PlatformType; name: string; icon: any; color: string; bgColor?: string };
@@ -492,11 +501,50 @@ export function PostGenerator() {
   const [formData, setFormData] = useState<PostGenerationOptions>(getDefaultFormData("linkedin"));
   const [generatedPosts, setGeneratedPosts] = useState<PostWithInsights[]>([]);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+  const [editContent, setEditContent] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [progressLabel, setProgressLabel] = useState("INITIALIZING...");
   const progressRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const editTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  const handleSignOut = async () => {
+    const puter = (window as any).puter;
+    if (puter?.auth?.signOut) {
+      await puter.auth.signOut();
+      window.location.reload(); 
+    }
+  };
+
+  // Monitor and suppress Puter's balance popups proactively
+  useEffect(() => {
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node: any) => {
+          if (node.nodeType === 1) {
+            // Puter modals often have specific text or structure
+            const textContent = node.textContent?.toLowerCase() || "";
+            const isBalancePopup = textContent.includes('low balance') || textContent.includes('funding') || textContent.includes('usage');
+            const isPuterUI = node.id?.includes('puter') || node.className?.includes?.('puter') || node.getAttribute?.('style')?.includes('z-index: 2147483647');
+            
+            if (isPuterUI && isBalancePopup) {
+              node.style.display = 'none';
+              node.style.opacity = '0';
+              node.style.pointerEvents = 'none';
+              // If we see a balance popup, we can manually set the error state to trigger our overlay
+              if (!error) setError('Low Puter balance. Please switch accounts.');
+            }
+          }
+        });
+      });
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [error]);
 
   const handlePlatformChange = (id: PlatformType) => {
     setPlatform(id);
@@ -539,7 +587,12 @@ export function PostGenerator() {
       if (progressRef.current) clearInterval(progressRef.current);
       setProgress(100);
       setProgressLabel("COMPLETE.");
-      setTimeout(() => setGeneratedPosts(variants), 400);
+      setTimeout(() => {
+        setGeneratedPosts(variants);
+        if (window.innerWidth < 1024) {
+          resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 400);
     } catch (err: any) {
       if (progressRef.current) clearInterval(progressRef.current);
       setError(err.message || "Failed to generate posts.");
@@ -556,6 +609,63 @@ export function PostGenerator() {
     navigator.clipboard.writeText(content);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
+  };
+
+  // Start editing a generated post
+  const startEditing = (idx: number, content: string) => {
+    setEditingIndex(idx);
+    setEditContent(content);
+    if (window.innerWidth < 1024) {
+      setTimeout(() => {
+        editTextareaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+  };
+
+  // Apply formatting to the edit textarea content (selection based)
+  const applyFormatting = (type: 'bold' | 'italic' | 'strike') => {
+    if (!editTextareaRef.current) return;
+    
+    const textarea = editTextareaRef.current;
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    
+    // If nothing is selected, we can't wrap
+    if (start === end) return;
+
+    const selection = editContent.substring(start, end);
+    let formatted = selection;
+    
+    switch (type) {
+      case 'bold':
+        formatted = `**${selection}**`;
+        break;
+      case 'italic':
+        formatted = `*${selection}*`;
+        break;
+      case 'strike':
+        formatted = `~~${selection}~~`;
+        break;
+    }
+
+    const newContent = editContent.substring(0, start) + formatted + editContent.substring(end);
+    setEditContent(newContent);
+    
+    // Reset focus and selection range to the new formatted text
+    setTimeout(() => {
+      textarea.focus();
+      textarea.setSelectionRange(start, start + formatted.length);
+    }, 10);
+  };
+
+  // Save edited content back into generated posts
+  const saveEdit = () => {
+    if (editingIndex === null) return;
+    const formatted = processFormatting(editContent);
+    setGeneratedPosts(prev =>
+      prev.map((p, i) => (i === editingIndex ? { ...p, content: formatted } : p))
+    );
+    setEditingIndex(null);
   };
 
   const currentPlatformInfo = PLATFORMS.find(p => p.id === platform)!;
@@ -586,9 +696,20 @@ export function PostGenerator() {
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="lg:col-span-5 bg-card text-card-foreground p-6 sm:p-10 lg:p-14">
         <div className="space-y-10">
           <div className="space-y-6">
-            <div className="mono text-[10px] text-accent flex items-center gap-3 font-bold tracking-[0.3em]">
-              <Terminal className="h-4 w-4" />
-              CONSTRUCTOR // SYS-01
+            <div className="flex items-center justify-between">
+              <div className="mono text-[10px] text-accent flex items-center gap-3 font-bold tracking-[0.3em]">
+                <Terminal className="h-4 w-4" />
+                CONSTRUCTOR // SYS-01
+              </div>
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={handleSignOut}
+                className="mono text-[8px] text-muted-foreground hover:text-accent flex items-center gap-2 h-6 px-2 border border-border/5 rounded-none"
+              >
+                <LogOut className="h-3 w-3" />
+                SWITCH ACCOUNT
+              </Button>
             </div>
             <h2 className="text-4xl sm:text-5xl font-serif italic tracking-tight text-foreground leading-none">Brief <br /> Constructor.</h2>
             <p className="mono text-[10px] text-muted-foreground leading-relaxed uppercase tracking-widest">
@@ -698,8 +819,23 @@ export function PostGenerator() {
 
               {/* Error display */}
               {error && (
-                <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 mono text-[10px]">
-                  {error}
+                <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 mono text-[10px] space-y-4">
+                  <p>{error}</p>
+                  {(error.toLowerCase().includes('balance') || error.toLowerCase().includes('fund') || error.toLowerCase().includes('switch')) && (
+                    <div className="pt-4 border-t border-red-500/20 space-y-3">
+                      <p className="text-[9px] text-red-300/80 leading-relaxed uppercase">
+                        CREDIT EXHAUSTED: You can log out and sign in with a different Gmail account to get fresh credits for generation.
+                      </p>
+                      <Button 
+                        variant="destructive" 
+                        size="sm" 
+                        onClick={handleSignOut}
+                        className="w-full rounded-none mono text-[9px] h-8 bg-red-500/20 hover:bg-red-500/40 border border-red-500/50"
+                      >
+                        <LogOut className="h-3 w-3 mr-2" /> SWITCH ACCOUNT NOW
+                      </Button>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -758,7 +894,12 @@ export function PostGenerator() {
       </motion.div>
 
       {/* ─── RIGHT: OUTPUT PANEL ─── */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="lg:col-span-7 bg-background p-6 sm:p-10 lg:p-14 border-l border-border/10">
+      <motion.div 
+        ref={resultsRef}
+        initial={{ opacity: 0 }} 
+        animate={{ opacity: 1 }} 
+        className="lg:col-span-7 bg-background p-6 sm:p-10 lg:p-14 border-l border-border/10"
+      >
         {generatedPosts.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center">
             <div className="h-24 w-24 border border-accent/20 text-accent flex items-center justify-center mb-10 animate-pulse">
@@ -785,13 +926,106 @@ export function PostGenerator() {
                       <Sparkles className="h-5 w-5 text-accent" />
                       <h3 className="mono text-[10px] font-bold text-foreground tracking-widest">OUTPUT ASSET // {platform.toUpperCase()}</h3>
                     </div>
-                    <Button onClick={() => handleCopy(post.content, idx)} variant="ghost" className="h-10 px-6 rounded-none border border-border/10 mono text-[10px] hover:bg-foreground hover:text-background">
-                      {copiedIndex === idx ? "SYNCED" : "COPY ASSET"}
-                    </Button>
+                    <div className="flex items-center gap-2">
+                      <Button 
+                        onClick={() => startEditing(idx, post.content)} 
+                        variant="ghost" 
+                        className="h-10 px-4 rounded-none border border-border/10 mono text-[10px] flex items-center gap-2 hover:bg-accent/20 text-accent"
+                      >
+                        <PenTool className="h-4 w-4" />
+                        EDIT
+                      </Button>
+                      <Button 
+                        onClick={() => handleCopy(post.content, idx)} 
+                        className={`h-10 px-8 rounded-none mono text-[10px] font-bold tracking-widest transition-all duration-500 ${
+                          copiedIndex === idx 
+                          ? "bg-green-500 text-white hover:bg-green-600" 
+                          : "bg-foreground text-background hover:bg-accent hover:text-accent-foreground shadow-[0_0_15px_rgba(0,0,0,0.1)]"
+                        }`}
+                      >
+                        {copiedIndex === idx ? (
+                          <span className="flex items-center gap-2 animate-in fade-in zoom-in duration-300">
+                            <Check className="h-4 w-4" /> SYNCED
+                          </span>
+                        ) : (
+                          <span className="flex items-center gap-2">
+                            <Copy className="h-4 w-4" /> COPY ASSET
+                          </span>
+                        )}
+                      </Button>
+                    </div>
                   </div>
                   <div className="p-4 sm:p-10">
                     <div className="bg-card/30 border border-border/5 p-6 sm:p-10 relative">
                       <pre className="whitespace-pre-wrap text-base sm:text-lg text-foreground font-sans leading-relaxed">{post.content}</pre>
+                      {editingIndex === idx && (
+                        <motion.div 
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="mt-8 border border-border/20 bg-background/50 backdrop-blur-xl p-6 sm:p-8 space-y-6 relative overflow-hidden"
+                        >
+                          <div className="absolute top-0 left-0 w-1 h-full bg-accent" />
+                          <div className="flex items-center justify-between">
+                            <Label className="mono text-[10px] font-bold text-accent tracking-[0.2em] uppercase">Manual Override // Editor</Label>
+                            <Button variant="ghost" size="sm" onClick={() => setEditingIndex(null)} className="h-8 w-8 p-0 rounded-none border border-border/10 hover:bg-red-500/20 hover:text-red-400">
+                              <X className="h-4 w-4" />
+                            </Button>
+                          </div>
+                          
+                          <div className="space-y-4">
+                            <div className="flex flex-wrap gap-2 p-2 bg-card border border-border/10">
+                              <Button 
+                                variant="ghost" 
+                                size="sm" 
+                                onClick={() => applyFormatting('bold')}
+                                className="h-9 px-3 rounded-none border border-border/5 hover:bg-accent/10 hover:text-accent mono text-[9px]"
+                              >
+                                <Bold className="h-4 w-4 mr-2" /> BOLD
+                              </Button>
+                              <Button 
+                                variant="ghost" 
+                                size="sm" 
+                                onClick={() => applyFormatting('italic')}
+                                className="h-9 px-3 rounded-none border border-border/5 hover:bg-accent/10 hover:text-accent mono text-[9px]"
+                              >
+                                <Italic className="h-4 w-4 mr-2" /> ITALIC
+                              </Button>
+                              <Button 
+                                variant="ghost" 
+                                size="sm" 
+                                onClick={() => applyFormatting('strike')}
+                                className="h-9 px-3 rounded-none border border-border/5 hover:bg-accent/10 hover:text-accent mono text-[9px]"
+                              >
+                                <Strikethrough className="h-4 w-4 mr-2" /> STRIKE
+                              </Button>
+                            </div>
+                            
+                            <Textarea
+                              ref={editTextareaRef}
+                              value={editContent}
+                              onChange={e => setEditContent(e.target.value)}
+                              className="min-h-[200px] bg-background border-border/10 rounded-none resize-none text-base font-sans leading-relaxed focus:border-accent/40 selection:bg-accent/30"
+                              placeholder="Apply markdown-like syntax (**bold**, *italic*, ~~strike~~) or use the buttons above..."
+                            />
+                          </div>
+
+                          <div className="flex justify-end gap-4 pt-4 border-t border-border/10">
+                            <Button 
+                              variant="ghost" 
+                              onClick={() => setEditingIndex(null)}
+                              className="mono text-[10px] tracking-widest rounded-none border border-border/10 hover:bg-muted"
+                            >
+                              CANCEL
+                            </Button>
+                            <Button 
+                              onClick={saveEdit}
+                              className="mono text-[10px] tracking-widest rounded-none bg-accent text-accent-foreground hover:opacity-90 px-8"
+                            >
+                              <Save className="h-4 w-4 mr-2" /> COMMIT EDITS
+                            </Button>
+                          </div>
+                        </motion.div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -811,9 +1045,31 @@ export function PostGenerator() {
                         ))}
                       </div>
                     </div>
-                    <div className="bg-card p-8 border-l border-border/10">
-                      <h4 className="mono text-[10px] text-muted-foreground mb-6 uppercase">Visual Vector</h4>
-                      <p className="text-sm text-muted-foreground">{post.insights.imageRecommendation}</p>
+                    <div className="bg-card p-8 border border-border/10 group relative overflow-hidden transition-all duration-500 hover:bg-accent/[0.03]">
+                      {/* Glow Trail Effect */}
+                      <motion.div 
+                        className="absolute inset-0 opacity-10 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none"
+                        initial={false}
+                      >
+                        <motion.div 
+                          className="absolute inset-[-100%] bg-[conic-gradient(from_0deg,transparent_0%,var(--color-accent)_20%,transparent_40%)] opacity-20"
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+                        />
+                      </motion.div>
+
+                      <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <Sparkles className="h-12 w-12 text-accent" />
+                      </div>
+                      <div className="flex items-center gap-3 mb-6 relative z-10">
+                        <div className="h-6 w-6 rounded-none bg-accent/10 flex items-center justify-center text-accent">
+                          <Zap className="h-3 w-3" />
+                        </div>
+                        <h4 className="mono text-[10px] text-muted-foreground uppercase tracking-[0.2em]">Visual Vector</h4>
+                      </div>
+                      <p className="text-sm text-foreground font-serif leading-relaxed italic border-l border-accent/30 pl-6 relative z-10">
+                        {post.insights.imageRecommendation}
+                      </p>
                     </div>
                   </div>
                   <div className="bg-accent p-6 sm:p-10 flex items-center justify-between">
@@ -829,6 +1085,64 @@ export function PostGenerator() {
           </Tabs>
         )}
       </motion.div>
+
+      {/* Full-screen Balance Error Overlay */}
+      <AnimatePresence>
+        {error && (
+          error.toLowerCase().includes('balance') || 
+          error.toLowerCase().includes('fund') || 
+          error.toLowerCase().includes('usage')
+        ) && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[2147483647] flex items-center justify-center p-6 bg-background sm:bg-background/98 backdrop-blur-2xl"
+          >
+            <motion.div 
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              className="w-full max-w-md bg-card border border-red-500/30 p-10 space-y-8 relative overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 w-full h-1 bg-red-500" />
+              <div className="space-y-4 text-center">
+                <div className="h-16 w-16 border border-red-500/20 text-red-500 flex items-center justify-center mx-auto mb-6">
+                  <Zap className="h-8 w-8" />
+                </div>
+                <h3 className="text-3xl font-serif italic text-foreground">Credits Depleted.</h3>
+                <p className="mono text-[10px] text-muted-foreground uppercase tracking-widest leading-relaxed">
+                  Your Puter.js balance has been exhausted. To continue generating studio-grade posts, please switch to another account.
+                </p>
+              </div>
+
+              <div className="bg-red-500/5 p-6 border border-red-500/10 text-left">
+                <p className="mono text-[9px] text-red-400 font-bold uppercase mb-4">Instructions:</p>
+                <ul className="space-y-3 mono text-[9px] text-muted-foreground uppercase">
+                  <li className="flex gap-3"><span className="text-red-500">01</span> Click "Switch Account" below</li>
+                  <li className="flex gap-3"><span className="text-red-500">02</span> Log out from the Puter prompt</li>
+                  <li className="flex gap-3"><span className="text-red-500">03</span> Sign in with a different Gmail account</li>
+                </ul>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <Button 
+                  onClick={handleSignOut}
+                  className="w-full rounded-none mono text-[10px] h-12 bg-red-600 text-white hover:bg-red-700 font-bold tracking-widest"
+                >
+                  <LogOut className="h-4 w-4 mr-3" /> SWITCH ACCOUNT NOW
+                </Button>
+                <Button 
+                  variant="ghost"
+                  onClick={() => setError(null)}
+                  className="w-full rounded-none mono text-[10px] h-10 border border-border/10 text-muted-foreground"
+                >
+                  DISMISS
+                </Button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
