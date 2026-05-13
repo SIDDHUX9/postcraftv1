@@ -16,14 +16,14 @@ export default function About() {
         <div className="max-w-4xl mx-auto space-y-24">
           {/* HERO */}
           <section className="space-y-8 text-center md:text-left">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               className="mono text-[10px] text-accent font-bold tracking-[0.4em] uppercase"
             >
               // MISSION_BRIEF
             </motion.div>
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
@@ -31,7 +31,7 @@ export default function About() {
             >
               Narrative <br /> <span className="not-italic text-accent">Synthesis.</span>
             </motion.h1>
-            <motion.p 
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
@@ -48,7 +48,7 @@ export default function About() {
               { icon: Globe, title: "Global Graph", desc: "Optimized for the specific heuristics of LinkedIn, X, Threads, and beyond." },
               { icon: Code, title: "PhantomCodes", desc: "Engineered with passion by PhantomCodes, pushing the boundaries of digital artifacts." },
             ].map((v, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -74,23 +74,27 @@ export default function About() {
                   <img src="/assets/postw.png" alt="Logo" className="h-6 w-6 invert" />
                 </div>
                 <div>
-                   <p className="mono text-[10px] font-bold tracking-widest uppercase">Lead Architect</p>
-                   <p className="text-lg font-serif italic">Siddhu Singh (PhantomCodes)</p>
+                  <p className="mono text-[10px] font-bold tracking-widest uppercase">Lead Architect</p>
+                  <p className="text-lg font-serif italic">Siddhu Singh (PhantomCodes)</p>
+                </div>
+                <div>
+                  <p className="mono text-[10px] font-bold tracking-widest uppercase">Frontent Architect</p>
+                  <p className="text-lg font-serif italic">Shriyash Son (PhantomCodes)</p>
                 </div>
               </div>
             </div>
             <div className="relative h-[400px] bg-white/5 border border-white/5 overflow-hidden">
-               <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent animate-pulse" />
-               <div className="absolute inset-0 flex items-center justify-center">
-                  <Zap className="h-32 w-32 text-accent opacity-20" />
-               </div>
+              <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent animate-pulse" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Zap className="h-32 w-32 text-accent opacity-20" />
+              </div>
             </div>
           </section>
 
           {/* CTA */}
           <section className="text-center space-y-10 py-12">
             <h2 className="text-4xl font-serif italic">Ready to construct your next narrative?</h2>
-            <button 
+            <button
               onClick={() => navigate("/generate")}
               className="px-12 py-5 bg-foreground text-background mono text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-accent hover:text-accent-foreground transition-all"
             >
