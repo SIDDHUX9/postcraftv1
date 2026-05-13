@@ -14,61 +14,10 @@ export interface PostWithInsights {
 }
 
 export async function generatePostWithAI(options: PostGenerationOptions): Promise<string> {
-  const { postType, tone, keyDetails, wordLimit, eventName, date, tags, cta } = options;
+  const { platform, tone, keyDetails, wordLimit, tags } = options;
 
-  // Enhanced system prompt for BEST-IN-CLASS posts
-  const systemPrompt = `You are a TOP-TIER LinkedIn growth expert and content strategist with 10+ years of experience.
-
-YOUR MISSION: Create the HIGHEST QUALITY LinkedIn post that maximizes engagement and reach.
-
-CONTENT REQUIREMENTS:
-- Write in natural, authentic language (NO corporate jargon or "as an AI" phrases)
-- Target approximately ${wordLimit} words
-- Use markdown formatting:
-  * **text** for bold headers (will become 𝗕𝗼𝗹𝗱 Unicode)
-  * *text* for italic emphasis (will become 𝘐𝘵𝘢𝘭𝘪𝘤 Unicode)
-- Start with a POWERFUL hook (first 1-2 lines MUST grab attention - use patterns like questions, bold statements, or intrigue)
-- Include 2-4 professional emojis strategically placed (not excessive)
-- Use bullet points (✔️, •, ➜) for scannable lists
-- Create LinkedIn-optimized spacing (short paragraphs, 1-2 lines max, breathing room)
-- Sound genuinely human - conversational yet professional
-- Include 3-5 STRATEGIC hashtags at the end (research-backed, industry-relevant)
-
-ENGAGEMENT OPTIMIZATION:
-1. Use the "scroll-stopper" technique in the first line
-2. Include a personal touch or story element when appropriate
-3. Create curiosity gaps that make people want to read more
-4. End with a strong call-to-action that encourages comments
-5. Use line breaks strategically for easy mobile reading
-6. Avoid LinkedIn algorithm penalties (no external links in first comment, no click-bait)
-
-ANALYZE the user's content and craft a post that:
-1. Captures the essence while adding professional polish
-2. Tells a compelling micro-story if tone allows
-3. Creates engagement without being clickbait
-4. Follows proven LinkedIn best practices for reach`;
-
-  // Enhanced user prompt
-  let userPrompt = `Create the BEST possible LinkedIn post based on this information:
-
-**Post Category:** ${postType} (${getPostTypeGuidance(postType)})
-**Desired Tone:** ${tone} (${getToneGuidance(tone)})
-**Core Message:** ${keyDetails}`;
-
-  if (eventName) userPrompt += `\n**Event:** ${eventName}`;
-  if (date) userPrompt += `\n**Date/Timeline:** ${date}`;
-  if (tags) userPrompt += `\n**Include These Hashtags:** ${tags}`;
-
-  const ctaGuidance = {
-    feedback: 'End with a thought-provoking question inviting feedback',
-    connect: 'Invite meaningful connection and discussion',
-    hiring: 'Include compelling hiring/recruiting CTA',
-    thoughts: 'Ask a specific question to generate comments',
-    none: 'Natural, authentic close that feels complete'
-  };
-
-  userPrompt += `\n**Closing Style:** ${ctaGuidance[cta]}`;
-  userPrompt += `\n\nCreate a ${wordLimit}-word LinkedIn post optimized for MAXIMUM ENGAGEMENT. Use **bold** for headers, *italic* for emphasis. Make it scroll-stopping, authentic, and algorithm-friendly.`;
+  const systemPrompt = buildSystemPrompt(platform, options);
+  const userPrompt = buildUserPrompt(platform, options);
 
   try {
     if (!puter?.ai?.chat) {
@@ -81,9 +30,9 @@ ANALYZE the user's content and craft a post that:
         { role: 'user', content: userPrompt },
       ],
       {
-        model: 'gpt-5.4-nano',
-        max_tokens: Math.min(wordLimit * 5, 2048),
-        temperature: 0.8,
+        model: 'gpt-4o',
+        max_tokens: 1200,
+        temperature: 0.75,
       }
     );
 
@@ -96,11 +45,179 @@ ANALYZE the user's content and craft a post that:
       throw new Error('No content generated from AI');
     }
 
-    return processFormatting(generatedText);
+    // Only apply Unicode formatting for LinkedIn
+    return platform === 'linkedin' ? processFormatting(generatedText) : generatedText;
   } catch (error) {
     console.error('Error generating post with AI:', error);
     throw new Error('Failed to generate post with Puter.js. Please try again.');
   }
+}
+
+function buildSystemPrompt(platform: string, options: PostGenerationOptions): string {
+  const { wordLimit } = options;
+
+  const platformPrompts: Record<string, string> = {
+    linkedin: `You are a TOP-TIER LinkedIn growth expert and content strategist.
+
+LINKEDIN-SPECIFIC RULES:
+- Write a professional long-form post (~${wordLimit} words).
+- Use markdown formatting: **text** for bold, *text* for italics (will be converted to Unicode).
+- Start with a POWERFUL scroll-stopping hook (first 2 lines MUST grab attention).
+- Use bullet points (✔️, •, ➜) for scannable lists.
+- Include 2-4 professional emojis strategically placed.
+- LinkedIn-optimized spacing: short paragraphs, 1-2 lines max.
+- Include 3-5 STRATEGIC hashtags at the end.
+- Sound genuinely human — conversational yet authoritative.
+${options.industry ? `- The user works in the "${options.industry}" industry — tailor language accordingly.` : ''}
+${options.cta ? `- End with a ${options.cta === 'feedback' ? 'thought-provoking question' : options.cta === 'connect' ? 'connection invitation' : options.cta === 'hiring' ? 'recruiting call-to-action' : options.cta === 'thoughts' ? 'specific question to generate comments' : 'natural close'}.` : ''}`,
+
+    twitter: `You are a TOP-TIER X/Twitter growth expert who writes viral tweets.
+
+X/TWITTER-SPECIFIC RULES:
+${options.threadMode
+  ? `- Write a THREAD of 3-5 tweets. Format each tweet as [1/X], [2/X], etc.
+- First tweet MUST be the ultimate hook — make people click "Show this thread".
+- Each tweet should be standalone valuable but build narrative tension.
+- Last tweet should have a clear CTA.`
+  : `- Write a SINGLE tweet. STRICT MAX 280 characters.
+- Every character counts — be punchy and precise.`}
+- Style: ${options.tweetStyle === 'hot-take' ? 'Bold, controversial, unapologetic opinion' : options.tweetStyle === 'witty' ? 'Clever, humorous, memorable' : options.tweetStyle === 'thread-story' ? 'Narrative-driven mini story' : 'Data-backed, insightful, shareable'}.
+- Max 2-3 hashtags (only if they add value).
+- Emojis for personality but don't overdo it.`,
+
+    telegram: `You are a TOP-TIER Telegram channel content writer.
+
+TELEGRAM-SPECIFIC RULES:
+- Write a clear, scannable channel post.
+${options.channelName ? `- This is for the channel "${options.channelName}".` : ''}
+- Channel type: ${options.channelType || 'general'} — match the tone accordingly.
+- Use **bold** for key headlines and highlights.
+- Use clean formatting with line breaks for readability.
+- Be direct and informative — Telegram users want value fast.
+- ${options.includeLinks ? 'Include placeholder links where relevant (e.g., [Read More](link)).' : 'No external links needed.'}
+- Target ~${wordLimit} words.`,
+
+    threads: `You are a TOP-TIER Threads content creator who drives massive engagement.
+
+THREADS-SPECIFIC RULES:
+- MAX 500 characters. Be concise but impactful.
+- Tone: Conversational, authentic, slightly edgy — like talking to a friend.
+- Hook style: ${options.engagementHook === 'hot-take' ? 'Start with a bold, spicy take that demands a reply' : options.engagementHook === 'unpopular-opinion' ? 'Lead with "unpopular opinion:" or similar framing' : options.engagementHook === 'story-time' ? 'Start with a compelling micro-story hook' : options.engagementHook === 'tip' ? 'Lead with a practical, immediately useful tip' : 'Open with a thought-provoking question'}.
+- NO hashtags (Threads doesn't prioritize them).
+- Focus on sparking replies and conversation.
+- Emojis are fine but keep it natural.`,
+
+    reddit: `You are a TOP-TIER Reddit content creator who understands Reddit culture deeply.
+
+REDDIT-SPECIFIC RULES:
+- OUTPUT FORMAT: Start with "TITLE: " on the first line, then a blank line, then "BODY:" followed by the post body.
+${options.subreddit ? `- This is for r/${options.subreddit} — match that subreddit's culture and rules.` : ''}
+- Post format: ${options.postFormat === 'discussion' ? 'Open-ended discussion starter' : options.postFormat === 'question' ? 'Genuine question seeking community input' : options.postFormat === 'guide' ? 'Detailed how-to or resource guide' : options.postFormat === 'showcase' ? 'Project/work showcase with context' : 'Informative announcement'}.
+${options.flair ? `- Suggested flair: "${options.flair}".` : ''}
+- Use Markdown formatting (headers, bold, lists, code blocks if relevant).
+- NO emojis (Reddit culture frowns on them).
+- Sound like a genuine community member, not a marketer.
+- Be helpful, detailed, and add real value.`,
+
+    instagram: `You are a TOP-TIER Instagram growth expert and caption writer.
+
+INSTAGRAM-SPECIFIC RULES:
+- Content type: ${options.instaContentType === 'reel' ? 'Reel caption — short, punchy, trend-aware' : options.instaContentType === 'story' ? 'Story caption/text overlay — ultra short, engaging' : options.instaContentType === 'carousel' ? 'Carousel post — educational, swipe-worthy hook' : 'Feed post caption — engaging, storytelling'}.
+${options.instaAudience ? `- Target audience: "${options.instaAudience}".` : ''}
+- Use line breaks for readability.
+- Include a mix of emojis naturally.
+- Include ${options.instaHashtagCount || 20} strategic hashtags at the end (mix of niche, medium, and broad).
+${options.instaSongSuggestion ? `- IMPORTANT: After the caption, add a section "\n\n🎵 SONG SUGGESTIONS:\n" with 3-5 trending song recommendations that match the mood/vibe of the content. Include artist name and why it fits.` : ''}
+- Add a clear CTA (save, share, comment, or follow).
+- If it's a story, keep it under 100 characters for overlay text.`,
+
+    facebook: `You are a TOP-TIER Facebook content strategist.
+
+FACEBOOK-SPECIFIC RULES:
+- Post type: ${options.fbPostType === 'business' ? 'Business page post — professional but warm' : options.fbPostType === 'group' ? 'Group post — community-focused, conversational' : 'Personal post — authentic, relatable'}.
+- Format: ${options.fbFormat === 'story' ? 'Story text — ultra short, attention-grabbing' : options.fbFormat === 'reel' ? 'Reel caption — short, trendy, hook-driven' : options.fbFormat === 'event' ? 'Event announcement — clear details, excitement' : 'Standard post — engaging, shareable'}.
+${options.fbSongSuggestion ? `- IMPORTANT: After the post, add a section "\n\n🎵 SONG SUGGESTIONS:\n" with 3-5 song recommendations for stories/reels that match the content mood. Include artist name and why it fits.` : ''}
+- Use emojis moderately.
+- Facebook algorithm favors longer, meaningful posts (100-250 words).
+- Encourage comments with a question or discussion prompt.
+- Target ~${wordLimit} words.`,
+
+    medium: `You are a TOP-TIER Medium writer and content strategist.
+
+MEDIUM-SPECIFIC RULES:
+- Writing style: ${options.mediumStyle === 'technical' ? 'Technical deep-dive with code examples and detailed explanations' : options.mediumStyle === 'opinion' ? 'Strong opinion piece with well-argued points' : options.mediumStyle === 'how-to' ? 'Step-by-step practical guide' : options.mediumStyle === 'listicle' ? 'Numbered list format with clear takeaways' : 'Narrative storytelling with personal experience'}.
+${options.mediumTitle ? `- Suggested title: "${options.mediumTitle}" (improve if needed).` : '- Generate a compelling, SEO-friendly title.'}
+${options.mediumPublication ? `- This is for the publication: "${options.mediumPublication}".` : ''}
+- Target read time: ~${options.mediumReadTime || 5} minutes.
+- Use Markdown formatting: ## for headers, **bold**, *italic*, > for blockquotes.
+- Start with a compelling hook paragraph.
+- Include a clear subtitle/description line after the title.
+- Break content into scannable sections with headers.
+- End with a strong conclusion and CTA.
+- Output format: Start with "# TITLE" on first line, then "*subtitle*", then the body.`,
+  };
+
+  return platformPrompts[platform] || platformPrompts.linkedin;
+}
+
+function buildUserPrompt(platform: string, options: PostGenerationOptions): string {
+  const { tone, keyDetails, wordLimit, tags } = options;
+
+  let prompt = `Create a ${platform.toUpperCase()} post.\n\n`;
+  prompt += `**Tone:** ${tone}\n`;
+  prompt += `**Core Content / Key Details:**\n${keyDetails}\n`;
+
+  if (tags) prompt += `**Hashtags / Tags to include:** ${tags}\n`;
+
+  // Platform-specific context additions
+  switch (platform) {
+    case 'linkedin':
+      if (options.postType) prompt += `**Post Type:** ${options.postType}\n`;
+      if (options.industry) prompt += `**Industry:** ${options.industry}\n`;
+      prompt += `**Word Limit:** ~${wordLimit} words\n`;
+      break;
+    case 'twitter':
+      if (options.tweetStyle) prompt += `**Tweet Style:** ${options.tweetStyle}\n`;
+      if (options.threadMode) prompt += `**Format:** Thread (3-5 tweets)\n`;
+      else prompt += `**Format:** Single tweet (max 280 chars)\n`;
+      break;
+    case 'telegram':
+      if (options.channelName) prompt += `**Channel:** ${options.channelName}\n`;
+      if (options.channelType) prompt += `**Channel Category:** ${options.channelType}\n`;
+      prompt += `**Word Limit:** ~${wordLimit} words\n`;
+      break;
+    case 'threads':
+      if (options.engagementHook) prompt += `**Hook Style:** ${options.engagementHook}\n`;
+      prompt += `**Max Length:** 500 characters\n`;
+      break;
+    case 'reddit':
+      if (options.subreddit) prompt += `**Subreddit:** r/${options.subreddit}\n`;
+      if (options.postFormat) prompt += `**Post Format:** ${options.postFormat}\n`;
+      if (options.flair) prompt += `**Flair:** ${options.flair}\n`;
+      prompt += `**Word Limit:** ~${wordLimit} words\n`;
+      break;
+    case 'instagram':
+      if (options.instaContentType) prompt += `**Content Type:** ${options.instaContentType}\n`;
+      if (options.instaAudience) prompt += `**Target Audience:** ${options.instaAudience}\n`;
+      if (options.instaSongSuggestion) prompt += `**Include Song Suggestions:** Yes\n`;
+      prompt += `**Hashtag Count:** ${options.instaHashtagCount || 20}\n`;
+      break;
+    case 'facebook':
+      if (options.fbPostType) prompt += `**Page Type:** ${options.fbPostType}\n`;
+      if (options.fbFormat) prompt += `**Format:** ${options.fbFormat}\n`;
+      if (options.fbSongSuggestion) prompt += `**Include Song Suggestions:** Yes\n`;
+      prompt += `**Word Limit:** ~${wordLimit} words\n`;
+      break;
+    case 'medium':
+      if (options.mediumTitle) prompt += `**Article Title:** ${options.mediumTitle}\n`;
+      if (options.mediumPublication) prompt += `**Publication:** ${options.mediumPublication}\n`;
+      if (options.mediumStyle) prompt += `**Writing Style:** ${options.mediumStyle}\n`;
+      prompt += `**Target Read Time:** ~${options.mediumReadTime || 5} minutes\n`;
+      break;
+  }
+
+  prompt += `\nGenerate the post now. Output ONLY the final post content, no explanations.`;
+  return prompt;
 }
 
 export async function generatePostWithInsights(options: PostGenerationOptions): Promise<PostWithInsights> {
@@ -140,7 +257,7 @@ function generateInsights(options: PostGenerationOptions) {
   };
 }
 
-function getBestPostingTimes(postType: string): string[] {
+function getBestPostingTimes(postType: string | undefined): string[] {
   const times: Record<string, string[]> = {
     achievement: [
       '🕐 Tuesday, 9-11 AM (Peak professional activity)',
@@ -174,10 +291,10 @@ function getBestPostingTimes(postType: string): string[] {
     ]
   };
 
-  return times[postType] || times['achievement'];
+  return times[postType || 'achievement'] || times['achievement'];
 }
 
-function getImageRecommendation(postType: string): string {
+function getImageRecommendation(postType: string | undefined): string {
   const recommendations: Record<string, string> = {
     achievement: '🖼️ Professional photo of yourself + achievement (certificate, award, milestone graphic). Posts with faces get 38% more engagement.',
     event: '📸 Event photo or speaker moment. Behind-the-scenes shots get 2x more engagement than staged photos.',
@@ -187,10 +304,10 @@ function getImageRecommendation(postType: string): string {
     journey: '🌟 Personal photo or progress graphic. Authentic self-imagery increases relatability by 80%.'
   };
 
-  return recommendations[postType] || recommendations['achievement'];
+  return recommendations[postType || 'achievement'] || recommendations['achievement'];
 }
 
-function getEngagementTips(postType: string, tone: string): string[] {
+function getEngagementTips(postType: string | undefined, tone: string | undefined): string[] {
   const baseTips = [
     '💬 Reply to ALL comments within the first hour (boosts algorithm)',
     '🔔 Tag 2-3 relevant people/companies (increases reach by 40%)',
@@ -207,10 +324,10 @@ function getEngagementTips(postType: string, tone: string): string[] {
     journey: '🌱 Ask followers about their growth journey'
   };
 
-  return [...baseTips, typeTips[postType] || typeTips['achievement']];
+  return [...baseTips, typeTips[postType || 'achievement'] || typeTips['achievement']];
 }
 
-function getHashtagStrategy(postType: string): string {
+function getHashtagStrategy(postType: string | undefined): string {
   const strategies: Record<string, string> = {
     achievement: '🏷️ Mix: 1 niche tag (10K-50K), 2 medium tags (50K-500K), 2 broad tags (500K+). Example: #TechLeadership #CareerGrowth #AI',
     event: '🏷️ Event-specific + industry tags. Use official event hashtag + 2-3 industry tags for discoverability.',
@@ -220,33 +337,11 @@ function getHashtagStrategy(postType: string): string {
     journey: '🏷️ Inspirational + industry tags. Example: #CareerJourney #Leadership #Growth'
   };
 
-  return strategies[postType] || strategies['achievement'];
+  return strategies[postType || 'achievement'] || strategies['achievement'];
 }
 
-function getEstimatedReach(postType: string): string {
+function getEstimatedReach(postType: string | undefined): string {
   return '📈 Expected reach: 3-5x your follower count with optimal timing + image + engagement';
-}
-
-function getPostTypeGuidance(type: string): string {
-  const guidance = {
-    achievement: 'celebrate a significant win, milestone, or accomplishment with impact details',
-    event: 'share key insights, takeaways, and actionable learnings from an event',
-    project: 'announce a launch with the problem solved and value created',
-    learning: 'share hard-won lessons with specific, actionable takeaways',
-    hackathon: 'tell the building story with challenges overcome and results achieved',
-    journey: 'reflect on growth with specific transformations and learnings'
-  };
-  return guidance[type as keyof typeof guidance] || 'share professional update';
-}
-
-function getToneGuidance(tone: string): string {
-  const guidance = {
-    professional: 'polished, confident, business-appropriate with authority',
-    calm: 'thoughtful, grounded, measured with wisdom',
-    storytelling: 'narrative-driven with compelling story arc and emotional resonance',
-    builder: 'action-oriented, maker mindset, ship-focused with momentum'
-  };
-  return guidance[tone as keyof typeof guidance] || 'professional';
 }
 
 export async function generateMultipleVariantsWithInsights(options: PostGenerationOptions, count: number = 3): Promise<PostWithInsights[]> {

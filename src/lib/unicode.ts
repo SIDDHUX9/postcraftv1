@@ -53,15 +53,53 @@ export function processFormatting(text: string): string {
   return text;
 }
 
+export type PlatformType = 'linkedin' | 'twitter' | 'telegram' | 'threads' | 'reddit' | 'instagram' | 'facebook' | 'medium';
+
 export interface PostGenerationOptions {
-  postType: 'achievement' | 'event' | 'project' | 'learning' | 'hackathon' | 'journey';
-  tone: 'professional' | 'calm' | 'storytelling' | 'builder';
+  platform: PlatformType;
   keyDetails: string;
+  tone: string;
   wordLimit: number;
-  eventName?: string;
-  date?: string;
   tags?: string;
-  cta: 'feedback' | 'connect' | 'hiring' | 'thoughts' | 'none';
+
+  // LinkedIn-specific
+  postType?: 'achievement' | 'event' | 'project' | 'learning' | 'hackathon' | 'journey';
+  cta?: 'feedback' | 'connect' | 'hiring' | 'thoughts' | 'none';
+  industry?: string;
+
+  // X / Twitter-specific
+  threadMode?: boolean;
+  tweetStyle?: 'hot-take' | 'informative' | 'witty' | 'thread-story';
+
+  // Telegram-specific
+  channelName?: string;
+  channelType?: 'tech' | 'news' | 'educational' | 'community' | 'marketing';
+  includeLinks?: boolean;
+
+  // Threads-specific
+  engagementHook?: 'question' | 'hot-take' | 'unpopular-opinion' | 'story-time' | 'tip';
+
+  // Reddit-specific
+  subreddit?: string;
+  postFormat?: 'discussion' | 'announcement' | 'question' | 'guide' | 'showcase';
+  flair?: string;
+
+  // Instagram-specific
+  instaContentType?: 'reel' | 'post' | 'story' | 'carousel';
+  instaAudience?: string;
+  instaSongSuggestion?: boolean;
+  instaHashtagCount?: number;
+
+  // Facebook-specific
+  fbPostType?: 'personal' | 'business' | 'group';
+  fbFormat?: 'story' | 'post' | 'reel' | 'event';
+  fbSongSuggestion?: boolean;
+
+  // Medium-specific
+  mediumTitle?: string;
+  mediumPublication?: string;
+  mediumReadTime?: number;
+  mediumStyle?: 'technical' | 'opinion' | 'how-to' | 'storytelling' | 'listicle';
 }
 
 export interface GeneratedPost {

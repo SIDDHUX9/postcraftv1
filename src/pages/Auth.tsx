@@ -17,6 +17,7 @@ import {
 import { useAuth } from "@/hooks/use-auth";
 import { ArrowRight, Loader2, Mail, UserX, Zap } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router";
 import { AuroraScene } from "@/components/AuroraScene";
 
