@@ -85,15 +85,13 @@ export interface PostGenerationOptions {
   flair?: string;
 
   // Instagram-specific
-  instaContentType?: 'reel' | 'post' | 'story' | 'carousel';
-  instaAudience?: string;
-  instaSongSuggestion?: boolean;
+  instaContentType?: "post" | "reel" | "story" | "carousel";
   instaHashtagCount?: number;
+  instaAudience?: string;
 
   // Facebook-specific
-  fbPostType?: 'personal' | 'business' | 'group';
-  fbFormat?: 'story' | 'post' | 'reel' | 'event';
-  fbSongSuggestion?: boolean;
+  fbPostType?: "personal" | "business" | "group";
+  fbFormat?: "post" | "story" | "reel" | "event";
 
   // Medium-specific
   mediumTitle?: string;

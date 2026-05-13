@@ -127,7 +127,6 @@ ${options.instaAudience ? `- Target audience: "${options.instaAudience}".` : ''}
 - Use line breaks for readability.
 - Include a mix of emojis naturally.
 - Include ${options.instaHashtagCount || 20} strategic hashtags at the end (mix of niche, medium, and broad).
-${options.instaSongSuggestion ? `- IMPORTANT: After the caption, add a section "\n\n🎵 SONG SUGGESTIONS:\n" with 3-5 trending song recommendations that match the mood/vibe of the content. Include artist name and why it fits.` : ''}
 - Add a clear CTA (save, share, comment, or follow).
 - If it's a story, keep it under 100 characters for overlay text.`,
 
@@ -136,7 +135,6 @@ ${options.instaSongSuggestion ? `- IMPORTANT: After the caption, add a section "
 FACEBOOK-SPECIFIC RULES:
 - Post type: ${options.fbPostType === 'business' ? 'Business page post — professional but warm' : options.fbPostType === 'group' ? 'Group post — community-focused, conversational' : 'Personal post — authentic, relatable'}.
 - Format: ${options.fbFormat === 'story' ? 'Story text — ultra short, attention-grabbing' : options.fbFormat === 'reel' ? 'Reel caption — short, trendy, hook-driven' : options.fbFormat === 'event' ? 'Event announcement — clear details, excitement' : 'Standard post — engaging, shareable'}.
-${options.fbSongSuggestion ? `- IMPORTANT: After the post, add a section "\n\n🎵 SONG SUGGESTIONS:\n" with 3-5 song recommendations for stories/reels that match the content mood. Include artist name and why it fits.` : ''}
 - Use emojis moderately.
 - Facebook algorithm favors longer, meaningful posts (100-250 words).
 - Encourage comments with a question or discussion prompt.

@@ -78,6 +78,7 @@ const FEATURES = [
 
 export default function Landing() {
   const navigate = useNavigate();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Split platforms into 4 unique groups for the hero matrix
   const row1 = ALL_PLATFORMS.slice(0, 4);
@@ -118,17 +119,56 @@ export default function Landing() {
             ))}
           </div>
 
-          {/* CTA (RIGHT) */}
-          <div className="pr-1">
+          {/* CTA & MOBILE TOGGLE (RIGHT) */}
+          <div className="flex items-center gap-2 pr-1">
             <Button 
               onClick={() => navigate("/generate")} 
-              className="rounded-full px-8 bg-white text-black hover:bg-white/90 h-12 md:h-14 text-[10px] font-bold tracking-[0.2em] uppercase transition-all active:scale-[0.98] shadow-lg"
+              className="hidden sm:flex rounded-full px-8 bg-white text-black hover:bg-white/90 h-11 md:h-14 text-[9px] md:text-[10px] font-bold tracking-[0.2em] uppercase transition-all active:scale-[0.98] shadow-lg"
             >
               Get Started
+            </Button>
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="lg:hidden text-white hover:bg-white/5 rounded-full"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
           </div>
         </nav>
       </div>
+
+      {/* MOBILE MENU OVERLAY */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-xl lg:hidden pt-32 px-6"
+          >
+            <div className="flex flex-col gap-8 pt-10">
+              {['About', 'Ecosystem', 'Platform'].map((item) => (
+                <a 
+                  key={item} 
+                  href={`#${item.toLowerCase()}`} 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-2xl font-serif italic text-foreground border-b border-white/5 pb-4"
+                >
+                  {item}
+                </a>
+              ))}
+              <Button 
+                onClick={() => navigate("/generate")} 
+                className="w-full rounded-none h-16 bg-accent text-accent-foreground text-[10px] font-bold tracking-[0.3em] uppercase"
+              >
+                Launch Protocol <ArrowRight className="ml-4 h-4 w-4" />
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main className="relative pt-32 md:pt-40 pb-20 md:pb-32">
         {/* HERO SECTION */}
@@ -220,22 +260,25 @@ export default function Landing() {
            </div>
            
            <div className="relative">
-              <div className="flex gap-6 px-4">
+              <div className="flex gap-4 md:gap-6 px-4">
                  <motion.div 
                    animate={{ x: ["0%", "-50%"] }}
-                   transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-                   className="flex gap-6"
+                   transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+                   className="flex gap-4 md:gap-6"
                  >
                    {[...ALL_PLATFORMS, ...ALL_PLATFORMS].map((p, i) => (
-                     <div key={i} className={`w-[300px] h-[400px] ${p.bgColor || 'bg-background'} border border-white/5 p-12 flex flex-col justify-between group hover:border-accent transition-all`}>
-                        <p.icon className={`h-12 w-12 ${p.color} mb-12 group-hover:scale-110 transition-transform`} />
-                        <div className="space-y-4">
-                           <h3 className={`text-3xl font-serif italic ${p.bgColor ? 'text-black' : 'text-foreground'}`}>{p.name}</h3>
-                           <p className={`${p.bgColor ? 'text-black/60' : 'text-muted-foreground'} text-sm leading-relaxed uppercase mono tracking-widest text-[9px]`}>
+                     <div key={i} className={`relative w-[240px] md:w-[300px] h-[320px] md:h-[400px] bg-background border border-white/5 p-8 md:p-12 flex flex-col justify-between group hover:border-accent transition-all ${!SUPPORTED_IDS.has(p.id) ? 'opacity-40' : ''}`}>
+                        {!SUPPORTED_IDS.has(p.id) && (
+                           <span className="absolute top-4 right-4 mono text-[6px] font-bold tracking-widest border border-white/20 text-muted-foreground px-2 py-1 uppercase rounded-sm">SOON</span>
+                        )}
+                        <p.icon className={`h-8 w-8 md:h-12 md:w-12 ${p.color} mb-8 md:mb-12 group-hover:scale-110 transition-transform`} />
+                        <div className="space-y-3 md:space-y-4">
+                           <h3 className="text-2xl md:text-3xl font-serif italic text-foreground">{p.name}</h3>
+                           <p className="text-muted-foreground text-[8px] md:text-[9px] leading-relaxed uppercase mono tracking-widest">
                               OPTIMIZED FOR {p.name.toUpperCase()} ALGORITHM
                            </p>
-                           <div className="pt-6 flex items-center gap-2 text-accent opacity-0 group-hover:opacity-100 transition-all">
-                              <span className="mono text-[9px] font-bold tracking-widest">ENTER VECTOR</span>
+                           <div className="pt-4 md:pt-6 flex items-center gap-2 text-accent opacity-0 group-hover:opacity-100 transition-all">
+                              <span className="mono text-[8px] md:text-[9px] font-bold tracking-widest">{SUPPORTED_IDS.has(p.id) ? 'ENTER VECTOR' : 'COMING SOON'}</span>
                               <ChevronRight className="h-3 w-3" />
                            </div>
                         </div>

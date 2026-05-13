@@ -106,8 +106,8 @@ function getDefaultFormData(platform: PlatformType): PostGenerationOptions {
     case "telegram": return { ...base, wordLimit: 150, channelName: "", channelType: "tech", includeLinks: false };
     case "threads": return { ...base, wordLimit: 500, engagementHook: "question" };
     case "reddit": return { ...base, wordLimit: 300, subreddit: "", postFormat: "discussion", flair: "" };
-    case "instagram": return { ...base, wordLimit: 150, instaContentType: "post", instaAudience: "", instaSongSuggestion: true, instaHashtagCount: 20 };
-    case "facebook": return { ...base, wordLimit: 200, fbPostType: "personal", fbFormat: "post", fbSongSuggestion: false };
+    case "instagram": return { ...base, wordLimit: 150, instaContentType: "post", instaAudience: "", instaHashtagCount: 20 };
+    case "facebook": return { ...base, wordLimit: 200, fbPostType: "personal", fbFormat: "post" };
     case "medium": return { ...base, wordLimit: 500, mediumTitle: "", mediumPublication: "", mediumReadTime: 5, mediumStyle: "how-to" };
     default: return base;
   }
@@ -302,16 +302,11 @@ function InstagramFields({ formData, setField }: { formData: PostGenerationOptio
           </Select>
         </div>
       </div>
+      </div>
       <div className="space-y-4">
         <Label className={labelCls}>TARGET AUDIENCE</Label>
         <Input placeholder="e.g. Gen-Z, fitness enthusiasts, tech lovers…" value={formData.instaAudience || ""} onChange={(e) => setField("instaAudience", e.target.value)} className={inputCls} />
       </div>
-      <button
-        onClick={() => setField("instaSongSuggestion", !formData.instaSongSuggestion)}
-        className={`w-full h-12 border mono text-[10px] font-bold tracking-widest transition-all ${formData.instaSongSuggestion ? "bg-accent text-accent-foreground border-accent" : "bg-background border-border/10 text-muted-foreground hover:border-accent/30"}`}
-      >
-        {formData.instaSongSuggestion ? "🎵 SONG SUGGESTIONS — ON" : "🎵 SONG SUGGESTIONS — OFF"}
-      </button>
     </>
   );
 }
@@ -344,12 +339,6 @@ function FacebookFields({ formData, setField }: { formData: PostGenerationOption
           </Select>
         </div>
       </div>
-      <button
-        onClick={() => setField("fbSongSuggestion", !formData.fbSongSuggestion)}
-        className={`w-full h-12 border mono text-[10px] font-bold tracking-widest transition-all ${formData.fbSongSuggestion ? "bg-accent text-accent-foreground border-accent" : "bg-background border-border/10 text-muted-foreground hover:border-accent/30"}`}
-      >
-        {formData.fbSongSuggestion ? "🎵 SONG SUGGESTIONS — ON" : "🎵 SONG SUGGESTIONS — OFF"}
-      </button>
     </>
   );
 }
@@ -456,16 +445,16 @@ export function PostGenerator() {
   };
 
   return (
-    <div className="w-full max-w-[95%] mx-auto grid lg:grid-cols-12 gap-px bg-border/10 border border-border/10">
+    <div className="w-full max-w-[98%] md:max-w-[95%] mx-auto grid lg:grid-cols-12 gap-px bg-border/10 border border-border/10">
       {/* ─── LEFT: CONSTRUCTOR PANEL ─── */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="lg:col-span-5 bg-card text-card-foreground p-10 lg:p-14">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="lg:col-span-5 bg-card text-card-foreground p-6 sm:p-10 lg:p-14">
         <div className="space-y-10">
           <div className="space-y-6">
             <div className="mono text-[10px] text-accent flex items-center gap-3 font-bold tracking-[0.3em]">
               <Terminal className="h-4 w-4" />
               CONSTRUCTOR // SYS-01
             </div>
-            <h2 className="text-5xl font-serif italic tracking-tight text-foreground leading-none">Brief <br /> Constructor.</h2>
+            <h2 className="text-4xl sm:text-5xl font-serif italic tracking-tight text-foreground leading-none">Brief <br /> Constructor.</h2>
             <p className="mono text-[10px] text-muted-foreground leading-relaxed uppercase tracking-widest">
               Select ecosystem and define narrative parameters.
             </p>
@@ -477,13 +466,13 @@ export function PostGenerator() {
               <button
                 key={p.id}
                 onClick={() => handlePlatformChange(p.id)}
-                className={`flex flex-col items-center justify-center p-4 gap-2 transition-all ${
+                className={`flex flex-col items-center justify-center p-3 sm:p-4 gap-1.5 sm:gap-2 transition-all ${
                   platform === p.id
                     ? "bg-accent text-accent-foreground"
                     : p.bgColor ? p.bgColor : "bg-background hover:bg-muted/5"
                 }`}
               >
-                <p.icon className={`h-4 w-4 ${platform === p.id ? "text-accent-foreground" : p.color}`} />
+                <p.icon className={`h-4 w-4 sm:h-5 sm:w-5 ${platform === p.id ? "text-accent-foreground" : p.color}`} />
                 <span className={`mono text-[6px] font-bold tracking-widest truncate w-full text-center`}>
                   {p.name.toUpperCase()}
                 </span>
@@ -493,7 +482,7 @@ export function PostGenerator() {
 
           {/* Dynamic Form Fields */}
           <div className="space-y-px bg-border/10 border border-border/10">
-            <div className="bg-background/5 p-6 space-y-8">
+            <div className="bg-background/5 p-4 sm:p-6 space-y-8">
 
               {/* Tone — always shown, options change per platform */}
               <div className="space-y-4">
@@ -537,7 +526,7 @@ export function PostGenerator() {
                   }
                   value={formData.keyDetails}
                   onChange={(e) => setField("keyDetails", e.target.value)}
-                  className="min-h-[160px] bg-background border-border/10 rounded-none resize-none text-sm focus:border-accent/30"
+                  className="min-h-[140px] sm:min-h-[160px] bg-background border-border/10 rounded-none resize-none text-sm focus:border-accent/30"
                 />
               </div>
 
@@ -582,13 +571,13 @@ export function PostGenerator() {
               <Button
                 onClick={handleGenerate}
                 disabled={!formData.keyDetails.trim() || isGenerating}
-                className="w-full h-20 bg-foreground text-background hover:bg-foreground/90 rounded-none mono text-sm font-bold tracking-[0.2em]"
+                className="w-full h-16 sm:h-20 bg-foreground text-background hover:bg-foreground/90 rounded-none mono text-xs sm:text-sm font-bold tracking-[0.2em]"
               >
                 {isGenerating ? (
-                  <Loader2 className="mr-4 h-6 w-6 animate-spin" />
+                  <Loader2 className="mr-3 sm:mr-4 h-5 w-5 sm:h-6 sm:w-6 animate-spin" />
                 ) : (
                   <>
-                    <Cpu className="mr-4 h-6 w-6" />
+                    <Cpu className="mr-3 sm:mr-4 h-5 w-5 sm:h-6 sm:w-6" />
                     EXECUTE GENERATION
                   </>
                 )}
@@ -599,14 +588,14 @@ export function PostGenerator() {
       </motion.div>
 
       {/* ─── RIGHT: OUTPUT PANEL ─── */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="lg:col-span-7 bg-background p-10 lg:p-14 border-l border-border/10">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="lg:col-span-7 bg-background p-6 sm:p-10 lg:p-14 border-l border-border/10">
         {generatedPosts.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center">
             <div className="h-24 w-24 border border-accent/20 text-accent flex items-center justify-center mb-10 animate-pulse">
               <Zap className="h-10 w-10" />
             </div>
-            <h3 className="text-4xl font-serif italic text-foreground mb-4">Transmission pending.</h3>
-            <p className="mono text-[10px] text-muted-foreground tracking-widest uppercase">Awaiting signal from constructor.</p>
+            <h3 className="text-3xl sm:text-4xl font-serif italic text-foreground mb-4">Transmission pending.</h3>
+            <p className="mono text-[8px] sm:text-[10px] text-muted-foreground tracking-widest uppercase text-center">Awaiting signal from constructor.</p>
           </div>
         ) : (
           <Tabs defaultValue="0" className="w-full h-full flex flex-col">
