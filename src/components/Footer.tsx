@@ -1,8 +1,8 @@
-import { 
-  Linkedin, 
-  Github, 
-  Twitter, 
-  Mail, 
+import {
+  Linkedin,
+  Github,
+  Twitter,
+  Mail,
   ArrowUpRight,
   Hexagon
 } from "lucide-react";
@@ -10,10 +10,9 @@ import { Link } from "react-router";
 
 export function Footer() {
   const socials = [
-    { icon: Linkedin, href: "https://www.linkedin.com/in/siddhu-singh/", label: "LinkedIn" },
+    { icon: Linkedin, href: "https://www.linkedin.com/company/phantomcodes/", label: "LinkedIn" },
     { icon: Github, href: "https://github.com/SIDDHUX9", label: "GitHub" },
-    { icon: Twitter, href: "https://x.com/Siddhu_3116", label: "X (Twitter)" },
-    { icon: Mail, href: "mailto:siddhunarzo@gmail.com", label: "Email" },
+    { icon: Mail, href: "mailto:phantomcodex9@gmail.com", label: "Email" },
   ];
 
   return (
@@ -51,7 +50,7 @@ export function Footer() {
                 <li><Link to="/docs" className="hover:text-white transition-colors">Engine Docs</Link></li>
               </ul>
             </div>
-            
+
             <div className="space-y-8">
               <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase opacity-50">LEGAL_CORE</p>
               <ul className="space-y-4 text-sm text-white/50">
@@ -65,10 +64,10 @@ export function Footer() {
               <p className="text-[10px] font-bold tracking-[0.3em] text-muted-foreground uppercase opacity-50">SOCIAL_VECTOR</p>
               <div className="flex flex-wrap gap-4">
                 {socials.map((social, i) => (
-                  <a 
-                    key={i} 
-                    href={social.href} 
-                    target="_blank" 
+                  <a
+                    key={i}
+                    href={social.href}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="h-10 w-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all group"
                     title={social.label}
@@ -88,7 +87,7 @@ export function Footer() {
             <span className="hidden md:inline">//</span>
             <span>SYSTEM_V1.0.4_STABLE</span>
           </div>
-          
+
           <div className="mono text-[9px] font-bold tracking-widest uppercase text-accent px-4 py-1 border border-accent/20 rounded-full">
             Operational // Global Node Active
           </div>
