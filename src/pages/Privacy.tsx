@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Footer } from "@/components/Footer";
 import { useNavigate } from "react-router";
 import { Header } from "@/components/Header";
+import { Shield, Lock } from "lucide-react";
 
 export default function Privacy() {
   const navigate = useNavigate();

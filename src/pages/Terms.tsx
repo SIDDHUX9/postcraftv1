@@ -1,22 +1,15 @@
 import { motion } from "framer-motion";
 import { Footer } from "@/components/Footer";
-import { ArrowLeft, FileText, Scale, Zap } from "lucide-react";
+import { Scale, Zap } from "lucide-react";
 import { useNavigate } from "react-router";
+import { Header } from "@/components/Header";
 
 export default function Terms() {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-accent/30">
-      <nav className="fixed top-0 w-full z-50 border-b border-white/5 bg-background/80 backdrop-blur-md px-6 py-4">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <button onClick={() => navigate("/")} className="flex items-center gap-2 hover:opacity-70 transition-opacity">
-            <ArrowLeft className="h-4 w-4" />
-            <span className="mono text-[10px] font-bold tracking-widest uppercase">Back to Studio</span>
-          </button>
-          <span className="mono text-[10px] font-bold tracking-widest uppercase opacity-40">Legal_Framework // v1.0</span>
-        </div>
-      </nav>
+      <Header />
 
       <main className="pt-32 pb-20 px-6">
         <div className="max-w-3xl mx-auto space-y-16">

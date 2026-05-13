@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Footer } from "@/components/Footer";
-import { ArrowLeft, Cpu, Globe, Zap, Users, Code } from "lucide-react";
+import { Cpu, Globe, Zap, Code } from "lucide-react";
 import { useNavigate } from "react-router";
 import { Header } from "@/components/Header";
+
 
 export default function About() {
   const navigate = useNavigate();

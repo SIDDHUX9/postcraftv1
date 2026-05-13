@@ -1,18 +1,8 @@
 import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ChevronDown,
-  ChevronRight,
-  Cpu,
-  Globe,
-  Layers,
-  Settings,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+import { Sparkles, Cpu, Globe, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PostGenerator } from "@/components/PostGenerator";
-import { useNavigate, Link } from "react-router";
+import { useNavigate } from "react-router";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 
