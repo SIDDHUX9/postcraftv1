@@ -254,3 +254,6 @@ When using convex, make sure:
 - Always use the `@/folder` path, with `@/convex/folder/file.ts` syntax for importing convex files.
 - This includes importing generated files like `@/convex/_generated/server`, `@/convex/_generated/api`
 - Remember to import functions like useQuery, useMutation, useAction, etc. from `convex/react`
+
+##will this project survive?
+Let's be real ATP i don't think so because why will people leave there comfort zone of using AI's like chatgpt and claude but we do have some good benifits like we are proven to increase reach and generate perfect post on first try,we also do have unique text formatting for each platform , but that's not enough to get regular users, but IDK why the fuck i see some regular users on my analytics it's the only ray of hope i see in keeping this project alive anyways i am thinking to integrate llama for post generation to remove lesser dependency on Puter.js as they now require phone no for signing in.
